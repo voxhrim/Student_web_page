@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8"> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Портал магистра - Назарюк В.Ю.</title>
+    <title>Назарюк В.Ю.</title>
     <link rel="shortcut icon" href="resorse/images/icons/master.webp" type="image/x-icon">
     <link rel="stylesheet" type="text/css" href="resorse/style.css?v=4">
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
@@ -197,13 +197,19 @@
         </div>
 
         <div class="win-window-body header-body">
-            <div id="photomag" style="cursor: pointer;" onclick="if(typeof toggleMugshotBubble === 'function') toggleMugshotBubble(event)">
-                <img src="resorse/images/mugshot.webp" onerror="this.onerror=null; this.src='resorse/images/mugshot.jpg';" width="300" height="400" title="Магистр ДонНТУ Назарюк В.Ю." alt="Магистр ДонНТУ Назарюк В.Ю.">
-                
-                <div id="mugshot-bubble" style="display: none;" class="mascot-bubble">
-                    Это я!
+            <div class="header-photo-col">
+                <div id="photomag" style="cursor: pointer;" onclick="if(typeof toggleMugshotBubble === 'function') toggleMugshotBubble(event)">
+                    <img src="resorse/images/mugshot.webp" onerror="this.onerror=null; this.src='resorse/images/mugshot.jpg';" width="300" height="400" title="Магистр ДонНТУ Назарюк В.Ю." alt="Магистр ДонНТУ Назарюк В.Ю.">
+                    
+                    <div id="mugshot-bubble" style="display: none;" class="mascot-bubble">
+                        Это я!
+                    </div>
                 </div>
+                <button type="button" class="button color master-video-btn" onclick="if(typeof openVideoPlayer === 'function') openVideoPlayer('https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/1769974033_professionalnyj-tancor.mp4')">
+                    &#9654; Видео магистра
+                </button>
             </div>
+			
             <div id="headertext">
                 <h1 class="hdr">Назарюк Владимир Юрьевич</h1>
                 <h3 class="hdr"><a href="https://donntu.ru/fmt" target="_blank">Факультет металлургии и теплоэнергетики</a></h3>
@@ -439,53 +445,106 @@
                     </div>
 
                     <!-- TAB 4: INDIVIDUAL SECTION -->
-                    <div id="individual" class="tab-content">
-                        <h1>Индивидуальный раздел: В седле</h1>
+
+					<div id="individual" class="tab-content">
+                        <h1>Индивидуальный раздел: Автономный туризм</h1>
                         <hr>
 
                         <p class="comment">
-                            &laquo;Жизнь - как вождение велосипеда: чтобы сохранить равновесие, ты должен двигаться.&raquo; (Альберт Эйнштейн)
+                            &laquo;Мир - это книга, и те, кто не путешествуют, читают лишь одну её страницу.&raquo; - Августин Блаженный
                         </p>
 
-                        <h2>В неучебное время я занимаюсь туризмом, а в особенности люблю - велосипедный туризм</h2>
-                        <p>
-                            Для инженера крайне важно находить время для перезагрузки, находить баланс между работой и отдыхом. Моим главным источником вдохновения и объектом мечтаний является <strong>спортивный велосипедный туризм</strong>.
-                        </p>
-                        <p>
-                            Велотуризм объединяет в себе все лучшее: непрерывную физическую активность, автономность, знакомство с дикой природой и проверку техники на прочность.
-                            Путешествие на велосипеде дарит ни с чем не сравнимое ощущение свободы:
-                            скорость достаточно высока, чтобы преодолевать десятки и сотни километров в день,
-                            но в то же время ты не отделен от окружающего мира стеклом автомобиля.
-                            Ты чувствуешь каждый подъем, встречный ветер, запах соснового леса и ночную прохладу степи.
-                        </p>
+                        <div class="tour-section">
+                            <h2>Туризм как способ перезагрузки</h2>
 
-                        <h2>Основные направления и формат походов</h2>
-                        <p>
-                            В поездках я отдаю предпочтение формату автономных путешествий:
-                        </p>
-                        <ul>
-                            <li><strong>ПВД (Походы выходного дня):</strong> радиальные и линейные выезды на дистанции 80-150 км по родному краю. В современных условиях такие походы проходят без ночевок.</li>
-                            <li><strong>Многодневный байкпакинг:</strong> походы с палаткой или гамачной системой, походной кухней и запасами еды, где все необходимое крепится прямо на раму и руль велосипеда. 
-                            Такие походы позволяют почувствовать весь вкус путешествия по своей родине.</li>
-                        </ul>
+                            <figure class="tour-fig tour-fig-side-wide win-sunken-panel">
+                                <img src="resorse/images/Bike1.webp" alt="подпись">
+                                <figcaption class="tour-caption">Я на вершине Саур-Могилы с велосипедом</figcaption>
+                            </figure>
 
-                        <h2>Почему велосипед?</h2>
-                        <ol>
-                            <li><strong>Выносливость и самодисциплина.</strong> Многочасовое кручение педалей в гору воспитывает упорство, которое здорово помогает доводить до конца сложные инженерные задачи и научные исследования.</li>
-                            <li><strong>Умение ориентироваться и планировать.</strong> Составление трека по топографическим картам, расчет высотного профиля и запасов воды - отличный практический навык.</li>
-                            <li><strong>Техническая грамотность.</strong> В полевых условиях нужно уметь быстро исправить восьмерку, отрегулировать трансмиссию или заклеить пробитую камеру подручными средствами.</li>
-                        </ol>
-                        
-                        <div class="img win-sunken-panel" style="padding: 10px; background: #e0e0e0;">
-                            <img src="resorse/images/bike.webp" onerror="this.onerror=null; this.src='resorse/images/bike.jpg';" alt="Мой велосипед во время ПВД">
-                            <p class="imgcaption">Рисунок 1 - Мой велосипед во время ПВД (Зуевка - июнь 2026)</p>
+                            <p>
+                                Для инженера важно уметь переключаться с расчетов на живую практику другого рода. Мое главное увлечение в свободное время — <strong>автономный и спортивный туризм</strong>: велопутешествия, водные походы,  и выезды с палаткой.
+                            </p>
+                            <p>
+                                Больше всего в таком формате мне нравится полная самостоятельность. Ты сам прокладываешь маршрут, рассчитываешь снаряжение, провизию, а в пути напрямую зависишь от погоды, рельефа и надежности собственной техники. Это дает чувство свободы и контролируемого риска, которое невозможно получить в обычной поездке на автомобиле.
+                            </p>
                         </div>
-                        
+
+                        <div class="tour-section">
+                            <h2>Водные походы: по Волге под парусом</h2>
+
+                            <figure class="tour-fig tour-fig-right win-sunken-panel">
+                                <img src="resorse/images/boat1.webp" alt="подпись">
+                                <figcaption class="tour-caption">Я у паруса посреди волги</figcaption>
+                            </figure>
+
+                            <p>
+                                Один из самых запоминающихся моих маршрутов - автономный водный поход по Волге на <strong>надувной лодке с самодельным парусным вооружением</strong>, который продлился больше 20 дней. Вместо готового заводского комплекта использовался самодельный парусный каркас, что превратило поход еще и в настоящее инженерно-конструкторское испытание на воде. Лодку собрал мой товарищь Сергей Алексеевич Холин, в походе он занимал роль капитана.
+                            </p>
+                            <p>
+                                Идти под парусом по большой реке - совершенно особый опыт. Здесь нужно постоянно читать ветер, учитывать течение, судовой ход и рельеф берегов, вовремя настраивать такелаж (который, в угоду мастерства коснтруктора, требовал постоянного ухода) и следить за поведением лодки при порывах ветра. Когда парус наполняется и лодка без мотора и весел начинает уверенно резать волну, ощущение непередаваемое.
+                            </p>
+                            <p>
+                                Весь маршрут проходил в полностью автономном режиме: ночевки в палатках на диких берегах, готовка на костре, просушка вещей и постоянный контроль погоды. Прошли тогда Волгограда до Астрахани. Такой формат учит спокойствию, собранности и умению быстро принимать решения в меняющихся условиях.
+                            </p>
+
+                            <div class="tour-grid-2">
+                                <figure class="tour-fig win-sunken-panel">
+                                    <img src="resorse/images/boat.webp" alt="подпись">
+                                    <figcaption class="tour-caption">Место рулевого на лодке</figcaption>
+                                </figure>
+                                <figure class="tour-fig win-sunken-panel">
+                                    <img src="resorse/images/boat2.webp" alt="подпись">
+                                    <figcaption class="tour-caption">Проход по Астрахани</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+
+                        <div class="tour-section">
+                            <h2>Велотуризм и байкпакинг</h2>
+
+                            <figure class="tour-fig tour-fig-right win-sunken-panel">
+                                <img src="resorse/images/Bike2.webp" alt="подпись">
+                                <figcaption class="tour-caption">подпись</figcaption>
+                            </figure>
+
+                            <p>
+                                На суше основным инструментом для путешествий остается велосипед. Он дает идеальный баланс между скоростью и вовлеченностью: за день можно пройти больше сотни километров, но при этом ты чувствуешь каждый подъем, встречный ветер, утренний туман и смену пейзажей.
+                            </p>
+							<p>
+                                Велосипедные походы выбают разного масштаба. Начиная от прогулки по парку, заканчивая кругосветными путешествиями. Однако я практикую только два формата:
+                            </p>
+                            <ul>
+                                <li><strong>ПВД (Походы выходного дня):</strong> радиальные и линейные выезды на 80–150 км, с начевкой или без. Такие выезды позволяющие держать форму и разведывать навыки маршруты, а так же развивать навыки полевой кухни и ремонта. </li>
+                                <li><strong>Многодневный байкпакинг:</strong> автономные выезды с палаткой, когда все снаряжение компактно размещено прямо на раме велосипеда. Такой поход может начинаться прямо из дома, или с "заброса" на автобусе или электричку в отдаленные регионы страны</li>
+                            </ul>
+                        </div>
+
+                        <div class="tour-section">
+                            <h2>Почему я люблю походы? Потому что это отличный способ саморазвития:</h2>
+                            <ol>
+                                <li><strong>Выносливость и самодисциплина.</strong> Длинные переходы против ветра или затяжные подъемы учат распределять силы и доводить начатое до конца.</li>
+                                <li><strong>Планирование и ориентирование.</strong> Работа с топографическими картами, прогнозом ветра, профилем высот и расчетом запасов воды и еды.</li>
+                                <li><strong>Полевая инженерия.</strong> Умение на месте доработать парусный каркас, перевязать снасть, заштопать палатку, настроить трансмиссию или починить камеру подручными средствами.</li>
+                            </ol>
+
+                            <div class="tour-grid-2-land">
+                                <figure class="tour-fig win-sunken-panel">
+                                    <img src="resorse/images/Bike3.webp" alt="подпись">
+                                    <figcaption class="tour-caption">ПВД в Зуевке</figcaption>
+                                </figure>
+                                <figure class="tour-fig win-sunken-panel">
+                                    <img src="resorse/images/bike.webp" onerror="this.onerror=null; this.src='resorse/images/bike.jpg';" alt="подпись">
+                                    <figcaption class="tour-caption">ПВД в Зуевке</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+
                         <hr>
-                        
-                        <h2>Велосипедная культура в нашем университете</h2>
+
+                        <h2>Туристическая и велокультура в нашем университете</h2>
                         <p>
-                            На <a href="http://masters.donntu.ru/" target="_blank">портале магистров ДонНТУ</a> многие выпускники посвящали разделы велосипедам и активному туризму. Вот некоторые выпускники, чьи работы мне понравились:
+                            На <a href="http://masters.donntu.ru/" target="_blank">портале магистров ДонНТУ</a> многие выпускники посвящали индивидуальные разделы туризму, походам и велосипедам. Вот подборка работ, которые мне понравились:
                         </p>
 
                         <table class="resume-table" id="velo-alumni">
@@ -590,6 +649,44 @@
         <div class="win-statusbar">
             <div class="status-cell" id="doc-viewer-status">Документ загружен</div>
             <div class="status-cell fit">PDF</div>
+        </div>
+    </div>
+
+	<!-- ======================================================================
+         VIDEO PLAYER WINDOW (WINDOWS 95 MEDIA PLAYER)
+         ====================================================================== -->
+    <div id="video-player-window" class="win-window" data-win-title="MPlayer32.exe" style="display: none;">
+        <div class="win-title-bar">
+            <div class="win-title-text">
+                <span class="win-ui-icon" style="display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#ffff00;">&#9654;</span>
+                <span>MPlayer32.exe — Видео магистра</span>
+            </div>
+            <div class="win-controls">
+                <button class="win-btn" type="button" title="Свернуть" onclick="if(typeof minimizeWin === 'function') minimizeWin('video-player-window', event)">_</button>
+                <button class="win-btn" type="button" title="Развернуть / Восстановить" onclick="if(typeof resetWinPos === 'function') resetWinPos('video-player-window', event)">□</button>
+                <button class="win-btn close" type="button" title="Закрыть" onclick="if(typeof closeVideoPlayer === 'function') closeVideoPlayer(event)">✕</button>
+            </div>
+        </div>
+
+        <div class="win-window-body video-player-body">
+            <div class="mplayer-menubar">
+                <span><u>Ф</u>айл</span>
+                <span><u>П</u>равка</span>
+                <span><u>В</u>ид</span>
+                <span><u>В</u>оспроизведение</span>
+                <span><u>С</u>правка</span>
+            </div>
+
+            <div class="video-screen-panel win-sunken-panel">
+                <video id="master-video-el" controls playsinline preload="none">
+                    Ваш браузер не поддерживает воспроизведение MP4.
+                </video>
+            </div>
+        </div>
+
+        <div class="win-statusbar">
+            <div class="status-cell" id="video-player-status">Готово к воспроизведению</div>
+            <div class="status-cell fit">MP4</div>
         </div>
     </div>
 

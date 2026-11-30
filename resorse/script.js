@@ -2777,6 +2777,55 @@ function closeDocFrame(e) {
     renderTaskbarTabs();
 }
 
+
+function openVideoPlayer(videoUrl) {
+    const win = document.getElementById('video-player-window');
+    const video = document.getElementById('master-video-el');
+    const status = document.getElementById('video-player-status');
+    if (!win || !video) return;
+
+    win.style.display = 'flex';
+    win.classList.remove('win-closed', 'win-minimized');
+
+    if (video.getAttribute('data-current-src') !== videoUrl) {
+        video.src = videoUrl;
+        video.setAttribute('data-current-src', videoUrl);
+        video.load();
+    }
+
+    if (status) {
+        status.innerText = 'Воспроизведение: ' + videoUrl.split('/').pop();
+    }
+
+    if (typeof isMobileMode === 'function' && !isMobileMode()) {
+        if (typeof centerWindowOnScreen === 'function') centerWindowOnScreen(win);
+        void win.offsetWidth;
+        win.classList.add('win-open-anim');
+        if (typeof bringWindowToFront === 'function') bringWindowToFront(win);
+    }
+
+    video.play().catch(() => {});
+}
+
+function closeVideoPlayer(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    const win = document.getElementById('video-player-window');
+    const video = document.getElementById('master-video-el');
+
+    if (video) {
+        video.pause();
+        video.currentTime = 0;
+    }
+    if (win) {
+        win.classList.remove('win-maximized');
+        win.style.display = 'none';
+    }
+    if (typeof renderTaskbarTabs === 'function') renderTaskbarTabs();
+}
+
 window.addEventListener('hashchange', function() {
     switchTab(window.location.hash);
 });
@@ -2966,6 +3015,7 @@ function shutdownPC() {
     if (!overlay) return;
 
     if (typeof closeDoomEasterEgg === 'function') closeDoomEasterEgg();
+	if (typeof closeVideoPlayer === 'function') closeVideoPlayer();
     if (typeof closeDoomGuide === 'function') closeDoomGuide();
     if (typeof closeDocFrame === 'function') closeDocFrame();
 
@@ -3003,7 +3053,8 @@ const DESKTOP_WINDOW_IDS = [
     'contacts-window',
     'weather-window',
     'doc-viewer-window',
-    'doom-guide-window'
+    'doom-guide-window',
+    'video-player-window'
 ];
 
 let topWindowZ = 30;
@@ -3067,7 +3118,7 @@ function renderTaskbarTabs() {
     DESKTOP_WINDOW_IDS.forEach(id => {
         const win = document.getElementById(id);
         if (!win || win.classList.contains('win-closed')) return;
-        if ((id === 'doc-viewer-window' || id === 'doom-guide-window') && win.style.display === 'none') return;
+        if ((id === 'doc-viewer-window' || id === 'doom-guide-window' || id === 'video-player-window') && win.style.display === 'none') return;
 
         const isMin = win.classList.contains('win-minimized');
         const isAct = !isMin && activeWindowId === id;
@@ -3111,6 +3162,10 @@ function closeWin(id, event) {
     if (isMobileMode()) return;
     if (id === 'doc-viewer-window') {
         closeDocFrame(event);
+        return;
+    }
+    if (id === 'video-player-window') {
+        closeVideoPlayer(event);
         return;
     }
     const win = document.getElementById(id);
@@ -3405,5 +3460,10 @@ document.addEventListener('DOMContentLoaded', function() {
     updateTrayClock();
     setInterval(updateTrayClock, 15000);
     initDraggableWindows();
+
+    const profileWin = document.getElementById('header');
+    if (profileWin) {
+        bringWindowToFront(profileWin);
+    }
     renderTaskbarTabs();
 });
