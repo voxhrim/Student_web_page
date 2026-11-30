@@ -1,12 +1,11 @@
-
 # Student Web Project
 
-This is a student project developed for publication on the university's master's program portal.
+This is a student project developed for publication on a university master’s program portal.
 
-Artificial intelligence (AI) tools were used during the development process and the review of documentation.
+Artificial intelligence tools were used during the development process and for reviewing the documentation.
 
-The project's source code is open for anyone to study, use, and copy freely.
+The project’s source code is open: anyone is free to study, use, and copy it.
 
-## Purpose
+## Objective
 
-This project was created as part of coursework and demonstrates the structure and styling of a web page developed using HTML and CSS.
+The project was created as part of a course; it demonstrates the structure and design of a web page developed using HTML, CSS, and JS.
