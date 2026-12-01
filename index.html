@@ -117,19 +117,19 @@
                 <div class="icon-text">О себе.doc</div>
             </div>
 
-            <div class="desktop-icon-btn" onclick="if(typeof openDesktopTab === 'function') openDesktopTab('#scientific')" title="Вкладка: Научные труды">
-                <img src="resorse/images/icons/doc.png" alt="Scientific">
-                <div class="icon-text">Наука.doc</div>
-            </div>
-
             <div class="desktop-icon-btn" onclick="if(typeof openDesktopTab === 'function') openDesktopTab('#referat')" title="Вкладка: Реферат">
                 <img src="resorse/images/icons/doc.png" alt="Referat">
                 <div class="icon-text">Реферат.doc</div>
             </div>
+			
+			<div class="desktop-icon-btn" onclick="if(typeof openDesktopTab === 'function') openDesktopTab('#scientific')" title="Вкладка: Научные труды">
+                <img src="resorse/images/icons/doc.png" alt="Scientific">
+                <div class="icon-text">Научные труды.doc</div>
+            </div>
 
             <div class="desktop-icon-btn" onclick="if(typeof openDesktopTab === 'function') openDesktopTab('#individual')" title="Вкладка: Индивидуальный раздел">
                 <img src="resorse/images/icons/doc.png" alt="Individual">
-                <div class="icon-text">В седле.doc</div>
+                <div class="icon-text">Индивидуальный раздел.doc</div>
             </div>
 
             <div class="desktop-icon-btn icon-gap-bottom" onclick="if(typeof openDoomGuide === 'function') openDoomGuide()" title="Руководство по DuuM">
@@ -391,48 +391,349 @@
                         <h1>Библиотека материалов по теме выпускной работы</h1>
                         <hr>
                         
-                        <p style="background-color:#ffffcc; color: #800000; padding: 10px; border: 2px solid #808080;">
-                            <b style="color: red; font-size: 15px;">!</b> Список не полный.
-                        </p>
-
                         <h2>Собственные публикации и доклады</h2>
-                        <ol>
-                            <li class="lib">
-                                <a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/NVYuSPMELCh2026.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Назарюк В. Ю. - Создание прогнозной модели износостойкости литых чугунов (2026)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
-                                    Назарюк, В. Ю. Создание прогнозной модели износостойкости литых чугунов / В. Ю. Назарюк // Металлургия XXI столетия глазами молодых : Материалы Всероссийской научно-практической конференции молодых ученых и студентов. - Донецк: Донецкий национальный технический университет, 2026.
-                                </a>
-                                <p><span class="cat">Авторы:</span> В. Ю. Назарюк</p>
-                                <p><span class="cat">Описание:</span> Разработка прогнозной модели абразивной износостойкости отливок из высокохромистых чугунов.</p>
-                                <p><span class="cat">Действие:</span> 
-                                    <button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
-                                    <a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/NVYuSPMELCh2026.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'NVYuSPMELCh2026.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
-                                </p>
-                            </li>
+						<ol>
+						
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sravnitelnye_ispytaniya_materiala_otlivok_koles_shlamovykh_nasosov_na_abrazivnyy_iznos_2024.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Назарюк В. Ю., Симоненко В. И. - Сравнительные испытания материала отливок колес шламовых насосов (2024)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Назарюк, В. Ю. Сравнительные испытания материала отливок колес шламовых насосов на абразивный износ / В. Ю. Назарюк, В. И. Симоненко // Металлургия XXI столетия глазами молодых : Материалы X Международной научно-практической конференции молодых ученых и студентов (2024 г.). — Донецк : Донецкий национальный технический университет, 2024. — С. 14–15.
+								</a>
+								<p><span class="cat">Авторы:</span> В. Ю. Назарюк, В. И. Симоненко</p>
+								<p><span class="cat">Описание:</span> Сравнение абразивной износостойкости отливок из чугунов ИЧХ28 и ЧХ3 при трении о нежестко закрепленный абразив по ГОСТ 30480-97.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sravnitelnye_ispytaniya_materiala_otlivok_koles_shlamovykh_nasosov_na_abrazivnyy_iznos_2024.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Nazaryuk_V.Yu._Simonenko_V.I._-_Sravnitelnye_ispytaniya_materiala_otlivok_koles_shlamovykh_nasosov_na_abrazivnyy_iznos_2024.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+														
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sravnitelnye_ispytaniya_materiala_otlivok_koles_shlamovykh_nasosov_na_abrazivnyy_iznos_2025.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Назарюк В. Ю., Симоненко В. И. - Сравнительные испытания материала отливок колес шламовых насосов (2025)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Назарюк, В. Ю. Сравнительные испытания материала отливок колес шламовых насосов на абразивный износ / В. Ю. Назарюк, В. И. Симоненко // Металлургия XXI столетия глазами молодых : Материалы XI Международной научно-практической конференции молодых ученых и студентов (2025 г.). — Донецк : Донецкий национальный технический университет, 2025.
+								</a>
+								<p><span class="cat">Авторы:</span> В. Ю. Назарюк, В. И. Симоненко</p>
+								<p><span class="cat">Описание:</span> Результаты испытаний отлитых образцов из легированных чугунов ИЧХ13 и Г300 и построение регрессионных моделей износостойкости.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sravnitelnye_ispytaniya_materiala_otlivok_koles_shlamovykh_nasosov_na_abrazivnyy_iznos_2025.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Nazaryuk_V.Yu._Simonenko_V.I._-_Sravnitelnye_ispytaniya_materiala_otlivok_koles_shlamovykh_nasosov_na_abrazivnyy_iznos_2025.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
 
-                            <li class="lib">
-                                <a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/NVYuSEMOKShNAE2025.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Назарюк В. Ю., Симоненко В. И. - Сравнительные испытания материала отливок колес шламовых насосов (2025)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
-                                    Назарюк, В. Ю. Сравнительные испытания материала отливок колес шламовых насосов на абразивный износ / В. Ю. Назарюк, В. И. Симоненко // Металлургия XXI столетия глазами молодых : Материалы Всероссийской научно-практической конференции молодых ученых и студентов. - Донецк: Донецкий национальный технический университет, 2025. - С. 14-15.
-                                </a>
-                                <p><span class="cat">Авторы:</span> В. Ю. Назарюк, В. И. Симоненко</p>
-                                <p><span class="cat">Описание:</span> Результаты испытания отлитых образцов из высокохромистого чугуна.</p>
-                                <p><span class="cat">Действие:</span> 
-                                    <button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
-                                    <a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/NVYuSEMOKShNAE2025.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'NVYuSEMOKShNAE2025.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
-                                </p>
-                            </li>
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sozdanie_prognoznoy_modeli_iznosostoykosti_litykh_chugunov.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Назарюк В. Ю., Симоненко В. И. - Создание прогнозной модели износостойкости литых чугунов (2026)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Назарюк, В. Ю. Создание прогнозной модели износостойкости литых чугунов / В. Ю. Назарюк, В. И. Симоненко // Металлургия XXI столетия глазами молодых : Материалы XII Международной научно-практической конференции молодых ученых и студентов. — Донецк : Донецкий национальный технический университет, 2026.
+								</a>
+								<p><span class="cat">Авторы:</span> В. Ю. Назарюк, В. И. Симоненко</p>
+								<p><span class="cat">Описание:</span> Разработка ансамблевой прогнозной модели абразивной износостойкости отливок из высокохромистых чугунов на основе химического состава.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sozdanie_prognoznoy_modeli_iznosostoykosti_litykh_chugunov.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Nazaryuk_V.Yu._Simonenko_V.I._-_Sozdanie_prognoznoy_modeli_iznosostoykosti_litykh_chugunov.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+						</ol>
 
-                            <li class="lib">
-                                <a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/NVYuSEMOKShNAE2024.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Назарюк В. Ю., Симоненко В. И. - Сравнительные испытания материала отливок колес шламовых насосов (2024)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
-                                    Назарюк, В. Ю. Сравнительные испытания материала отливок колес шламовых насосов на абразивный износ / В. Ю. Назарюк, В. И. Симоненко // Металлургия XXI столетия глазами молодых : Материалы Всероссийской научно-практической конференции молодых ученых и студентов. - Донецк: Донецкий национальный технический университет, 2024. - С. 14-15.
-                                </a>
-                                <p><span class="cat">Авторы:</span> В. Ю. Назарюк, В. И. Симоненко</p>
-                                <p><span class="cat">Описание:</span> Результаты испытания отлитых образцов из высокохромистого чугуна.</p>
-                                <p><span class="cat">Действие:</span> 
-                                    <button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
-                                    <a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/NVYuSEMOKShNAE2024.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'NVYuSEMOKShNAE2024.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
-                                </p>
-                            </li>
-                        </ol>
+						<h2>Учебники, монографии и справочники по металлургии и материаловедению</h2>
+						<ol>
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Garber_M.E._-_Iznosostoykie_belye_chuguny_svoystva_struktura_tekhnologiya_ekspluatatsiya.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Гарбер М. Е. - Износостойкие белые чугуны (2010)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Гарбер, М. Е. Износостойкие белые чугуны: свойства, структура, технология, эксплуатация / М. Е. Гарбер. — Москва : Машиностроение, 2010. — 280 с.
+								</a>
+								<p><span class="cat">Авторы:</span> М. Е. Гарбер</p>
+								<p><span class="cat">Описание:</span> Фундаментальная монография по структуре, легированию, термической обработке, литейным свойствам и эксплуатации отливок из белых износостойких чугунов.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Garber_M.E._-_Iznosostoykie_belye_chuguny_svoystva_struktura_tekhnologiya_ekspluatatsiya.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Garber_M.E._-_Iznosostoykie_belye_chuguny_svoystva_struktura_tekhnologiya_ekspluatatsiya.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Gavrilyuk_V.P._Tikhonovich_V.I._Shalevskaya_I.A._Gutko_Yu.I._-_Abrazivostoykie_vysokokhromistye_chuguny.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Гаврилюк В. П. и др. - Абразивостойкие высокохромистые чугуны (2010)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Гаврилюк, В. П. Абразивостойкие высокохромистые чугуны / В. П. Гаврилюк, В. И. Тихонович, И. А. Шалевская, Ю. И. Гутько. — Луганск : Ноулидж, 2010.
+								</a>
+								<p><span class="cat">Авторы:</span> В. П. Гаврилюк, В. И. Тихонович, И. А. Шалевская, Ю. И. Гутько</p>
+								<p><span class="cat">Описание:</span> Монография о закономерностях формирования структуры, карбидной фазы и абразивной износостойкости высокохромистых чугунов.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Gavrilyuk_V.P._Tikhonovich_V.I._Shalevskaya_I.A._Gutko_Yu.I._-_Abrazivostoykie_vysokokhromistye_chuguny.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Gavrilyuk_V.P._Tikhonovich_V.I._Shalevskaya_I.A._Gutko_Yu.I._-_Abrazivostoykie_vysokokhromistye_chuguny.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Zharkova_V.F._Grebnev_Yu.V._-_Vnepechnye_metody_obrabotki_stali.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Жаркова В. Ф., Гребнев Ю. В. - Внепечные методы обработки стали (2018)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Жаркова, В. Ф. Внепечные методы обработки стали : учеб.-метод. пособие по выполнению практических и лабораторных работ / В. Ф. Жаркова, Ю. В. Гребнев. — Волгоград : ВолгГТУ, 2018. — 36 с.
+								</a>
+								<p><span class="cat">Авторы:</span> В. Ф. Жаркова, Ю. В. Гребнев</p>
+								<p><span class="cat">Описание:</span> Учебно-методическое пособие по инокулирующему и стабилизирующему модифицированию чугунов и сталей, раскислению, рафинированию и фильтрации расплавов.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Zharkova_V.F._Grebnev_Yu.V._-_Vnepechnye_metody_obrabotki_stali.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Zharkova_V.F._Grebnev_Yu.V._-_Vnepechnye_metody_obrabotki_stali.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Rabinowicz_E._-_Friction_and_Wear_of_Materials.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Rabinowicz E. - Friction and Wear of Materials (1995)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Rabinowicz, E. Friction and Wear of Materials / E. Rabinowicz. — 2nd ed. — New York : John Wiley &amp; Sons, 1995. — 315 p.
+								</a>
+								<p><span class="cat">Авторы:</span> E. Rabinowicz</p>
+								<p><span class="cat">Описание:</span> Классический учебник по трибологии, механизмам адгезионного, абразивного, усталостного и эрозионного изнашивания материалов.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Rabinowicz_E._-_Friction_and_Wear_of_Materials.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Rabinowicz_E._-_Friction_and_Wear_of_Materials.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Turkdogan_E.T._-_Fundamentals_of_Steelmaking.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Turkdogan E. T. - Fundamentals of Steelmaking (1996)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Turkdogan, E. T. Fundamentals of Steelmaking / E. T. Turkdogan. — London : The Institute of Materials, 1996. — 331 p.
+								</a>
+								<p><span class="cat">Авторы:</span> E. T. Turkdogan</p>
+								<p><span class="cat">Описание:</span> Физико-химические и термодинамические основы сталеплавильных процессов, раскисления, шлакообразования и взаимодействия металла с газовой фазой.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Turkdogan_E.T._-_Fundamentals_of_Steelmaking.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Turkdogan_E.T._-_Fundamentals_of_Steelmaking.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Ghosh_A._Chatterjee_A._-_Ironmaking_and_Steelmaking_Theory_and_Practice.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Ghosh A., Chatterjee A. - Ironmaking and Steelmaking (2008)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Ghosh, A. Ironmaking and Steelmaking: Theory and Practice / A. Ghosh, A. Chatterjee. — New Delhi : PHI Learning, 2008.
+								</a>
+								<p><span class="cat">Авторы:</span> A. Ghosh, A. Chatterjee</p>
+								<p><span class="cat">Описание:</span> Учебник по теории и практике производства чугуна и стали, включая плавку в электропечах и внепечную обработку расплава.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Ghosh_A._Chatterjee_A._-_Ironmaking_and_Steelmaking_Theory_and_Practice.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Ghosh_A._Chatterjee_A._-_Ironmaking_and_Steelmaking_Theory_and_Practice.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+						
+						</ol>
+
+						<h2>Научные статьи по структуре, легированию и термообработке износостойких чугунов</h2>
+						<ol>
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Konovalov_N.A._Krymov_V.N._Simonenko_V.I._-_Sravnitelnoe_issledovanie_struktury_i_svoystv_vysokokhromistykh_chugunov.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Коновалов Н. А., Крымов В. Н., Симоненко В. И. - Сравнительное исследование структуры и свойств высокохромистых чугунов', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Коновалов, Н. А. Сравнительное исследование структуры и свойств высокохромистых чугунов / Н. А. Коновалов, В. Н. Крымов, В. И. Симоненко. — Донецк : Донецкий национальный технический университет.
+								</a>
+								<p><span class="cat">Авторы:</span> Н. А. Коновалов, В. Н. Крымов, В. И. Симоненко</p>
+								<p><span class="cat">Описание:</span> Сравнительный анализ микроструктуры, твердости и абразивной износостойкости образцов из отработавших рабочих колес шламовых насосов (ИЧХ28Н2 и чугун Metso).</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Konovalov_N.A._Krymov_V.N._Simonenko_V.I._-_Sravnitelnoe_issledovanie_struktury_i_svoystv_vysokokhromistykh_chugunov.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Konovalov_N.A._Krymov_V.N._Simonenko_V.I._-_Sravnitelnoe_issledovanie_struktury_i_svoystv_vysokokhromistykh_chugunov.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Anikeev_A.N._Sedukhin_V.V._Sergeev_D.V._-_Razrabotka_rezhimov_termicheskoy_obrabotki_chuguna_marki_ChKh16N2_s_tselyu_uvelicheniya_iznosostoykosti.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Аникеев А. Н., Седухин В. В., Сергеев Д. В. - Разработка режимов термической обработки чугуна марки ЧХ16Н2 (2015)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Аникеев, А. Н. Разработка режимов термической обработки чугуна марки ЧХ16Н2 с целью увеличения износостойкости / А. Н. Аникеев, В. В. Седухин, Д. В. Сергеев // Universum: Технические науки : электрон. научн. журн. — 2015. — № 6 (18).
+								</a>
+								<p><span class="cat">Авторы:</span> А. Н. Аникеев, В. В. Седухин, Д. В. Сергеев</p>
+								<p><span class="cat">Описание:</span> Экспериментальный подбор режимов отжига и закалки для повышения твердости и абразивной износостойкости лопаток бетоносмесителя из чугуна ЧХ16Н2.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Anikeev_A.N._Sedukhin_V.V._Sergeev_D.V._-_Razrabotka_rezhimov_termicheskoy_obrabotki_chuguna_marki_ChKh16N2_s_tselyu_uvelicheniya_iznosostoykosti.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Anikeev_A.N._Sedukhin_V.V._Sergeev_D.V._-_Razrabotka_rezhimov_termicheskoy_obrabotki_chuguna_marki_ChKh16N2_s_tselyu_uvelicheniya_iznosostoykosti.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Mirzaev_D.A._Koryagin_Yu.D._Kulikov_A.A._Sozykina_A.S._-_Termicheskaya_obrabotka_otlivok_iz_belogo_iznosostoykogo_chuguna.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Мирзаев Д. А. и др. - Термическая обработка отливок из белого износостойкого чугуна (2013)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Мирзаев, Д. А. Термическая обработка отливок из белого износостойкого чугуна / Д. А. Мирзаев, Ю. Д. Корягин, А. А. Куликов, А. С. Созыкина // Вестник ЮУрГУ. Серия «Металлургия». — 2013. — Т. 13, № 2. — С. 111–115.
+								</a>
+								<p><span class="cat">Авторы:</span> Д. А. Мирзаев, Ю. Д. Корягин, А. А. Куликов, А. С. Созыкина</p>
+								<p><span class="cat">Описание:</span> Оптимизация температурно-временных параметров перекристаллизации и воздушной закалки хромомолибденового белого чугуна для повышения твердости и ударной вязкости.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Mirzaev_D.A._Koryagin_Yu.D._Kulikov_A.A._Sozykina_A.S._-_Termicheskaya_obrabotka_otlivok_iz_belogo_iznosostoykogo_chuguna.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Mirzaev_D.A._Koryagin_Yu.D._Kulikov_A.A._Sozykina_A.S._-_Termicheskaya_obrabotka_otlivok_iz_belogo_iznosostoykogo_chuguna.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Baranovskiy_A.E._Ilyushenko_V.M._Baranovskiy_E.F._Korotkin_G.P._-_Povyshenie_resursa_raboty_detaley_iz_iznosostoykikh_khromistykh_chugunov.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Барановский А. Э. и др. - Повышение ресурса работы деталей из износостойких хромистых чугунов (2011)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Барановский, А. Э. Повышение ресурса работы деталей из износостойких хромистых чугунов / А. Э. Барановский, В. М. Ильюшенко, Э. Ф. Барановский, Г. П. Короткин // Литейное производство. — 2011. — № 2. — С. 15–18.
+								</a>
+								<p><span class="cat">Авторы:</span> А. Э. Барановский, В. М. Ильюшенко, Э. Ф. Барановский, Г. П. Короткин</p>
+								<p><span class="cat">Описание:</span> Сопоставление экономнолегированных эвтектических хромистых чугунов и влияние способа литья (песчаные, комбинированные формы, кокиль) на ресурс деталей.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Baranovskiy_A.E._Ilyushenko_V.M._Baranovskiy_E.F._Korotkin_G.P._-_Povyshenie_resursa_raboty_detaley_iz_iznosostoykikh_khromistykh_chugunov.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Baranovskiy_A.E._Ilyushenko_V.M._Baranovskiy_E.F._Korotkin_G.P._-_Povyshenie_resursa_raboty_detaley_iz_iznosostoykikh_khromistykh_chugunov.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Baranovskiy_K.E._Ilyushenko_V.M._-_Mekhanicheskie_svoystva_khromistykh_chugunov_evtekticheskogo_sostava.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Барановский К. Э., Ильюшенко В. М. - Механические свойства хромистых чугунов эвтектического состава (2008)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Барановский, К. Э. Механические свойства хромистых чугунов эвтектического состава / К. Э. Барановский, В. М. Ильюшенко // Литье и металлургия. — 2008. — № 2 (46). — С. 23–24.
+								</a>
+								<p><span class="cat">Авторы:</span> К. Э. Барановский, В. М. Ильюшенко</p>
+								<p><span class="cat">Описание:</span> Сравнение твердости, предела прочности при растяжении и ударной вязкости чугунов Х28Н2, Х16М3 и 320Х18 в литом и термообработанном состояниях.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Baranovskiy_K.E._Ilyushenko_V.M._-_Mekhanicheskie_svoystva_khromistykh_chugunov_evtekticheskogo_sostava.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Baranovskiy_K.E._Ilyushenko_V.M._-_Mekhanicheskie_svoystva_khromistykh_chugunov_evtekticheskogo_sostava.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Idrazov_S-E.S._Tepsaev_A.N._Shabuev_S.A-V._Tepsaev_N.A-V._Patiev_T.S._-_Issledovaniya_abrazivnoy_iznosostoykosti_vysokokhromistogo_chuguna_legirovannogo_titanom.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Идразов С.-Э. С. и др. - Исследования абразивной износостойкости высокохромистого чугуна, легированного титаном (2005)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Идразов, С.-Э. С. Исследования абразивной износостойкости высокохромистого чугуна, легированного титаном / С.-Э. С. Идразов, А. Н. Тепсаев, С. А.-В. Шабуев, Н. А.-В. Тепсаев, Т. С. Патиев // ГГНИ им. акад. М. Д. Миллионщикова. — 2005. — С. 168–173.
+								</a>
+								<p><span class="cat">Авторы:</span> С.-Э. С. Идразов, А. Н. Тепсаев, С. А.-В. Шабуев, Н. А.-В. Тепсаев, Т. С. Патиев</p>
+								<p><span class="cat">Описание:</span> Влияние добавок титана (0,5–2,0 %) и режимов закалки и отпуска на твердость и абразивную износостойкость чугуна 260Х28.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Idrazov_S-E.S._Tepsaev_A.N._Shabuev_S.A-V._Tepsaev_N.A-V._Patiev_T.S._-_Issledovaniya_abrazivnoy_iznosostoykosti_vysokokhromistogo_chuguna_legirovannogo_titanom.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Idrazov_S-E.S._Tepsaev_A.N._Shabuev_S.A-V._Tepsaev_N.A-V._Patiev_T.S._-_Issledovaniya_abrazivnoy_iznosostoykosti_vysokokhromistogo_chuguna_legirovannogo_titanom.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+						</ol>
+
+						<h2>Статьи по индукционной плавке, расчету шихты и угару элементов</h2>
+						<ol>
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Rumyantseva_G.A._Kabishov_S.M._Ratnikov_P.E._Shenets_S.L._-_Eksperimentalnye_issledovaniya_ugara_legiruyushchikh_elementov_pri_vyplavke_khromistykh_chugunov_v_induktsionnykh_pechakh.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Румянцева Г. А. и др. - Экспериментальные исследования угара легирующих элементов при выплавке хромистых чугунов', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Румянцева, Г. А. Экспериментальные исследования угара легирующих элементов при выплавке хромистых чугунов в индукционных печах / Г. А. Румянцева, С. М. Кабишов, П. Э. Ратников, С. Л. Шенец. — Минск : БНТУ. — С. 70–75.
+								</a>
+								<p><span class="cat">Авторы:</span> Г. А. Румянцева, С. М. Кабишов, П. Э. Ратников, С. Л. Шенец</p>
+								<p><span class="cat">Описание:</span> Экспериментальная оценка угара C, Si, Mn, Cr, P и S при выплавке хромистого чугуна в индукционной тигельной печи повышенной частоты YR-120-IGBT.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Rumyantseva_G.A._Kabishov_S.M._Ratnikov_P.E._Shenets_S.L._-_Eksperimentalnye_issledovaniya_ugara_legiruyushchikh_elementov_pri_vyplavke_khromistykh_chugunov_v_induktsionnykh_pechakh.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Rumyantseva_G.A._Kabishov_S.M._Ratnikov_P.E._Shenets_S.L._-_Eksperimentalnye_issledovaniya_ugara_legiruyushchikh_elementov_pri_vyplavke_khromistykh_chugunov_v_induktsionnykh_pechakh.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Jafari-Ramiani_A._Yousefi_D._Mohajeri_M._-_Iterative_Standard_Strategy_for_Non-Linear_Optimization_in_Melting_Furnace_Charge_Calculations.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Jafari-Ramiani A., Yousefi D., Mohajeri M. - Iterative Standard Strategy for Non-Linear Optimization in Melting Furnace Charge Calculations (2021)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Jafari-Ramiani, A. Iterative Standard Strategy for Non-Linear Optimization in Melting Furnace Charge Calculations / A. Jafari-Ramiani, D. Yousefi, M. Mohajeri // International Journal of Metalcasting. — 2021. — Vol. 16. — P. 1423–1432.
+								</a>
+								<p><span class="cat">Авторы:</span> A. Jafari-Ramiani, D. Yousefi, M. Mohajeri</p>
+								<p><span class="cat">Описание:</span> Итерационная модель линейного программирования для расчета оптимальной шихты индукционной печи с учетом угара элементов, загрязненности лома и «болота».</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Jafari-Ramiani_A._Yousefi_D._Mohajeri_M._-_Iterative_Standard_Strategy_for_Non-Linear_Optimization_in_Melting_Furnace_Charge_Calculations.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Jafari-Ramiani_A._Yousefi_D._Mohajeri_M._-_Iterative_Standard_Strategy_for_Non-Linear_Optimization_in_Melting_Furnace_Charge_Calculations.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Seidu_S.O._Onigbajumo_A._-_Development_of_Charge_Calculation_Program_for_Target_Steel_in_Induction_Furnace.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Seidu S. O., Onigbajumo A. - Development of Charge Calculation Program for Target Steel in Induction Furnace (2015)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Seidu, S. O. Development of charge calculation program for target steel in induction furnace / S. O. Seidu, A. Onigbajumo // Leonardo Electronic Journal of Practices and Technologies. — 2015. — Issue 27. — P. 81–97.
+								</a>
+								<p><span class="cat">Авторы:</span> S. O. Seidu, A. Onigbajumo</p>
+								<p><span class="cat">Описание:</span> Алгоритм и программа расчета материального баланса и подшихтовки ферросплавов при плавке в индукционной печи с учетом коэффициентов усвоения элементов.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Seidu_S.O._Onigbajumo_A._-_Development_of_Charge_Calculation_Program_for_Target_Steel_in_Induction_Furnace.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Seidu_S.O._Onigbajumo_A._-_Development_of_Charge_Calculation_Program_for_Target_Steel_in_Induction_Furnace.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+						</ol>
+
+						<h2>Литература по регрессионному анализу, машинному обучению и оптимизации</h2>
+						<ol>
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Montgomery_D.C._Peck_E.A._Vining_G.G._-_Introduction_to_Linear_Regression_Analysis.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Montgomery D. C., Peck E. A., Vining G. G. - Introduction to Linear Regression Analysis (2012)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Montgomery, D. C. Introduction to Linear Regression Analysis / D. C. Montgomery, E. A. Peck, G. G. Vining. — 5th ed. — Hoboken, NJ : John Wiley &amp; Sons, 2012. — 645 p.
+								</a>
+								<p><span class="cat">Авторы:</span> D. C. Montgomery, E. A. Peck, G. G. Vining</p>
+								<p><span class="cat">Описание:</span> Руководство по множественной линейной регрессии, дисперсионному анализу (ANOVA), диагностике мультиколлинеарности и проверке адекватности моделей.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Montgomery_D.C._Peck_E.A._Vining_G.G._-_Introduction_to_Linear_Regression_Analysis.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Montgomery_D.C._Peck_E.A._Vining_G.G._-_Introduction_to_Linear_Regression_Analysis.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/James_G._Witten_D._Hastie_T._Tibshirani_R._-_An_Introduction_to_Statistical_Learning_with_Applications_in_R.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'James G. et al. - An Introduction to Statistical Learning (2021)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									James, G. An Introduction to Statistical Learning: with Applications in R / G. James, D. Witten, T. Hastie, R. Tibshirani. — 2nd ed. — New York : Springer, 2021.
+								</a>
+								<p><span class="cat">Авторы:</span> G. James, D. Witten, T. Hastie, R. Tibshirani</p>
+								<p><span class="cat">Описание:</span> Учебник по статистическому обучению, линейной регрессии, кросс-валидации, методам регуляризации (Ridge, Lasso) и ансамблевым моделям.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/James_G._Witten_D._Hastie_T._Tibshirani_R._-_An_Introduction_to_Statistical_Learning_with_Applications_in_R.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'James_G._Witten_D._Hastie_T._Tibshirani_R._-_An_Introduction_to_Statistical_Learning_with_Applications_in_R.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Tibshirani_R._-_Regression_Shrinkage_and_Selection_via_the_Lasso.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Tibshirani R. - Regression Shrinkage and Selection via the Lasso (1996)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Tibshirani, R. Regression Shrinkage and Selection via the Lasso / R. Tibshirani // Journal of the Royal Statistical Society. Series B (Methodological). — 1996. — Vol. 58, No. 1. — P. 267–288.
+								</a>
+								<p><span class="cat">Авторы:</span> R. Tibshirani</p>
+								<p><span class="cat">Описание:</span> Оригинальная научная статья по методу L1-регуляризации (Lasso) для отбора значимых признаков и сжатия коэффициентов регрессионных моделей.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Tibshirani_R._-_Regression_Shrinkage_and_Selection_via_the_Lasso.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Tibshirani_R._-_Regression_Shrinkage_and_Selection_via_the_Lasso.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Zou_H._Hastie_T._-_Regularization_and_Variable_Selection_via_the_Elastic_Net.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Zou H., Hastie T. - Regularization and Variable Selection via the Elastic Net (2005)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Zou, H. Regularization and Variable Selection via the Elastic Net / H. Zou, T. Hastie // Journal of the Royal Statistical Society. Series B (Statistical Methodology). — 2005. — Vol. 67, No. 2. — P. 301–320.
+								</a>
+								<p><span class="cat">Авторы:</span> H. Zou, T. Hastie</p>
+								<p><span class="cat">Описание:</span> Оригинальная статья по методу Elastic Net, объединяющему L1- и L2-штрафы для устойчивого построения моделей при коррелированных факторах.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Zou_H._Hastie_T._-_Regularization_and_Variable_Selection_via_the_Elastic_Net.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Zou_H._Hastie_T._-_Regularization_and_Variable_Selection_via_the_Elastic_Net.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+						</ol>
+
+						<h2>Переводы публикаций на английский язык</h2>
+						<ol>
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Development_of_a_Predictive_Model_for_Wear_Resistance_of_Cast_Irons.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Nazaryuk V. Yu., Simonenko V. I. - Development of a Predictive Model for Wear Resistance of Cast Irons (2026)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Nazariuk, V. Yu. Development of a Predictive Model for Wear Resistance of Cast Irons / V. Yu. Nazariuk, V. I. Simonenko // Donetsk National Technical University. — 2026.
+								</a>
+								<p><span class="cat">Авторы:</span> V. Yu. Nazariuk, V. I. Simonenko</p>
+								<p><span class="cat">Описание:</span> Перевод на английский язык статьи 2026 года о разработке ансамблевой прогнозной модели абразивной износостойкости литых чугунов.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Development_of_a_Predictive_Model_for_Wear_Resistance_of_Cast_Irons.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Nazariuk_V.Yu._Simonenko_V.I._-_Development_of_a_Predictive_Model_for_Wear_Resistance_of_Cast_Irons.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Comparative_Abrasive_Wear_Tests_of_Slurry_Pump_Impeller_Casting_Materials_2025.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Nazaryuk V. Yu., Simonenko V. I. - Comparative Abrasive Wear Tests of Slurry Pump Impeller Casting Materials (2025)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Nazariuk, V. Yu. Comparative Abrasive Wear Tests of Slurry Pump Impeller Casting Materials / V. Yu. Nazariuk, V. I. Simonenko // Metallurgy of the 21st Century Through the Eyes of the Young : Proceedings of the XI International Scientific and Practical Conference of Young Scientists and Students (May 2025). — Donetsk : DonNTU, 2025.
+								</a>
+								<p><span class="cat">Авторы:</span> V. Yu. Nazariuk, V. I. Simonenko</p>
+								<p><span class="cat">Описание:</span> Перевод на английский язык доклада 2025 года по сравнительным испытаниям чугунов ИЧХ13 и Г300 и регрессионным моделям износостойкости.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Comparative_Abrasive_Wear_Tests_of_Slurry_Pump_Impeller_Casting_Materials_2025.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Nazariuk_V.Yu._Simonenko_V.I._-_Comparative_Abrasive_Wear_Tests_of_Slurry_Pump_Impeller_Casting_Materials_2025.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Comparative_Abrasive_Wear_Tests_of_Slurry_Pump_Impeller_Casting_Materials_2024.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Nazaryuk V. Yu., Simonenko V. I. - Comparative Abrasive Wear Tests of Slurry Pump Impeller Casting Materials (2024)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Nazariuk, V. Yu. Comparative Abrasive Wear Tests of Slurry Pump Impeller Casting Materials / V. Yu. Nazariuk, V. I. Simonenko // Metallurgy of the 21st Century Through the Eyes of the Young : Proceedings of the X International Scientific and Practical Conference of Young Scientists and Students (May 28–29, 2024). — Donetsk : DonNTU, 2024. — P. 14–15.
+								</a>
+								<p><span class="cat">Авторы:</span> V. Yu. Nazariuk, V. I. Simonenko</p>
+								<p><span class="cat">Описание:</span> Перевод на английский язык доклада 2024 года о сравнительных испытаниях отливок рабочих колес шламовых насосов из чугунов ИЧХ28 и ЧХ3.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Comparative_Abrasive_Wear_Tests_of_Slurry_Pump_Impeller_Casting_Materials_2024.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Nazariuk_V.Yu._Simonenko_V.I._-_Comparative_Abrasive_Wear_Tests_of_Slurry_Pump_Impeller_Casting_Materials_2024.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Konovalov_N.A._Krymov_V.N._Simonenko_V.I._-_Comparative%20Study_of_the_Structure_and_Properties_of_High-Chromium_Cast_Irons.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Konovalov N. A., Krymov V. N., Simonenko V. I. - Comparative Study of the Structure and Properties of High-Chromium Cast Irons', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Konovalov, N. A. Comparative Study of the Structure and Properties of High-Chromium Cast Irons / N. A. Konovalov, V. N. Krymov, V. I. Simonenko // Donetsk National Technical University.
+								</a>
+								<p><span class="cat">Авторы:</span> N. A. Konovalov, V. N. Krymov, V. I. Simonenko</p>
+								<p><span class="cat">Описание:</span> Перевод на английский язык статьи по сравнительному анализу микроструктуры и износостойкости чугунов ИЧХ28Н2 и Metso для рабочих колес шламовых насосов.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Konovalov_N.A._Krymov_V.N._Simonenko_V.I._-_Comparative%20Study_of_the_Structure_and_Properties_of_High-Chromium_Cast_Irons.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Konovalov_N.A._Krymov_V.N._Simonenko_V.I._-_Comparative Study_of_the_Structure_and_Properties_of_High-Chromium_Cast_Irons.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+
+							<li class="lib">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Krymov_V.N._Chebanu_D.V._-_Influence_of_Heat_Treatment_on_the_Structure_and_Wear_Resistance_of_High-Chromium_Cast_Iron.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Krymov V. N., Chebanu D. V. - Influence of Heat Treatment on the Structure and Wear Resistance of High-Chromium Cast Iron', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+									Krymov, V. N. Influence of Heat Treatment on the Structure and Wear Resistance of High-Chromium Cast Iron / V. N. Krymov, D. V. Chebanu // Donbass of the Future Through the Eyes of Young Scientists. — Donetsk : DonNTU. — P. 215–219.
+								</a>
+								<p><span class="cat">Авторы:</span> V. N. Krymov, D. V. Chebanu</p>
+								<p><span class="cat">Описание:</span> Перевод на английский язык статьи о влиянии отжига и закалки с низким отпуском на микротвердость матрицы и абразивную износостойкость чугуна ИЧХ28Н2.</p>
+								<p><span class="cat">Действие:</span> 
+									<button class="button color" onclick="var a = this.closest('li').querySelector('a'); if(typeof loadDocFrame === 'function') loadDocFrame(a.href, a.textContent.trim(), this);" style="font-size: 12px; padding: 4px 10px;">Просмотреть PDF в окне</button> 
+									<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Krymov_V.N._Chebanu_D.V._-_Influence_of_Heat_Treatment_on_the_Structure_and_Wear_Resistance_of_High-Chromium_Cast_Iron.pdf" onclick="if(typeof downloadPdfDirect === 'function') { downloadPdfDirect(this.href, 'Krymov_V.N._Chebanu_D.V._-_Influence_of_Heat_Treatment_on_the_Structure_and_Wear_Resistance_of_High-Chromium_Cast_Iron.pdf', this); return false; }" style="margin-left: 10px;">[Скачать PDF]</a>
+								</p>
+							</li>
+						</ol>
 
                         <!-- Простой встроенный просмотрщик PDF только для мобильной версии -->
                         <div id="mobile-pdf-box" class="mobile-pdf-box" style="display: none;">
