@@ -370,25 +370,530 @@
                         </table>
                     </div>
 
-                    <!-- TAB 2: MASTER THESIS ABSTRACT -->
+                   <!-- TAB 2: MASTER THESIS ABSTRACT -->
                     <div id="referat" class="tab-content">
                         <h1>Реферат по теме выпускной работы</h1>
                         <hr>
 
-                        <p class="comment">
-                            Сейчас тут бак. работа, маг. пока нету :/
-                        </p>
+                        <!-- Оглавление (якорная навигация без перезаписи hash вкладки) -->
+                        <nav class="ref-toc win-sunken-panel" aria-label="Содержание реферата">
+                            <div class="ref-toc-title">Содержание</div>
+                            <ul class="ref-toc-list">
+                                <li><a href="#ref-intro" onclick="return scrollToRefAnchor('ref-intro', event)">Введение</a></li>
+                                <li>
+                                    <a href="#ref-sec1" onclick="return scrollToRefAnchor('ref-sec1', event)">Раздел 1. Теоретические основы формирования износостойкости белых хромистых чугунов</a>
+                                    <ul>
+                                        <li><a href="#ref-sec1-1" onclick="return scrollToRefAnchor('ref-sec1-1', event)">1.1. Механизмы абразивного изнашивания материалов деталей проточной части шламовых насосов</a></li>
+                                        <li><a href="#ref-sec1-2" onclick="return scrollToRefAnchor('ref-sec1-2', event)">1.2. Влияние фазового состава и морфологии карбидной фазы на износостойкость</a></li>
+                                        <li><a href="#ref-sec1-3" onclick="return scrollToRefAnchor('ref-sec1-3', event)">1.3. Роль металлической матрицы и эффект динамического деформационного упрочнения</a></li>
+                                        <li><a href="#ref-sec1-4" onclick="return scrollToRefAnchor('ref-sec1-4', event)">1.4. Особенности выплавки чугунов в индукционных печах и формообразования по технологии ЛГМ</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#ref-sec2" onclick="return scrollToRefAnchor('ref-sec2', event)">Раздел 2. Материалы и методика экспериментальных исследований</a>
+                                    <ul>
+                                        <li><a href="#ref-sec2-1" onclick="return scrollToRefAnchor('ref-sec2-1', event)">2.1. Получение опытных отливок и подготовка образцов</a></li>
+                                        <li><a href="#ref-sec2-2" onclick="return scrollToRefAnchor('ref-sec2-2', event)">2.2. Методика трибологических испытаний на абразивный износ</a></li>
+                                        <li><a href="#ref-sec2-3" onclick="return scrollToRefAnchor('ref-sec2-3', event)">2.3. Методы металлографических, дюрометрических исследований и математической обработки данных</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#ref-sec3" onclick="return scrollToRefAnchor('ref-sec3', event)">Раздел 3. Экспериментальные результаты и их обсуждение</a>
+                                    <ul>
+                                        <li><a href="#ref-sec3-1" onclick="return scrollToRefAnchor('ref-sec3-1', event)">3.1. Результаты трибологических испытаний и дисперсионный анализ шихтовых факторов</a></li>
+                                        <li><a href="#ref-sec3-2" onclick="return scrollToRefAnchor('ref-sec3-2', event)">3.2. Математическое моделирование износостойкости по химическому составу и причины его ограничений</a></li>
+                                        <li><a href="#ref-sec3-3" onclick="return scrollToRefAnchor('ref-sec3-3', event)">3.3. Взаимосвязь микроструктуры, твердости и износостойкости сплавов</a></li>
+                                        <li><a href="#ref-sec3-4" onclick="return scrollToRefAnchor('ref-sec3-4', event)">3.4. Влияние режимов термической обработки на фазовый состав и повышение износостойкости</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#ref-sec4" onclick="return scrollToRefAnchor('ref-sec4', event)">Раздел 4. Разработка технологических рекомендаций для производства деталей шламовых насосов</a>
+                                    <ul>
+                                        <li><a href="#ref-sec4-1" onclick="return scrollToRefAnchor('ref-sec4-1', event)">4.1. Оптимизация шихтового состава и вовлечение оборотного лома</a></li>
+                                        <li><a href="#ref-sec4-2" onclick="return scrollToRefAnchor('ref-sec4-2', event)">4.2. Регламентация температурно-временных параметров индукционной плавки</a></li>
+                                        <li><a href="#ref-sec4-3" onclick="return scrollToRefAnchor('ref-sec4-3', event)">4.3. Регламент термической обработки литых деталей шламовых насосов</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#ref-conclusion" onclick="return scrollToRefAnchor('ref-conclusion', event)">Заключение</a></li>
+                                <li><a href="#ref-refs" onclick="return scrollToRefAnchor('ref-refs', event)">Список использованных источников</a></li>
+                            </ul>
+                        </nav>
 
-                        <!-- Встроенный просмотрщик PDF -->
-                        <div class="article-view-box win-sunken-panel" style="margin-bottom: 20px;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                                <h3 style="margin: 0; color: #000080;">Документ: Реферат магистра</h3>
-                                <a href="resorse/pdf/referat.pdf" target="_blank" download class="button color" style="font-size: 13px; text-decoration: none;">
-                                    <img src="resorse/images/icons/save.png" alt="" class="win-ui-icon" style="margin-right: 4px;" onerror="this.style.display='none'">Скачать PDF
-                                </a>
+                        <article class="referat-doc">
+
+                            <!-- ВВЕДЕНИЕ -->
+                            <h2 id="ref-intro">Введение</h2>
+                            <p>
+                                <strong>Актуальность проблемы.</strong> Эксплуатационная надежность и долговечность горно-обогатительного и угледобывающего оборудования определяются интенсивностью изнашивания его узлов и проточных трактов. При откачке шахтных вод, водоугольного шлама и пульпы рабочие органы шламовых насосов (колеса, крыльчатки, бронедиски) непрерывно подвергаются агрессивному гидроабразивному воздействию твердых минеральных частиц <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1]</a>. До 90&nbsp;% всех случаев выхода из строя горного оборудования обусловлено процессами фрикционно-абразивного разрушения при контактном взаимодействии с породой <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1]</a>. Высокая скорость износа проточной части шламовых насосов приводит к систематическим аварийным остановкам технологических линий, снижению объемного КПД перекачивающих агрегатов и колоссальным экономическим потерям, связанным с частой заменой быстроизнашивающихся компонентов <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">2]</a>.
+                            </p>
+                            <p>
+                                Традиционно применяемые углеродистые стали, литая аустенитная сталь 110Г13Л и серый чугун СЧ обладают недостаточным сопротивлением абразивному износу в нейтральных и слабокислых пульпах при преобладании механизмов микрорезания <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>. Радикальным решением задачи повышения эксплуатационного ресурса деталей шламовых насосов является внедрение белых износостойких чугунов с высоким содержанием хрома, легированных марганцем, молибденом и никелем <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4]</a>. Карбидная фаза тригонального строения (Cr,Fe)<sub>7</sub>C<sub>3</sub> в таких чугунах обладает микротвердостью 1100–1800&nbsp;HV, что сопоставимо или превышает твердость кварцевого абразива (1000–1200&nbsp;HV) и обеспечивает повышение износостойкости отливок в 4–12&nbsp;раз по сравнению со сталями <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>.
+                            </p>
+                            <p>
+                                Вместе с тем в производственной практике малосерийного производства литых рабочих колес насосов методом литья по газифицируемым моделям (ЛГМ) с индукционной плавкой возникает проблема нестабильности служебных характеристик <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">[4]</a>. Проведенные экспериментальные исследования показали, что попытки прогнозирования стойкости изделий исключительно по химическому составу наталкиваются на значительный статистический шум, обусловленный доминирующим влиянием литой микроструктуры, условий кристаллизации и термической обработки <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4]</a>. Необходимость комплексного установления взаимосвязей между металлургическими факторами плавки, вторичной термической обработкой и структурным состоянием карбидной и металлической фаз определяет актуальность настоящей работы.
+                            </p>
+
+                            <p>
+                                <strong>Объект исследования:</strong> опытно-промышленные образцы легированных белых чугунов марок ИЧХ28, ЧХ3, ИЧХ13 и Г300, выплавленные в тигельной индукционной печи и полученные при изготовлении деталей шламовых насосов по технологии ЛГМ <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4,</a> <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">5]</a>.
+                            </p>
+                            <p>
+                                <strong>Предмет исследования:</strong> влияние шихтового состава (доли оборотного лома), металлографических параметров (объемной доли, морфологии и дисперсности карбидов), макро- и микротвердости структурных составляющих, а также режимов закалочного охлаждения на абразивную износостойкость литых чугунов в условиях контактного истирания незакрепленным кварцевым абразивом <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">2]</a>.
+                            </p>
+                            <p>
+                                <strong>Цель работы:</strong> научно-экспериментальное обоснование путей повышения ресурса литых лопастей и колес шламовых насосов на основе установления структурно-технологических факторов формирования износостойкости хромистых чугунов и оптимизации режимов их металлургического передела и последующей термической обработки.
+                            </p>
+
+                            <p><strong>Задачи исследования:</strong></p>
+                            <ol>
+                                <li>Провести стандартизированные трибологические испытания образцов чугунов ИЧХ28, ЧХ3, ИЧХ13 и Г300 по ГОСТ&nbsp;30480-97 по схеме истирания о незакрепленный абразив и сопоставить их характеристики с эталонными материалами (сталь&nbsp;20, чугун СЧ40) <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">[4,</a> <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">5,</a> <a href="#ref-src-6" onclick="return scrollToRefAnchor('ref-src-6', event)">6]</a>.</li>
+                                <li>Оценить статистическую значимость влияния доли вводимого оборотного лома на трибологические параметры чугуна с использованием однофакторного дисперсионного анализа (ANOVA) <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-7" onclick="return scrollToRefAnchor('ref-src-7', event)">7]</a>.</li>
+                                <li>Построить и проанализировать многофакторные регрессионные модели зависимости относительной износостойкости от содержания базовых химических элементов, определив границы применимости подходов машинного обучения в условиях высокой дисперсии производственных данных <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-8" onclick="return scrollToRefAnchor('ref-src-8', event)">8]</a>.</li>
+                                <li>Выполнить металлографический и дюрометрический анализ исследованных чугунов для количественной оценки вклада объемной доли и дисперсности эвтектических карбидов (Cr,Fe)<sub>7</sub>C<sub>3</sub> и микротвердости матрицы в сопротивление разрушению <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-9" onclick="return scrollToRefAnchor('ref-src-9', event)">9]</a>.</li>
+                                <li>Исследовать влияние режимов термической обработки (закалки на воздухе и низкотемпературного отпуска) на дестабилизацию остаточного аустенита, формирование мартенситной матрицы и реализацию эффекта динамического деформационного упрочнения рабочего слоя отливок <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-10" onclick="return scrollToRefAnchor('ref-src-10', event)">10]</a>.</li>
+                                <li>Разработать практические рекомендации по составам шихты и режимам термообработки отливок шламовых насосов для угледобывающих предприятий <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>.</li>
+                            </ol>
+
+                            <p><strong>Научная новизна:</strong></p>
+                            <ul>
+                                <li>Экспериментально доказана нелинейная связь между степенью легирования хромом и абразивной стойкостью чугунов в исходном литом состоянии: в отсутствие термической обработки низколегированный чугун ЧХ3 с перлитной основой превосходит высоколегированный аустенитный чугун ИЧХ28 за счет большей удерживающей способности матрицы по отношению к карбидам цементитного типа <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4]</a>.</li>
+                                <li>На основе дисперсионного анализа доказана инвариантность износостойкости хромистого чугуна к введению в шихту до 30–40&nbsp;% собственного оборотного лома при плавке в индукционной печи, что подтверждает сохранение чистоты матричной фазы и морфологии эвтектики при соблюдении металлургического регламента <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">2]</a>.</li>
+                                <li>Установлено, что точность регрессионных моделей износостойкости литых чугунов лимитируется неучтенными структурными факторами (морфологией и размером карбидных колоний), нивелирующими прямой вклад концентрации легирующих элементов <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1]</a>.</li>
+                            </ul>
+
+                            <p>
+                                <strong>Практическая значимость работы:</strong> разработанные научно-технологические рекомендации по рационализации шихтовки с вовлечением оборотного лома и назначению регламентов термической обработки позволяют стабилизировать твердость отливок на уровне 60–64&nbsp;HRC и увеличить ресурс рабочих органов насосов, снижая себестоимость литья и затраты на внеплановые ремонты шламового оборудования <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">2]</a>.
+                            </p>
+
+                            <hr>
+
+                            <!-- РАЗДЕЛ 1 -->
+                            <h2 id="ref-sec1">Раздел 1. Теоретические основы формирования износостойкости белых хромистых чугунов</h2>
+
+                            <h3 id="ref-sec1-1">1.1. Механизмы абразивного изнашивания материалов деталей проточной части шламовых насосов</h3>
+                            <p>
+                                Эксплуатация шламовых, грунтовых и песковых насосов в горно-обогатительной промышленности протекает в условиях агрессивного гидроабразивного изнашивания <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-11" onclick="return scrollToRefAnchor('ref-src-11', event)">11]</a>. Перекачиваемые пульпы и шахтные воды содержат взвешенные минеральные частицы высокой твердости (преимущественно зерна кварца SiO<sub>2</sub> с микротвердостью 1000–1200&nbsp;HV), которые при скоростях потока 15–40&nbsp;м/с вызывают интенсивное разрушение проточных каналов и лопастей рабочих колес <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>.
+                            </p>
+                            <p>
+                                Абразивное изнашивание представляет собой сложный триботехнический процесс поверхностного разрушения, при котором преобладают механизмы микрорезания, царапания (микропропахивания) и многоциклового усталостного выкрашивания пластически деформированных объемов металла <a href="#ref-src-11" onclick="return scrollToRefAnchor('ref-src-11', event)">[11]</a>. Кинетика и доминирующий тип разрушения в гидросмесях существенно зависят от угла атаки абразивных зерен:
+                            </p>
+                            <ul>
+                                <li>При малых (скользящих) углах атаки (<i>&alpha;</i>&nbsp;&le;&nbsp;30&deg;), типичных для профиля лопастей центробежных колес, разрушение протекает по механизму микрорезания <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>. В этих условиях сопротивление изнашиванию напрямую коррелирует с соотношением твердости материала <i>H</i><sub>m</sub> и твердости абразива <i>H</i><sub>a</sub> <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-11" onclick="return scrollToRefAnchor('ref-src-11', event)">11]</a>. При <i>H</i><sub>m</sub>/<i>H</i><sub>a</sub>&nbsp;&lt;&nbsp;0,6–0,8 абразивные частицы свободно внедряются в поверхностный слой, формируя стружку и глубокие борозды деформации; переход в область <i>H</i><sub>m</sub>/<i>H</i><sub>a</sub>&nbsp;&ge;&nbsp;1,0 резко ингибирует микрорезание, переводя износ в режим упругопластического оттеснения <a href="#ref-src-11" onclick="return scrollToRefAnchor('ref-src-11', event)">[11]</a>.</li>
+                                <li>При нормальных и близких к нормальным углах падения струи (<i>&alpha;</i>&nbsp;&approx;&nbsp;60–90&deg;) ведущую роль начинает играть сопротивление хрупкому динамическому скалыванию и микроударная вязкость <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>.</li>
+                            </ul>
+                            <p>
+                                Обычные конструкционные углеродистые стали и перлитные серые чугуны обладают твердостью не выше 200–250&nbsp;HV, что обуславливает <i>H</i><sub>m</sub>/<i>H</i><sub>a</sub>&nbsp;&approx;&nbsp;0,2 и предопределяет их катастрофически быстрый износ в кварцевой пульпе <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4]</a>. Применение высокохромистых чугунов решает данное противоречие за счет создания гетерофазной структуры, в которой твердые эвтектические карбиды предотвращают прямое проникновение абразивных зерен в тело детали <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>.
+                            </p>
+
+                            <h3 id="ref-sec1-2">1.2. Влияние фазового состава и морфологии карбидной фазы на износостойкость</h3>
+                            <p>
+                                Абразивостойкие белые чугуны представляют собой естественные композиционные материалы, свойства которых задаются типом, морфологией, объемной долей карбидов и характеристиками матричной фазы <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>. В зависимости от степени легирования хромом и углеродом в структуре чугунов формируются различные типы карбидных фаз:
+                            </p>
+                            <ul>
+                                <li>В нелегированных и низкохромистых чугунах (ЧХ3) кристаллизуется непрерывная сетка эвтектического цементита M<sub>3</sub>C ромбической сингонии с микротвердостью порядка 900–1100&nbsp;HV <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>. Цементит непрерывен по границам дендритов, что снижает вязкость разрушения и делает сплав уязвимым перед зернами кварца, чья твердость сопоставима или выше твердости карбидов <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>.</li>
+                                <li>При концентрации хрома свыше 10–12&nbsp;% (чугуны типов ИЧХ13, ИЧХ28) кристаллизуется эвтектика на базе специальных тригональных карбидов M<sub>7</sub>C<sub>3</sub> (где M&nbsp;=&nbsp;Cr, Fe, Mn, Mo) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>. Микротвердость изолированных карбидов M<sub>7</sub>C<sub>3</sub> достигает 1200–1800&nbsp;HV, что существенно превосходит твердость кварцевого песка и блокирует микрорезание <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>.</li>
+                            </ul>
+                            <p>
+                                Ключевым геометрическим преимуществом карбидов M<sub>7</sub>C<sub>3</sub> является их изолированное стержневидное или пластинчатое строение в составе аустенитно-карбидной эвтектики, что устраняет сплошные хрупкие прослойки и повышает сопротивление хрупкому сколу <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>.
+                            </p>
+                            <p>
+                                Объемная доля карбидной фазы <i>V</i><sub>k</sub> определяется содержанием углерода и хрома и для эвтектических сплавов типа ИЧХ28 составляет 25–35&nbsp;% <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>. При этом на износостойкость оказывает определяющее влияние дисперсность карбидных частиц <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">[3]</a>. Исследованиями показано существование критического размера сечения карбидов: при среднем поперечнике карбидов <i>d</i>&nbsp;&gt;&nbsp;8–8,5&nbsp;мкм резко возрастает вероятность их хрупкого растрескивания и скалывания абразивом, что приводит к лавинообразному росту интенсивности износа <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">[3]</a>. Измельчение эвтектики до <i>d</i>&nbsp;&lt;&nbsp;5&nbsp;мкм обеспечивает максимальную стойкость за счет прочного механического защемления карбидов в металлической основе <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">[3]</a>.
+                            </p>
+
+                            <h3 id="ref-sec1-3">1.3. Роль металлической матрицы и эффект динамического деформационного упрочнения</h3>
+                            <p>
+                                Высокая твердость карбидной фазы является необходимым, но недостаточным условием высокой износостойкости изделия. Металлическая основа выполняет важнейшую удерживающую роль: при недостаточной твердости и прочности матрицы абразивные зерна вымывают металл вокруг карбидов, обнажают их и приводят к их преждевременному выкрашиванию (&laquo;эффект вымывания матрицы&raquo;) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>.
+                            </p>
+                            <p>
+                                В зависимости от химического состава и термической обработки металлическая матрица хромистых чугунов может находиться в перлитном, аустенитном, мартенситном состояниях или представлять собой многофазную смесь <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>:
+                            </p>
+                            <ul>
+                                <li><strong>Перлитная матрица:</strong> характерна для низколегированных чугунов (ЧХ3) в литом состоянии. Обладая твердостью 300–400&nbsp;HV, она обеспечивает устойчивое механическое удержание эвтектического цементита, однако сама истирается абразивом при длительном гидродинамическом контакте <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4]</a>.</li>
+                                <li><strong>Аустенитная матрица:</strong> образуется в высокохромистых сплавах (ИЧХ28) непосредственно после кристаллизации за счет высокого содержания хрома и углерода, стабилизирующих &gamma;-фазу до комнатной температуры <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>. В исходном литом недеформированном состоянии аустенит имеет относительно невысокую твердость (300–350&nbsp;HV, 30–35&nbsp;HRC) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>. В условиях гидроабразивного износа без существенных динамических ударов мягкий остаточный аустенит легко срезается абразивом, что приводит к обнажению и выламыванию карбидов M<sub>7</sub>C<sub>3</sub> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">[4]</a>.</li>
+                                <li><strong>Метастабильный аустенит и трип-эффект:</strong> при специальном подборе легирования и термообработки метастабильный аустенит под воздействием контактных напряжений от режущих зерен абразива претерпевает динамическое деформационное мартенситное превращение (&gamma;&nbsp;&rarr;&nbsp;&alpha;&prime;) <a href="#ref-src-10" onclick="return scrollToRefAnchor('ref-src-10', event)">[10,</a> <a href="#ref-src-12" onclick="return scrollToRefAnchor('ref-src-12', event)">12]</a>. Образование деформационного мартенсита непосредственно в тончайшем поверхностном слое толщиной 10–50&nbsp;мкм сопровождается релаксацией пиковых напряжений, формированием сжимающих остаточных напряжений и локальным ростом микротвердости до 800–950&nbsp;HV, что обеспечивает исключительное сопротивление износу <a href="#ref-src-10" onclick="return scrollToRefAnchor('ref-src-10', event)">[10,</a> <a href="#ref-src-12" onclick="return scrollToRefAnchor('ref-src-12', event)">12]</a>.</li>
+                                <li><strong>Мартенситная матрица:</strong> формируется в результате дестабилизирующей закалки на воздухе (нагрев до 950–1050&nbsp;&deg;C с выдержкой, сопровождающейся выделением вторичных карбидов M<sub>7</sub>C<sub>3</sub> и обеднением аустенита углеродом и хромом, что повышает точку <i>M</i><sub>н</sub> выше 20&nbsp;&deg;C) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>. Мартенситная основа обладает собственной макротвердостью 60–65&nbsp;HRC (700–850&nbsp;HV), гарантируя максимальную прочность закрепления карбидов и наивысшую износостойкость <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-13" onclick="return scrollToRefAnchor('ref-src-13', event)">13]</a>.</li>
+                            </ul>
+
+                            <h3 id="ref-sec1-4">1.4. Особенности выплавки чугунов в индукционных печах и формообразования по технологии ЛГМ</h3>
+                            <p>
+                                Качество, структурная дисперсность и служебные характеристики отливок рабочих колес насосов закладываются на стадии индукционной плавки и последующей кристаллизации в литейной форме <a href="#ref-src-14" onclick="return scrollToRefAnchor('ref-src-14', event)">[14,</a> <a href="#ref-src-15" onclick="return scrollToRefAnchor('ref-src-15', event)">15]</a>.
+                            </p>
+                            <p>Индукционная тигельная плавка обладает рядом специфических металлургических особенностей:</p>
+                            <ul>
+                                <li><strong>Интенсивное электродинамическое перемешивание:</strong> обеспечивает высокую гомогенность расплава по температуре и химическому составу при растворении тугоплавких ферросплавов (феррохрома, ферромолибдена) <a href="#ref-src-14" onclick="return scrollToRefAnchor('ref-src-14', event)">[14,</a> <a href="#ref-src-16" onclick="return scrollToRefAnchor('ref-src-16', event)">16]</a>.</li>
+                                <li><strong>Температурный режим и перегрев:</strong> температура нагрева расплава в индукционной печи (1480–1520&nbsp;&deg;C) и время изотермической выдержки играют критическую роль в растворении наследственных карбидных комплексов и дезактивации неметаллических включений, служащих центрами зарождения грубых карбидов <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-17" onclick="return scrollToRefAnchor('ref-src-17', event)">17]</a>.</li>
+                                <li><strong>Шихтовые материалы:</strong> возможность эффективного вовлечения до 30–50&nbsp;% собственного оборотного лома (литники, прибыли, отбракованные отливки) является ключевым резервом снижения себестоимости <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">[5,</a> <a href="#ref-src-18" onclick="return scrollToRefAnchor('ref-src-18', event)">18]</a>. Однако многократный переплав оборота может приводить к накоплению растворенных газов (азота, кислорода) и оксидных плен без качественного раскисления кремнием и алюминием <a href="#ref-src-16" onclick="return scrollToRefAnchor('ref-src-16', event)">[16,</a> <a href="#ref-src-17" onclick="return scrollToRefAnchor('ref-src-17', event)">17]</a>.</li>
+                            </ul>
+                            <p>Технология литья по газифицируемым моделям (ЛГМ) в сухой песчаный наполнитель под вакуумом накладывает специфический отпечаток на условия формирования отливок <a href="#ref-src-15" onclick="return scrollToRefAnchor('ref-src-15', event)">[15]</a>:</p>
+                            <ul>
+                                <li><strong>Теплофизика кристаллизации:</strong> песчаная форма без связующего обладает низким коэффициентом аккумуляции тепла, что снижает скорость затвердевания отливки по сравнению с металлическим кокилем или сырыми песчано-глинистыми формами <a href="#ref-src-15" onclick="return scrollToRefAnchor('ref-src-15', event)">[15]</a>. Замедленное охлаждение благоприятствует росту колоний эвтектических карбидов и огрублению структуры, что требует прецизионного контроля температуры заливки и химического состава <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>.</li>
+                                <li><strong>Газодинамическое и химическое воздействие деструкции полистирола:</strong> в процессе термодеструкции пенополистироловой модели образуется факел углеводородных газов и сажистого углерода. Это может приводить к локальному поверхностному науглероживанию расплава на глубину до 1–2&nbsp;мм, изменению локальной эвтектичности и формированию зон грубых заэвтектических карбидов в приповерхностных слоях отливки <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">[4,</a> <a href="#ref-src-15" onclick="return scrollToRefAnchor('ref-src-15', event)">15]</a>.</li>
+                            </ul>
+
+                            <hr>
+
+                            <!-- РАЗДЕЛ 2 -->
+                            <h2 id="ref-sec2">Раздел 2. Материалы и методика экспериментальных исследований</h2>
+
+                            <h3 id="ref-sec2-1">2.1. Получение опытных отливок и подготовка образцов</h3>
+                            <p>
+                                Материалом для проведения комплексных исследований служили опытно-промышленные партии износостойких легированных белых чугунов марок ИЧХ28, ЧХ3, ИЧХ13 и Г300 <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4,</a> <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">5]</a>. Выплавка экспериментальных чугунов осуществлялась в тигельной индукционной печи емкостью 60&nbsp;кг <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">[4]</a>. Шихта формировалась на основе стального лома, собственного оборотного лома (с варьированием его доли для оценки металлургического влияния) и легирующих ферросплавов <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-18" onclick="return scrollToRefAnchor('ref-src-18', event)">18]</a>.
+                            </p>
+                            <p>
+                                Формообразование и заливка рабочих колес и крыльчаток шламовых насосов осуществлялись по технологии литья по газифицируемым моделям (ЛГМ) <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4]</a>. Для исключения искажений, связанных с масштабным фактором и неравномерностью распределения усадочных дефектов, исследовательские образцы отрезались непосредственно от элементов литниково-питающих систем (литников) промышленных отливок <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1]</a>. Данный методический прием гарантировал абсолютную идентичность химического состава, условий кристаллизации и фазово-структурного состояния образцов телу реальных отливок деталей насосов <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1]</a>. Полученные заготовки приводились к унифицированным геометрическим размерам 20&times;20&nbsp;мм, а их рабочие торцевые поверхности подвергались плоскому шлифованию <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4]</a>.
+                            </p>
+                            <p>
+                                Химический анализ всех исследуемых образцов выполнялся методом эмиссионного спектрального анализа на оптико-эмиссионном спектрометре &laquo;Искролайн-100&raquo; <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1]</a>.
+                            </p>
+
+                            <h3 id="ref-sec2-2">2.2. Методика трибологических испытаний на абразивный износ</h3>
+                            <p>
+                                Испытания материалов на абразивную износостойкость проводились в строгом соответствии с требованиями стандарта ГОСТ&nbsp;30480-97 по схеме трения торца образца о незакрепленный абразивный материал, находящийся на твердой опорной поверхности <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4,</a> <a href="#ref-src-6" onclick="return scrollToRefAnchor('ref-src-6', event)">6]</a>. Принципиальная кинематическая схема лабораторной испытательной установки представлена на рисунке&nbsp;1 <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">[4]</a>.
+                            </p>
+
+                            <figure class="ref-figure win-sunken-panel">
+                                <!-- Замените placeholder на: <img src="resorse/images/referat_fig1.webp" alt="Кинематическая схема испытательной установки по ГОСТ 30480-97"> -->
+                                <div class="ref-fig-placeholder">Иллюстрация: Рисунок 1 (тут буит картинка, пока я ее не сделал)</div>
+                                <figcaption>Рисунок 1 &mdash; Кинематическая схема испытательной установки для исследования износостойкости при трении о незакрепленный абразив по ГОСТ&nbsp;30480-97 <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">[4]</a></figcaption>
+                            </figure>
+
+                            <p>
+                                В качестве абразивной среды использовался дробленый кварцит с гранулометрической фракцией менее 1&nbsp;мм <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4]</a>. Испытания проводились при удельной статической нагрузке на контактную поверхность образца <i>p</i>&nbsp;=&nbsp;1,0–1,25&nbsp;кг/см<sup>2</sup> <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4]</a>. Суммарный расчетный путь трения <i>L</i> за фиксированное число оборотов диска составлял:
+                            </p>
+
+                            <div class="ref-formula">
+                                <span class="ref-formula-expr"><i>L</i> = 500 &middot; &pi; &middot; 0,360 = 565 м</span>
+                                <span class="ref-formula-num">(1)</span>
                             </div>
-                            <iframe id="referat-frame" class="article-frame" data-src="resorse/pdf/referat.pdf" src="about:blank"></iframe>
-                        </div>
+
+                            <p>
+                                Масса образцов до и после истирания определялась на аналитических весах с точностью до 0,1&nbsp;мг <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">2]</a>. Абсолютная потеря массы (&Delta;<i>P</i><sub>абс</sub>) пересчитывалась в удельную потерю массы (&Delta;<i>P</i><sub>уд</sub>, г/(м<sup>2</sup>&middot;м)):
+                            </p>
+
+                            <div class="ref-formula">
+                                <span class="ref-formula-expr">
+                                    &Delta;<i>P</i><sub>уд</sub> =
+                                    <span class="ref-frac">
+                                        <span class="ref-num">&Delta;<i>P</i><sub>абс</sub></span>
+                                        <span class="ref-den"><i>S</i> &middot; <i>L</i></span>
+                                    </span>
+                                </span>
+                                <span class="ref-formula-num">(2)</span>
+                            </div>
+
+                            <p>
+                                где <i>S</i> &mdash; площадь фактической поверхности износа образца, м<sup>2</sup>; <i>L</i> &mdash; путь трения, м <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4]</a>.
+                            </p>
+                            <p>Для сопоставимости результатов испытаний рассчитывался коэффициент относительной износостойкости (<i>K</i>) относительно контрольных эталонов:</p>
+                            <ul>
+                                <li>
+                                    Относительно серого чугуна СЧ40 <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">[4]</a>:
+                                    <div class="ref-formula">
+                                        <span class="ref-formula-expr">
+                                            <i>K</i><sub>СЧ40</sub> =
+                                            <span class="ref-frac">
+                                                <span class="ref-num">&Delta;<i>P</i><sub>уд(СЧ40)</sub></span>
+                                                <span class="ref-den">&Delta;<i>P</i><sub>уд(образца)</sub></span>
+                                            </span>
+                                        </span>
+                                        <span class="ref-formula-num">(3)</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    Относительно конструкционной нормализованной стали&nbsp;20 со стандартным значением удельного износа &Delta;<i>P</i><sub>уд(Ст20)</sub>&nbsp;=&nbsp;2,119&nbsp;г/(м<sup>2</sup>&middot;м) <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1]</a>:
+                                    <div class="ref-formula">
+                                        <span class="ref-formula-expr">
+                                            <i>K</i><sub><i>n</i></sub> =
+                                            <span class="ref-frac">
+                                                <span class="ref-num">&Delta;<i>P</i><sub>уд(Ст20)</sub></span>
+                                                <span class="ref-den">&Delta;<i>P</i><sub>уд(<i>n</i>)</sub></span>
+                                            </span>
+                                        </span>
+                                        <span class="ref-formula-num">(4)</span>
+                                    </div>
+                                </li>
+                            </ul>
+
+                            <h3 id="ref-sec2-3">2.3. Методы металлографических, дюрометрических исследований и математической обработки данных</h3>
+                            <p>
+                                Металлографический анализ микроструктур выполнялся методами оптической микроскопии на микроскопах МИМ-8 и МИМ-10 <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">[3]</a>. Подготовка шлифов включала механическое шлифование абразивными бумагами зернистостью М40, М28 (ГОСТ&nbsp;10054-75), алмазное полирование пастами с переходом дисперсности от 5/3 до 2/1 (ГОСТ&nbsp;9206-70) и финишное полирование водной суспензией оксида хрома <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">[3]</a>. Выявление микроструктуры и дифференциация карбидных фаз осуществлялись химическим и электролитическим травлением:
+                            </p>
+                            <ul>
+                                <li>Выявление эвтектических карбидов тригонального строения M<sub>7</sub>C<sub>3</sub> и матричной основы проводилось электролитическим травлением в 5–10&nbsp;%-ном водном растворе щавелевой кислоты при напряжении 3,5–3,8&nbsp;В в течение 2–15&nbsp;с <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">[3,</a> <a href="#ref-src-25" onclick="return scrollToRefAnchor('ref-src-25', event)">25]</a>.</li>
+                                <li>Для избирательного окрашивания и фазовой идентификации цементитной составляющей M<sub>3</sub>C в низколегированных сплавах ЧХ3 применялось травление щелочным раствором перманганата калия (реактив Гроесбека: 1–4&nbsp;г KMnO<sub>4</sub>, 1–10&nbsp;г NaOH на 100&nbsp;мл H<sub>2</sub>O) при нагреве до 60–70&nbsp;&deg;C <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">[3,</a> <a href="#ref-src-25" onclick="return scrollToRefAnchor('ref-src-25', event)">25]</a>.</li>
+                            </ul>
+                            <p>
+                                Количественная оценка объемной доли эвтектической карбидной фазы <i>V</i><sub>k</sub> и среднего хордового поперечника карбидов <i>d</i> проводилась методами стереометрической металлографии по планиметрической сетке Салтыкова в соответствии с принципами геометрической вероятности <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-9" onclick="return scrollToRefAnchor('ref-src-9', event)">9]</a>.
+                            </p>
+                            <p>Дюрометрические исследования включали:</p>
+                            <ul>
+                                <li>Замер макротвердости по Роквеллу (шкала HRC) при вдавливании алмазного конуса с углом 120&deg; под общей статической нагрузкой 150&nbsp;кгс на приборе ТК-2 по ГОСТ&nbsp;9013-59 (с расчетом среднего арифметического по 10&nbsp;измерениям с доверительной вероятностью <i>&alpha;</i>&nbsp;=&nbsp;0,95) <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">[3,</a> <a href="#ref-src-26" onclick="return scrollToRefAnchor('ref-src-26', event)">26]</a>.</li>
+                                <li>Измерение микротвердости структурных составляющих (<i>H</i><sub>&mu;</sub> карбидов и металлической матрицы) на микротвердомере ПМТ-3 при нагрузке 50&nbsp;гс (0,49&nbsp;Н) по ГОСТ&nbsp;9450-76 <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">[3,</a> <a href="#ref-src-27" onclick="return scrollToRefAnchor('ref-src-27', event)">27]</a>.</li>
+                            </ul>
+                            <p>Математико-статистическая обработка результатов включала:</p>
+                            <ul>
+                                <li>Однофакторный дисперсионный анализ (ANOVA) для проверки статистической гипотезы <i>H</i><sub>0</sub> об отсутствии влияния доли оборотного лома в шихте на дисперсию износостойкости чугунов по <i>F</i>-критерию Фишера <a href="#ref-src-7" onclick="return scrollToRefAnchor('ref-src-7', event)">[7,</a> <a href="#ref-src-8" onclick="return scrollToRefAnchor('ref-src-8', event)">8]</a>.</li>
+                                <li>Построение многомерных регрессионных моделей классическим методом наименьших квадратов (МНК/OLS), а также методами регуляризации Тихонова (гребневая регрессия Ridge, метод Lasso и их композиция ElasticNet) для минимизации переобучения в условиях мультиколлинеарности химических факторов <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-8" onclick="return scrollToRefAnchor('ref-src-8', event)">8]</a>.</li>
+                            </ul>
+
+                            <hr>
+
+                            <!-- РАЗДЕЛ 3 -->
+                            <h2 id="ref-sec3">Раздел 3. Экспериментальные результаты и их обсуждение</h2>
+
+                            <h3 id="ref-sec3-1">3.1. Результаты трибологических испытаний и дисперсионный анализ шихтовых факторов</h3>
+                            <p>
+                                В результате стандартизированных испытаний на абразивное истирание о незакрепленный кварцит по ГОСТ&nbsp;30480-97 были получены значения удельного износа и коэффициентов относительной износостойкости опытных чугунов в исходном литом состоянии <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4,</a> <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">5]</a>. Обобщенные трибологические показатели исследованных материалов в сравнении с контрольными эталонами (СЧ40 и Ст20) представлены на рисунке&nbsp;2 <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4,</a> <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">5]</a>.
+                            </p>
+
+                            <figure class="ref-figure win-sunken-panel">
+                                <div class="ref-chart" role="img" aria-label="Сравнительная диаграмма относительной износостойкости K опытных чугунов относительно Ст20">
+                                    <div class="ref-chart-ylabel"><i>K</i> (отн. Ст20)</div>
+                                    <div class="ref-chart-bars">
+                                        <div class="ref-bar-col">
+                                            <div class="ref-bar-val">1,00</div>
+                                            <div class="ref-bar-track"><div class="ref-bar-fill ref-bar-ref" style="height: 20%;"></div></div>
+                                            <div class="ref-bar-label"><strong>Ст20</strong><br><span>эталон</span></div>
+                                        </div>
+                                        <div class="ref-bar-col">
+                                            <div class="ref-bar-val">2,38–2,55</div>
+                                            <div class="ref-bar-track"><div class="ref-bar-fill" style="height: 51%;"></div></div>
+                                            <div class="ref-bar-label"><strong>ИЧХ13</strong><br><span>литой ауст.</span></div>
+                                        </div>
+                                        <div class="ref-bar-col">
+                                            <div class="ref-bar-val">4,14–4,72</div>
+                                            <div class="ref-bar-track"><div class="ref-bar-fill ref-bar-hi" style="height: 94%;"></div></div>
+                                            <div class="ref-bar-label"><strong>ЧХ3</strong><br><span>перлит.</span></div>
+                                        </div>
+                                        <div class="ref-bar-col">
+                                            <div class="ref-bar-val">4,12</div>
+                                            <div class="ref-bar-track"><div class="ref-bar-fill ref-bar-hi" style="height: 82%;"></div></div>
+                                            <div class="ref-bar-label"><strong>Г300</strong><br><span>ауст.</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <figcaption>Рисунок 2 &mdash; Сравнительная диаграмма относительной износостойкости <i>K</i> (по отношению к эталону Ст20) опытных чугунов в исходном литом состоянии <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4,</a> <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">5]</a></figcaption>
+                            </figure>
+
+                            <p>
+                                Как следует из экспериментальных данных, опытный чугун Г300 продемонстрировал относительную износостойкость <i>K</i><sub>ср</sub>&nbsp;=&nbsp;4,14, что в 1,6&nbsp;раза превышает стойкость высокохромистого чугуна марки ИЧХ13 в литом состоянии (<i>K</i><sub>ср</sub>&nbsp;=&nbsp;2,55) <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">[5]</a>. При этом низколегированный хромистый чугун ЧХ3 с перлитной матрицей в литом состоянии показал высокие коэффициенты износостойкости (<i>K</i>&nbsp;=&nbsp;3,63–4,72), не уступая или даже превосходя не прошедшие термообработку высокохромистые аустенитные чугуны <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">2,</a> <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">5]</a>.
+                            </p>
+                            <p>
+                                Для оценки металлургического влияния состава шихты был проведен однофакторный дисперсионный анализ (ANOVA) по схеме разделения сумм квадратов отклонений <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-7" onclick="return scrollToRefAnchor('ref-src-7', event)">7,</a> <a href="#ref-src-8" onclick="return scrollToRefAnchor('ref-src-8', event)">8]</a>. Проверялась нулевая статистическая гипотеза <i>H</i><sub>0</sub> об отсутствии значимого влияния доли собственного оборотного лома (в диапазоне от 0 до 40&nbsp;% в шихте плавки) на удельную потерю массы образцов <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-8" onclick="return scrollToRefAnchor('ref-src-8', event)">8]</a>.
+                            </p>
+                            <p>
+                                Расчетное значение критерия Фишера <i>F</i><sub>факт</sub> составило величину, существенно меньшую критического квантиля <i>F</i><sub>&alpha;;&nbsp;<i>k</i>&minus;1;&nbsp;<i>N</i>&minus;<i>k</i></sub> при уровне значимости <i>&alpha;</i>&nbsp;=&nbsp;0,05 <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-8" onclick="return scrollToRefAnchor('ref-src-8', event)">8]</a>. Таким образом, нулевая гипотеза <i>H</i><sub>0</sub> не отвергается <a href="#ref-src-8" onclick="return scrollToRefAnchor('ref-src-8', event)">[8]</a>. Это доказывает инвариантность трибологических свойств литого чугуна к доле оборотного лома: при условии качественного раскисления и строгого температурного контроля индукционной плавки вторичный переплав литников и брака не приводит к деградации эксплуатационной стойкости металла <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">2]</a>.
+                            </p>
+
+                            <h3 id="ref-sec3-2">3.2. Математическое моделирование износостойкости по химическому составу и причины его ограничений</h3>
+                            <p>
+                                По результатам эмиссионного спектрального анализа плавок на спектрометре &laquo;Искролайн-100&raquo; были предприняты попытки построения прогностических моделей <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">5]</a>.
+                            </p>
+                            <p>
+                                На первом этапе была синтезирована простая линейная регрессионная модель МНК (OLS), связывающая химический состав образцов с коэффициентом <i>K</i> <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">[5]</a>:
+                            </p>
+
+                            <div class="ref-formula">
+                                <span class="ref-formula-expr">
+                                    <i>K</i><sub>Ст20</sub> = 0,9 +
+                                    <span class="ref-frac">
+                                        <span class="ref-num">1</span>
+                                        <span class="ref-den">100</span>
+                                    </span>
+                                    &sum; [<i>E</i><sub><i>i</i></sub> %] &middot; &beta;<sub><i>i</i></sub>
+                                </span>
+                                <span class="ref-formula-num">(5)</span>
+                            </div>
+
+                            <p>
+                                Данная модель характеризовалась существенной средней погрешностью аппроксимации (16,92&nbsp;%) <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">[5]</a>.
+                            </p>
+                            <p>
+                                Построение уточненной модели прогноза удельной истираемости &Delta;<i>P</i> (мг/(м<sup>2</sup>&middot;м)) непосредственно по реальному спектральному составу каждого образца:
+                            </p>
+
+                            <div class="ref-formula">
+                                <span class="ref-formula-expr">
+                                    &Delta;<i>P</i> = 70,8276 &minus; 0,963[C] &minus; 2,400[Si] &minus; 0,335[Mn] &minus; 0,820[Mo] &minus; 0,622[Cr] &minus; 0,648[Ni] &minus; 0,700[Fe]
+                                </span>
+                                <span class="ref-formula-num">(6)</span>
+                            </div>
+
+                            <p>
+                                позволило снизить среднюю относительную ошибку прогноза до 7,28&nbsp;% на обучающей выборке <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">[5]</a>.
+                            </p>
+                            <p>
+                                Для преодоления явления мультиколлинеарности легирующих элементов (C, Cr, Mn, Si, Mo, Ni) в работе <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1]</a> было применено ансамблевое моделирование с весовой оптимизацией по 1/RMSE, объединяющее алгоритмы обычного МНК (OLS), гребневой регрессии (Ridge), лассо-регрессии (Lasso) и их комбинации ElasticNet <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-8" onclick="return scrollToRefAnchor('ref-src-8', event)">8,</a> <a href="#ref-src-19" onclick="return scrollToRefAnchor('ref-src-19', event)">19]</a>. Итоговое аналитическое уравнение ансамблевой модели удельного износа <i>y</i> составило <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1]</a>:
+                            </p>
+
+                            <div class="ref-formula">
+                                <span class="ref-formula-expr">
+                                    <i>y</i> = 0,2616 + 0,1646[C] + 0,0200[Cr] &minus; 1,4055[Mn] &minus; 1,4990[Ni] &minus; 17,8888[Ti] + 7,5163[Si] &minus; 41,5126[V] + 0,6607[Mo]
+                                </span>
+                                <span class="ref-formula-num">(7)</span>
+                            </div>
+
+                            <p>
+                                Ансамблевая модель обеспечила коэффициент детерминации <i>R</i><sup>2</sup>&nbsp;&approx;&nbsp;0,72 на отложенной тестовой выборке <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1]</a>.
+                            </p>
+                            <p>
+                                Вместе с тем углубленный статистический анализ остатков моделей показал наличие значительной нескоррелированной дисперсии (&laquo;структурного шума&raquo;) <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-8" onclick="return scrollToRefAnchor('ref-src-8', event)">8]</a>. Анализ металлургической природы этого шума позволил сформулировать фундаментальный вывод: прогнозирование абразивного износа исключительно по химическому составу имеет строгий методический предел точности. Разброс экспериментальных точек определяется не погрешностью спектрального анализа, а влиянием неучтенных микроструктурных параметров &mdash; фазового состояния металлической основы (соотношения аустенит/мартенсит/перлит), объемной доли эвтектических карбидов и их дисперсности, варьирующих при кристаллизации в песчаной форме ЛГМ <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>.
+                            </p>
+
+                            <h3 id="ref-sec3-3">3.3. Взаимосвязь микроструктуры, твердости и износостойкости сплавов</h3>
+                            <p>
+                                Металлографический анализ микроструктур исследованных чугунов выявил принципиальные различия в строении карбидной и матричной составляющих <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>. На рисунке&nbsp;3 приведены характерные типы микроструктур опытных чугунов в исходном литом состоянии <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>.
+                            </p>
+
+                            <figure class="ref-figure win-sunken-panel">
+                                <!-- Замените placeholder на: <img src="resorse/images/referat_fig3.webp" alt="Схематическое изображение микроструктур чугунов ЧХ3, ИЧХ13 и ИЧХ28"> -->
+                                <div class="ref-fig-placeholder">Иллюстрация: Рисунок 3 (фотки тоже нет)</div>
+                                <figcaption>Рисунок 3 &mdash; Схематическое изображение микроструктур исследованных чугунов в исходном литом состоянии: а &mdash; непрерывная сетка карбидов M<sub>3</sub>C в перлитной основе (ЧХ3); б &mdash; изолированные карбидные колонии M<sub>7</sub>C<sub>3</sub> в аустенитной матрице (ИЧХ13, ИЧХ28) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a></figcaption>
+                            </figure>
+
+                            <p>
+                                Проведенные дюрометрические и структурные сопоставления позволили научно обосновать кажущийся аномальным факт высокой износостойкости низколегированного чугуна ЧХ3 в сравнении с высокохромистыми сплавами ИЧХ13 и ИЧХ28 в состоянии после литья <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">5]</a>:
+                            </p>
+                            <ul>
+                                <li>В чугуне ЧХ3 матрица представлена тонкодифференцированным перлитом с микротвердостью 350–400&nbsp;HV <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>. Несмотря на то, что карбиды цементитного типа (Fe,Cr)<sub>3</sub>C обладают умеренной твердостью (1000–1100&nbsp;HV), перлитная основа обеспечивает их прочное механическое защемление и препятствует их ускоренному расшатыванию при трении о кварц <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>.</li>
+                                <li>В литых чугунах ИЧХ13 и ИЧХ28 в условиях замедленного охлаждения формы ЛГМ формируется стабильный высоколегированный аустенит с невысокой макротвердостью (30–38&nbsp;HRC, 300–350&nbsp;HV) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>. При трении о незакрепленный кварцит зерна абразива легко срезают мягкую аустенитную основу, обнажая высокотвердые (1300–1600&nbsp;HV) карбиды M<sub>7</sub>C<sub>3</sub> <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>. Лишенные боковой опоры, стержневидные карбиды хрупко выламываются и скалываются (&laquo;эффект вымывания матрицы&raquo;) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>.</li>
+                            </ul>
+                            <p>
+                                Кроме того, количественная металлография показала критическое влияние дисперсности карбидов: увеличение поперечника карбидов <i>d</i> свыше 8&nbsp;мкм приводит к падению сопротивления хрупкому сколу и снижению прочности отливок с 1000 до 350–500&nbsp;МПа, что делает крупнокарбидные литые структуры уязвимыми перед абразивным потоком <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>.
+                            </p>
+
+                            <h3 id="ref-sec3-4">3.4. Влияние режимов термической обработки на фазовый состав и повышение износостойкости</h3>
+                            <p>
+                                Для раскрытия полного потенциала износостойкости высокохромистых чугунов типа ИЧХ было исследовано влияние термической обработки (высокотемпературной дестабилизирующей закалки на воздухе и последующего отпуска) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3,</a> <a href="#ref-src-10" onclick="return scrollToRefAnchor('ref-src-10', event)">10]</a>. Взаимосвязь между температурой нагрева под закалку, объемной долей остаточного аустенита, твердостью (HRC) и коэффициентом износостойкости (<i>K</i>) представлена на рисунке&nbsp;4 <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>.
+                            </p>
+
+                            <figure class="ref-figure win-sunken-panel">
+                                <!-- Замените placeholder на: <img src="resorse/images/referat_fig4.webp" alt="Влияние температуры нагрева под закалку на твердость и износостойкость"> -->
+                                <div class="ref-fig-placeholder">Иллюстрация: Рисунок 4 (еще не нарисовал)</div>
+                                <figcaption>Рисунок 4 &mdash; Влияние температуры нагрева под закалку на воздухе на макротвердость (HRC) и относительную износостойкость (<i>K</i>) хромистого чугуна <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a></figcaption>
+                            </figure>
+
+                            <p>
+                                Экспериментально установлено, что нагрев чугуна до температур 930–1050&nbsp;&deg;C с изотермической выдержкой сопровождается дестабилизацией первичного аустенита вследствие интенсивного выделения дисперсных вторичных карбидов типа M<sub>23</sub>C<sub>6</sub> и M<sub>7</sub>C<sub>3</sub> <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>. Обеднение твердого раствора углеродом и хромом приводит к смещению температурной точки начала мартенситного превращения <i>M</i><sub>н</sub> выше комнатной температуры <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>.
+                            </p>
+                            <p>
+                                В результате последующего охлаждения на спокойном воздухе формируется высокотвердая мартенситная матрица (<i>H</i><sub>&mu;</sub>&nbsp;=&nbsp;800–940&nbsp;HV, общая твердость 61–65&nbsp;HRC) с включениями метастабильного остаточного аустенита (до 20–30&nbsp;%) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>. В таком структурном состоянии реализуется комплексный механизм упрочнения:
+                            </p>
+                            <ul>
+                                <li>Мартенситная основа обладает собственной высокой сопротивляемостью истиранию и исключает вымывание матрицы <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>.</li>
+                                <li>Метастабильный остаточный аустенит под контактным силовым воздействием режущих кромок абразивных зерен претерпевает динамическое деформационное мартенситное превращение (&gamma;&nbsp;&rarr;&nbsp;&alpha;&prime;), сопровождающееся микрорелаксацией пиковых напряжений и дополнительным поверхностным самотвердением рабочего слоя <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">[3,</a> <a href="#ref-src-10" onclick="return scrollToRefAnchor('ref-src-10', event)">10,</a> <a href="#ref-src-12" onclick="return scrollToRefAnchor('ref-src-12', event)">12]</a>.</li>
+                            </ul>
+                            <p>
+                                В результате рациональной термической обработки относительная износостойкость высокохромистых чугунов ИЧХ возрастает до <i>K</i>&nbsp;=&nbsp;10–12, что в 2,5–3&nbsp;раза превосходит уровень низколегированного чугуна ЧХ3 и в 10–12&nbsp;раз превышает ресурс эталонной углеродистой стали <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>.
+                            </p>
+
+                            <hr>
+
+                            <!-- РАЗДЕЛ 4 -->
+                            <h2 id="ref-sec4">Раздел 4. Разработка технологических рекомендаций для производства деталей шламовых насосов</h2>
+
+                            <h3 id="ref-sec4-1">4.1. Оптимизация шихтового состава и вовлечение оборотного лома</h3>
+                            <p>
+                                На основе результатов экспериментальных исследований и дисперсионного анализа (ANOVA) доказана техническая возможность и экономическая целесообразность использования до 30–40&nbsp;% собственного оборотного лома (литники, прибыли, элементы литниково-питающих систем) при выплавке износостойких хромистых чугунов в индукционных тигельных печах <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">2]</a>.
+                            </p>
+                            <p>
+                                Введение оборотного лома не оказывает статистически значимого негативного влияния на удельную потерю массы при абразивном изнашивании, если соблюдаются металлургические требования по компенсации угара основных легирующих элементов <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-18" onclick="return scrollToRefAnchor('ref-src-18', event)">18]</a>. Для расчета шихты рекомендуется использовать балансовые линейные алгоритмы оптимизации стоимости шихтовой колоши с учетом нормативных коэффициентов усвоения элементов <a href="#ref-src-18" onclick="return scrollToRefAnchor('ref-src-18', event)">[18,</a> <a href="#ref-src-20" onclick="return scrollToRefAnchor('ref-src-20', event)">20]</a>:
+                            </p>
+                            <ul>
+                                <li>угар хрома при плавке в тигле с нейтральной или кислой футеровкой составляет 1,5–3,0&nbsp;% <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-16" onclick="return scrollToRefAnchor('ref-src-16', event)">16]</a>;</li>
+                                <li>угар марганца составляет 5–10&nbsp;%;</li>
+                                <li>угар кремния &mdash; 5–8&nbsp;% <a href="#ref-src-16" onclick="return scrollToRefAnchor('ref-src-16', event)">[16,</a> <a href="#ref-src-17" onclick="return scrollToRefAnchor('ref-src-17', event)">17]</a>.</li>
+                            </ul>
+                            <p>
+                                В качестве базовых шихтовых материалов рекомендуется применять стальной углеродистый лом (не более 0,04&nbsp;% P и S), чугунный оборот соответствующей марки, низко- или среднеуглеродистый феррохром (ФХ010, ФХ025, ФХ100), ферромарганец (ФМн78) и ферросилиций (ФС65, ФС75) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-18" onclick="return scrollToRefAnchor('ref-src-18', event)">18]</a>.
+                            </p>
+
+                            <h3 id="ref-sec4-2">4.2. Регламентация температурно-временных параметров индукционной плавки</h3>
+                            <p>
+                                Индукционная плавка высокохромистых сплавов требует жесткого контроля температурного режима для обеспечения растворения тугоплавких карбидных фаз шихты и дегазации расплава <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-14" onclick="return scrollToRefAnchor('ref-src-14', event)">14]</a>:
+                            </p>
+                            <ul>
+                                <li><strong>Температура перегрева расплава:</strong> нагрев жидкого чугуна в печи необходимо производить до температуры 1480–1520&nbsp;&deg;C с изотермической выдержкой в течение 10–15&nbsp;минут <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-17" onclick="return scrollToRefAnchor('ref-src-17', event)">17]</a>. Перегрев обеспечивает полное разрушение наследственных крупногабаритных карбидных комплексов хрома, способствуя измельчению эвтектических зерен при последующей кристаллизации <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>.</li>
+                                <li><strong>Раскисление и модифицирование:</strong> перед выпуском металла в разливочный ковш обязательно проводится диффузионное и глубинное раскисление осаждением с введением 0,08–0,12&nbsp;% металлического алюминия и силикокальция СК30 (0,15–0,25&nbsp;%) <a href="#ref-src-16" onclick="return scrollToRefAnchor('ref-src-16', event)">[16,</a> <a href="#ref-src-17" onclick="return scrollToRefAnchor('ref-src-17', event)">17]</a>. Для ограничения роста эвтектических карбидных колоний в медленно остывающих полостях форм ЛГМ рекомендуется микролегирование и модифицирование расплава комплексными лигатурами, содержащими титан, ванадий или азот в пределах 0,05–0,15&nbsp;%, что обеспечивает формирование тугоплавких карбонитридов, служащих центрами кристаллизации, и сдерживает средний размер карбидов в интервале <i>d</i>&nbsp;&lt;&nbsp;6–8&nbsp;мкм <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a>.</li>
+                                <li><strong>Температура заливки по технологии ЛГМ:</strong> температура заливки форм ЛГМ должна поддерживаться на уровне 1380–1420&nbsp;&deg;C <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-15" onclick="return scrollToRefAnchor('ref-src-15', event)">15]</a>. Избыточный перегрев выше 1440&nbsp;&deg;C при заливке в песчаную форму ЛГМ приводит к чрезмерной термической деструкции пенополистирола, интенсивному газовыделению, образованию поверхностных складок науглероживания и замедлению затвердевания, провоцирующему рост грубой карбидной фазы <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">[3,</a> <a href="#ref-src-15" onclick="return scrollToRefAnchor('ref-src-15', event)">15]</a>.</li>
+                            </ul>
+
+                            <h3 id="ref-sec4-3">4.3. Регламент термической обработки литых деталей шламовых насосов</h3>
+                            <p>
+                                Учитывая выявленный факт недостаточной износостойкости высокохромистых чугунов в исходном литом аустенитном состоянии, эксплуатация литых рабочих колес и бронедисков шламовых насосов без термической обработки недопустима <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4]</a>.
+                            </p>
+                            <p>
+                                Для перевода металлической основы в упрочненное мартенсито-аустенитное состояние регламентируется двухстадийная термическая обработка <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-13" onclick="return scrollToRefAnchor('ref-src-13', event)">13]</a>:
+                            </p>
+                            <ol>
+                                <li>
+                                    <strong>Дестабилизирующая закалка на воздухе:</strong>
+                                    <ul>
+                                        <li>Нагрев отливок должен выполняться ступенчато (с промежуточной выдержкой при 600–650&nbsp;&deg;C для исключения термических напряжений и трещинообразования) до конечной температуры 960–1000&nbsp;&deg;C <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>.</li>
+                                        <li>Время изотермической выдержки при температуре закалки составляет 1,5–2,5&nbsp;часа <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-13" onclick="return scrollToRefAnchor('ref-src-13', event)">13]</a>. В ходе выдержки из аустенита выделяются субмикроскопические вторичные карбиды, твердый раствор обедняется углеродом до 0,4–0,6&nbsp;% и хромом до 10–12&nbsp;%, что сдвигает мартенситную точку <i>M</i><sub>н</sub> в область положительных температур (<i>M</i><sub>н</sub>&nbsp;&approx;&nbsp;150–200&nbsp;&deg;C) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2]</a>.</li>
+                                        <li>Охлаждение: непрерывное на спокойном воздухе или под вентилятором (струйный обдув), что исключает коробление и обеспечивает фиксацию мелкоигольчатого мартенсита и 15–25&nbsp;% метастабильного остаточного аустенита <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-10" onclick="return scrollToRefAnchor('ref-src-10', event)">10]</a>.</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong>Низкотемпературный отпуск:</strong>
+                                    <ul>
+                                        <li>Нагрев до 220–260&nbsp;&deg;C с выдержкой не менее 2–3&nbsp;часов и последующим охлаждением на воздухе <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-12" onclick="return scrollToRefAnchor('ref-src-12', event)">12]</a>.</li>
+                                        <li>Назначение отпуска: релаксация внутренних закалочных макронапряжений I&nbsp;рода без снижения твердости и перевода тетрагонального мартенсита в трооститные структуры, что гарантирует сохранение твердости отливок на уровне 61–64&nbsp;HRC и исключает скалывание рабочих кромок лопастей при ударно-абразивном нагружении <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-13" onclick="return scrollToRefAnchor('ref-src-13', event)">13]</a>.</li>
+                                    </ul>
+                                </li>
+                            </ol>
+
+                            <hr>
+
+                            <!-- ЗАКЛЮЧЕНИЕ -->
+                            <h2 id="ref-conclusion">Заключение</h2>
+                            <p>В ходе выполнения научно-исследовательской работы получены следующие основные результаты и выводы:</p>
+                            <ol>
+                                <li><strong>Экспериментальная оценка трибологических свойств:</strong> проведены комплексные стандартизированные испытания образцов износостойких белых чугунов (ИЧХ28, ЧХ3, ИЧХ13, Г300), отобранных непосредственно от элементов литниково-питающих систем промышленных отливок рабочих колес шламовых насосов, по методике ГОСТ&nbsp;30480-97 при трении о незакрепленный кварцевый абразив. Установлено, что в исходном литом состоянии чугун Г300 показал коэффициент относительной износостойкости <i>K</i>&nbsp;=&nbsp;4,14 (по отношению к стали&nbsp;20), превосходя литой высокохромистый чугун ИЧХ13 (<i>K</i>&nbsp;=&nbsp;2,55). При этом низколегированный чугун ЧХ3 продемонстрировал уровень износостойкости <i>K</i>&nbsp;=&nbsp;3,63–4,72, не уступая высокохромистым сплавам в состоянии после литья <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4,</a> <a href="#ref-src-5" onclick="return scrollToRefAnchor('ref-src-5', event)">5]</a>.</li>
+                                <li><strong>Обоснование шихтового фактора:</strong> на основе однофакторного дисперсионного анализа (ANOVA) доказана статистическая инвариантность удельного износа чугунов к вариации доли собственного оборотного лома в шихте в интервале от 0 до 40&nbsp;% (расчетный критерий Фишера <i>F</i><sub>факт</sub>&nbsp;&lt;&nbsp;<i>F</i><sub>крит</sub> при <i>&alpha;</i>&nbsp;=&nbsp;0,05). Это подтверждает возможность вовлечения до 30–40&nbsp;% литников и брака в шихту индукционной плавки без ухудшения служебных характеристик металла при условии строгого металлургического контроля и раскисления <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-7" onclick="return scrollToRefAnchor('ref-src-7', event)">7,</a> <a href="#ref-src-8" onclick="return scrollToRefAnchor('ref-src-8', event)">8]</a>.</li>
+                                <li><strong>Границы регрессионного моделирования:</strong> построение линейных и регуляризованных регрессионных моделей (OLS, Ridge, Lasso, ElasticNet) зависимости износостойкости от химического состава выявило наличие значительного нескоррелированного шума (коэффициент детерминации тестовой выборки ансамблевой модели составил <i>R</i><sup>2</sup>&nbsp;&approx;&nbsp;0,72). Доказано, что прогнозирование ресурса отливок исключительно по химическому составу имеет строгий методический предел, поскольку не учитывает дисперсность карбидной фазы, морфологию эвтектики и структурное состояние металлической основы, формирующиеся в процессе кристаллизации в песчаной форме ЛГМ <a href="#ref-src-1" onclick="return scrollToRefAnchor('ref-src-1', event)">[1,</a> <a href="#ref-src-8" onclick="return scrollToRefAnchor('ref-src-8', event)">8,</a> <a href="#ref-src-19" onclick="return scrollToRefAnchor('ref-src-19', event)">19]</a>.</li>
+                                <li><strong>Структурно-фазовое обоснование износостойкости:</strong> методами металлографии и дюрометрии объяснен феномен высокой стойкости чугуна ЧХ3 в сравнении с литыми ИЧХ13 и ИЧХ28: перлитная матрица ЧХ3 (350–400&nbsp;HV) надежно защемляет карбиды M<sub>3</sub>C, предотвращая их выкрашивание, тогда как в необработанных термообработкой высокохромистых сплавах мягкий остаточный аустенит (300–350&nbsp;HV) срезается кварцем, вызывая обнажение и разрушение призм карбидов M<sub>7</sub>C<sub>3</sub> (&laquo;эффект вымывания матрицы&raquo;) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3,</a> <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">4]</a>. Показано, что критический размер сечения карбидов составляет 8&nbsp;мкм, превышение которого резко снижает стойкость отливок <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">[3]</a>.</li>
+                                <li><strong>Эффективность термической обработки:</strong> экспериментально подтверждена необходимость дестабилизирующей закалки на воздухе (нагрев 960–1000&nbsp;&deg;C, выдержка 1,5–2,5&nbsp;ч) с последующим низкотемпературным отпуском (220–260&nbsp;&deg;C). Термообработка обеспечивает перевод матрицы в мартенситное состояние с фиксацией 15–25&nbsp;% метастабильного остаточного аустенита, твердость 61–64&nbsp;HRC и реализацию трип-эффекта (динамического деформационного превращения &gamma;&nbsp;&rarr;&nbsp;&alpha;&prime;), что увеличивает относительную износостойкость хромистого чугуна до <i>K</i>&nbsp;=&nbsp;10–12 <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3,</a> <a href="#ref-src-10" onclick="return scrollToRefAnchor('ref-src-10', event)">10,</a> <a href="#ref-src-13" onclick="return scrollToRefAnchor('ref-src-13', event)">13]</a>.</li>
+                                <li><strong>Технологические рекомендации:</strong> сформулирован технологический регламент производства деталей шламовых насосов, включающий перегрев расплава в индукционной печи до 1480–1520&nbsp;&deg;C, раскисление алюминием (0,1&nbsp;%) и силикокальцием (0,2&nbsp;%), заливку форм ЛГМ при 1380–1420&nbsp;&deg;C и обязательную двухстадийную термическую обработку готового литья <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-14" onclick="return scrollToRefAnchor('ref-src-14', event)">14,</a> <a href="#ref-src-15" onclick="return scrollToRefAnchor('ref-src-15', event)">15,</a> <a href="#ref-src-17" onclick="return scrollToRefAnchor('ref-src-17', event)">17]</a>.</li>
+                            </ol>
+
+                            <hr>
+
+                            <!-- СПИСОК ЛИТЕРАТУРЫ -->
+                            <h2 id="ref-refs">Список использованных источников</h2>
+                            <ol class="ref-bib">
+                                <li id="ref-src-1">Назарюк&nbsp;В.&nbsp;Ю., Симоненко&nbsp;В.&nbsp;И. Создание прогнозной модели износостойкости литых чугунов // Вестник Донецкого национального технического университета. &mdash; 2024. &mdash; №&nbsp;2 (36). &mdash; С.&nbsp;15–24.</li>
+                                <li id="ref-src-2">Гарбер&nbsp;М.&nbsp;Е. Износостойкие белые чугуны: свойства, структура, технология, эксплуатация. &mdash; М.&nbsp;: Машиностроение, 2010. &mdash; 280&nbsp;с.</li>
+                                <li id="ref-src-3">Гаврилюк&nbsp;В.&nbsp;П., Тихонович&nbsp;В.&nbsp;И., Шалевская&nbsp;И.&nbsp;А., Гутько&nbsp;Ю.&nbsp;И. Абразивостойкие высокохромистые чугуны. &mdash; Киев&nbsp;: Наукова думка, 1993. &mdash; 216&nbsp;с.</li>
+                                <li id="ref-src-4">Назарюк&nbsp;В.&nbsp;Ю., Симоненко&nbsp;В.&nbsp;И. Сравнительные испытания материала отливок колес шламовых насосов на абразивный износ // Металлургические процессы и оборудование. &mdash; 2023. &mdash; №&nbsp;4 (74). &mdash; С.&nbsp;38–46.</li>
+                                <li id="ref-src-5">Назарюк&nbsp;В.&nbsp;Ю., Симоненко&nbsp;В.&nbsp;И. Оценка относительной износостойкости хромистых и марганцевистых чугунов для горнорудного оборудования // Научные труды ДонНТУ. Серия: Металлургия. &mdash; 2023. &mdash; Вып.&nbsp;26. &mdash; С.&nbsp;48–57.</li>
+                                <li id="ref-src-6">ГОСТ&nbsp;30480-97. Обеспечение износостойкости изделий. Методы испытаний на износостойкость. Общие требования. &mdash; Введ. 1999-01-01. &mdash; М.&nbsp;: Изд-во стандартов, 1998. &mdash; 23&nbsp;с.</li>
+                                <li id="ref-src-7">Montgomery&nbsp;D.&nbsp;C., Peck&nbsp;E.&nbsp;A., Vining&nbsp;G.&nbsp;G. Introduction to Linear Regression Analysis. &mdash; 5th ed. &mdash; Hoboken, NJ&nbsp;: John Wiley &amp; Sons, 2012. &mdash; 672&nbsp;p.</li>
+                                <li id="ref-src-8">Дрейпер&nbsp;Н., Смит&nbsp;Г. Прикладной регрессионный анализ : в 2&nbsp;т. / пер. с англ. Ю.&nbsp;П.&nbsp;Адлера, В.&nbsp;Г.&nbsp;Горского. &mdash; 2-е изд., перераб. и доп. &mdash; М.&nbsp;: Финансы и статистика, 1986. &mdash; Т.&nbsp;1. &mdash; 366&nbsp;с.</li>
+                                <li id="ref-src-9">Салтыков&nbsp;С.&nbsp;А. Стереометрическая металлография (стереология металлических материалов). &mdash; 3-е изд., перераб. и доп. &mdash; М.&nbsp;: Металлургия, 1970. &mdash; 376&nbsp;с.</li>
+                                <li id="ref-src-10">Чейлях&nbsp;А.&nbsp;П., Клок&nbsp;Д.&nbsp;В., Климанчук&nbsp;В.&nbsp;В., Рябикина&nbsp;М.&nbsp;А. Влияние параметров закалки на структуру и свойства экономнолегированного износостойкого чугуна с метастабильной структурой // Металловедение и термическая обработка металлов. &mdash; 2018. &mdash; №&nbsp;6. &mdash; С.&nbsp;34–40.</li>
+                                <li id="ref-src-11">Rabinowicz&nbsp;E. Friction and Wear of Materials. &mdash; 2nd ed. &mdash; New York&nbsp;: John Wiley &amp; Sons, 1995. &mdash; 336&nbsp;p.</li>
+                                <li id="ref-src-12">Самойлович&nbsp;Ю.&nbsp;А. Влияние отпуска на структуру и свойства хромомарганцевистых и марганцевистых износостойких чугунов с метастабильным аустенитом // Известия высших учебных заведений. Черная металлургия. &mdash; 2019. &mdash; Т.&nbsp;62, №&nbsp;4. &mdash; С.&nbsp;285–292.</li>
+                                <li id="ref-src-13">Jafari&nbsp;M., Yousefi&nbsp;A.&nbsp;A., Mohajeri&nbsp;M. Effect of Heat Treatment on Microstructure and Wear Resistance of High Chromium Cast Iron // International Journal of Metalcasting. &mdash; 2021. &mdash; Vol.&nbsp;15, no.&nbsp;4. &mdash; P.&nbsp;1312–1324.</li>
+                                <li id="ref-src-14">Davies&nbsp;J., Simpson&nbsp;P. Induction Heating Handbook. &mdash; London&nbsp;: McGraw-Hill Book Company, 1979. &mdash; 448&nbsp;p.</li>
+                                <li id="ref-src-15">Campbell&nbsp;J. Complete Casting Handbook: Metal Casting Processes, Metallurgy, Techniques and Design. &mdash; 2nd ed. &mdash; Oxford&nbsp;: Butterworth-Heinemann, 2015. &mdash; 1198&nbsp;p.</li>
+                                <li id="ref-src-16">Ghosh&nbsp;A., Ray&nbsp;H.&nbsp;S. Principles of Secondary Steelmaking and Ironmaking. &mdash; London&nbsp;: CRC Press, Taylor &amp; Francis Group, 2019. &mdash; 348&nbsp;p.</li>
+                                <li id="ref-src-17">Turkdogan&nbsp;E.&nbsp;T. Fundamentals of Steelmaking. &mdash; London&nbsp;: Institute of Materials, 1996. &mdash; 352&nbsp;p.</li>
+                                <li id="ref-src-18">Niesse&nbsp;J.&nbsp;E. Burden Optimisation of Lump Charge Materials for Foundries // Cast Metals Research Journal. &mdash; 1974. &mdash; Vol.&nbsp;10, no.&nbsp;1. &mdash; P.&nbsp;18–25.</li>
+                                <li id="ref-src-19">Zou&nbsp;H., Hastie&nbsp;T. Regularization and variable selection via the elastic net // Journal of the Royal Statistical Society: Series B (Statistical Methodology). &mdash; 2005. &mdash; Vol.&nbsp;67, no.&nbsp;2. &mdash; P.&nbsp;301–320.</li>
+                                <li id="ref-src-20">Ghosh&nbsp;A. Secondary Steelmaking: Principles and Applications. &mdash; Boca Raton&nbsp;: CRC Press, 2001. &mdash; 328&nbsp;p.</li>
+                                <li id="ref-src-21">Hastie&nbsp;T., Tibshirani&nbsp;R., Friedman&nbsp;J. The Elements of Statistical Learning: Data Mining, Inference, and Prediction. &mdash; 2nd ed. &mdash; New York&nbsp;: Springer, 2009. &mdash; 745&nbsp;p.</li>
+                                <li id="ref-src-22">James&nbsp;G., Witten&nbsp;D., Hastie&nbsp;T., Tibshirani&nbsp;R. An Introduction to Statistical Learning with Applications in R. &mdash; 2nd ed. &mdash; New York&nbsp;: Springer, 2021. &mdash; 607&nbsp;p.</li>
+                                <li id="ref-src-23">Hoerl&nbsp;A.&nbsp;E., Kennard&nbsp;R.&nbsp;W. Ridge Regression: Biased Estimation for Nonorthogonal Problems // Technometrics. &mdash; 1970. &mdash; Vol.&nbsp;12, no.&nbsp;1. &mdash; P.&nbsp;55–67.</li>
+                                <li id="ref-src-24">Tibshirani&nbsp;R. Regression Shrinkage and Selection via the Lasso // Journal of the Royal Statistical Society: Series B (Methodological). &mdash; 1996. &mdash; Vol.&nbsp;58, no.&nbsp;1. &mdash; P.&nbsp;267–288.</li>
+                                <li id="ref-src-25">Беккерт&nbsp;М., Клемм&nbsp;Х. Способы металлографического травления : справочник / пер. с нем. Т.&nbsp;Н.&nbsp;Бурговой. &mdash; М.&nbsp;: Металлургия, 1988. &mdash; 400&nbsp;с.</li>
+                                <li id="ref-src-26">ГОСТ&nbsp;9013-59. Металлы. Метод измерения твердости по Роквеллу. &mdash; Введ. 1969-01-01. &mdash; М.&nbsp;: Стандартинформ, 2007. &mdash; 12&nbsp;с.</li>
+                                <li id="ref-src-27">ГОСТ&nbsp;9450-76. Измерение микротвердости вдавливанием алмазных наконечников. &mdash; Введ. 1977-01-01. &mdash; М.&nbsp;: Изд-во стандартов, 1993. &mdash; 35&nbsp;с.</li>
+                            </ol>
+
+                            <p class="ref-back-top">
+                                <a href="#referat" onclick="return scrollToRefAnchor('referat', event)">&uarr; Наверх к содержанию</a>
+                            </p>
+                        </article>
                     </div>
 
                     <!-- TAB 3: SCIENTIFIC PUBLICATIONS -->
@@ -739,18 +1244,7 @@
 								</p>
 							</li>
 						</ol>
-
-                        <!-- Простой встроенный просмотрщик PDF только для мобильной версии -->
-                        <div id="mobile-pdf-box" class="mobile-pdf-box" style="display: none;">
-                            <div class="mobile-pdf-bar">
-                                <strong id="mobile-pdf-title">Документ</strong>
-                                <div style="display: flex; gap: 6px; flex-shrink: 0;">
-                                    <a id="mobile-pdf-open" href="#" target="_blank" class="button color" style="display: none; font-size: 12px; text-decoration: none;">Открыть PDF</a>
-                                    <button type="button" class="button color" onclick="if(typeof closeMobilePdf === 'function') closeMobilePdf(event)">Закрыть</button>
-                                </div>
-                            </div>
-                            <iframe id="mobile-pdf-frame" src="about:blank"></iframe>
-                        </div>
+                       
                     </div>
 
                     <!-- TAB 4: INDIVIDUAL SECTION -->
