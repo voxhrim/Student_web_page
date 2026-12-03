@@ -47,8 +47,14 @@ document.addEventListener("DOMContentLoaded", function() {
         if (code >= 51 && code <= 55) {
             return { text: "Моросящий дождь", ...getSpritePos(3, 1) };
         }
+        if (code === 56 || code === 57) {
+            return { text: "Ледяная морось", ...getSpritePos(3, 1) };
+        }
         if (code === 61 || code === 63) {
             return { text: "Дождь", ...getSpritePos(3, 0) };
+        }
+        if (code === 66 || code === 67) {
+            return { text: "Ледяной дождь", ...getSpritePos(3, 0) };
         }
         if (code === 65 || (code >= 80 && code <= 82)) {
             return { text: "Сильный ливень", ...getSpritePos(0, 1) };
@@ -72,116 +78,121 @@ document.addEventListener("DOMContentLoaded", function() {
         return Math.round((celsius * 9 / 5) + 32);
     }
 
-    fetch(url)
-        .then(res => {
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            return res.json();
-        })
-        .then(data => {
-            if (!data || !data.current) return;
-            const cur = data.current;
-            const code = cur.weathercode !== undefined ? cur.weathercode : cur.weather_code;
-            const isDay = cur.is_day !== undefined ? cur.is_day : 1;
-            const weather = getWeatherDesc(code, isDay);
+    function fetchWeather() {
+        fetch(url)
+            .then(res => {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.json();
+            })
+            .then(data => {
+                if (!data || !data.current) return;
+                const cur = data.current;
+                const code = cur.weathercode !== undefined ? cur.weathercode : cur.weather_code;
+                const isDay = cur.is_day !== undefined ? cur.is_day : 1;
+                const weather = getWeatherDesc(code, isDay);
 
-            const tempC = Math.round(cur.temperature_2m);
-            const tempF = toFahrenheit(cur.temperature_2m);
+                const tempC = Math.round(cur.temperature_2m);
+                const tempF = toFahrenheit(cur.temperature_2m);
 
-            const tempCEl = document.getElementById("w-temp-c");
-            const tempFEl = document.getElementById("w-temp-f");
-            const descEl = document.getElementById("w-desc");
-            const iconEl = document.getElementById("w-icon");
+                const tempCEl = document.getElementById("w-temp-c");
+                const tempFEl = document.getElementById("w-temp-f");
+                const descEl = document.getElementById("w-desc");
+                const iconEl = document.getElementById("w-icon");
 
-            if (tempCEl) tempCEl.innerText = (tempC > 0 ? "+" : "") + tempC;
-            if (tempFEl) tempFEl.innerText = (tempF > 0 ? "+" : "") + tempF;
-            if (descEl) descEl.innerText = weather.text;
-            if (iconEl) iconEl.style.backgroundPosition = weather.posMain;
+                if (tempCEl) tempCEl.innerText = (tempC > 0 ? "+" : "") + tempC;
+                if (tempFEl) tempFEl.innerText = (tempF > 0 ? "+" : "") + tempF;
+                if (descEl) descEl.innerText = weather.text;
+                if (iconEl) iconEl.style.backgroundPosition = weather.posMain;
 
-            const windEl = document.getElementById("w-wind");
-            const windIcon = document.getElementById("w-wind-icon");
-            if (windEl && cur.wind_direction_10m !== undefined) {
-                const windDirStr = getWindDirection(cur.wind_direction_10m);
-                windEl.innerText = `${cur.wind_speed_10m} м/с (${windDirStr})`;
+                const windEl = document.getElementById("w-wind");
+                const windIcon = document.getElementById("w-wind-icon");
+                if (windEl && cur.wind_direction_10m !== undefined) {
+                    const windDirStr = getWindDirection(cur.wind_direction_10m);
+                    windEl.innerText = `${cur.wind_speed_10m} м/с (${windDirStr})`;
 
-                if (windIcon) {
-                    windIcon.style.transform = `rotate(${cur.wind_direction_10m}deg)`;
-                    windIcon.title = `Направление ветра: ${cur.wind_direction_10m}° (${windDirStr})`;
+                    if (windIcon) {
+                        windIcon.style.transform = `rotate(${cur.wind_direction_10m}deg)`;
+                        windIcon.title = `Направление ветра: ${cur.wind_direction_10m}° (${windDirStr})`;
+                    }
                 }
-            }
 
-            const humEl = document.getElementById("w-humidity");
-            const pressEl = document.getElementById("w-pressure");
-            if (humEl) humEl.innerText = cur.relative_humidity_2m + "%";
-            if (pressEl) {
-                const pressureMm = Math.round(cur.surface_pressure * 0.750062);
-                pressEl.innerText = pressureMm + " мм рт. ст.";
-            }
-
-            const forecastBox = document.getElementById("w-forecast-container");
-            if (forecastBox && data.daily && data.daily.time) {
-                forecastBox.innerHTML = "";
-                const daysOfWeek = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
-                const dailyCodes = data.daily.weathercode || data.daily.weather_code;
-
-                for (let i = 1; i <= 3; i++) {
-                    if (!data.daily.time[i]) break;
-
-                    const dateParts = data.daily.time[i].split("-");
-                    const dateObj = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
-                    const dayTitle = (i === 1) ? "Завтра" : daysOfWeek[dateObj.getDay()];
-                    const dateFormatted = `${dateParts[2]}.${dateParts[1]}`;
-                    
-                    const fWeather = getWeatherDesc(dailyCodes[i], 1);
-
-                    const maxC = Math.round(data.daily.temperature_2m_max[i]);
-                    const minC = Math.round(data.daily.temperature_2m_min[i]);
-                    const maxF = toFahrenheit(data.daily.temperature_2m_max[i]);
-                    const minF = toFahrenheit(data.daily.temperature_2m_min[i]);
-
-                    const signMax = maxC > 0 ? "+" : "";
-                    const signMin = minC > 0 ? "+" : "";
-                    const signMaxF = maxF > 0 ? "+" : "";
-                    const signMinF = minF > 0 ? "+" : "";
-
-                    const col = document.createElement("div");
-                    col.className = "win-sunken-panel";
-                    col.style.cssText = "background: #e4e4e4; padding: 6px 2px; text-align: center; border: 1px solid #808080;";
-                    col.innerHTML = `
-                        <div style="font-weight: bold; font-size: 11px; color: #000080;">
-                            ${dayTitle} <span style="font-size: 9px; color: #555;">(${dateFormatted})</span>
-                        </div>
-                        <div style="height: 38px; display: flex; align-items: center; justify-content: center; margin: 2px 0;">
-                            <div class="w-forecast-icon" style="background-position: ${fWeather.posForecast};"></div>
-                        </div>
-                        <div style="font-size: 10px; color: #222; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 4px;">
-                            ${fWeather.text}
-                        </div>
-                        <div style="font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 2px;">
-                            <span>${signMax}${maxC}</span><span class="w-unit-mini-c"></span>
-                            <span style="font-weight: normal; color: #555; margin: 0 1px;">/</span>
-                            <span>${signMin}${minC}</span><span class="w-unit-mini-c"></span>
-                        </div>
-                        <div style="font-size: 10px; color: #555; display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 1px;">
-                            <span>${signMaxF}${maxF}</span><span class="w-unit-mini-f"></span>
-                            <span style="margin: 0 1px;">/</span>
-                            <span>${signMinF}${minF}</span><span class="w-unit-mini-f"></span>
-                        </div>
-                    `;
-                    forecastBox.appendChild(col);
+                const humEl = document.getElementById("w-humidity");
+                const pressEl = document.getElementById("w-pressure");
+                if (humEl) humEl.innerText = cur.relative_humidity_2m + "%";
+                if (pressEl) {
+                    const pressureMm = Math.round(cur.surface_pressure * 0.750062);
+                    pressEl.innerText = pressureMm + " мм рт. ст.";
                 }
-            }
 
-            const statusEl = document.getElementById("w-status");
-            if (statusEl) {
-                const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                statusEl.innerText = `Сводка обновлена в ${time} (Метео-сервер ОК)`;
-            }
-        })
-        .catch(err => {
-            console.error("Ошибка:", err);
-            const statusEl = document.getElementById("w-status");
-            if (statusEl) statusEl.innerText = "Автономный режим (нет связи)";
-        });
+                const forecastBox = document.getElementById("w-forecast-container");
+                if (forecastBox && data.daily && data.daily.time) {
+                    forecastBox.innerHTML = "";
+                    const daysOfWeek = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+                    const dailyCodes = data.daily.weathercode || data.daily.weather_code;
+
+                    for (let i = 1; i <= 3; i++) {
+                        if (!data.daily.time[i]) break;
+
+                        const dateParts = data.daily.time[i].split("-");
+                        const dateObj = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
+                        const dayTitle = (i === 1) ? "Завтра" : daysOfWeek[dateObj.getDay()];
+                        const dateFormatted = `${dateParts[2]}.${dateParts[1]}`;
+                        
+                        const fWeather = getWeatherDesc(dailyCodes[i], 1);
+
+                        const maxC = Math.round(data.daily.temperature_2m_max[i]);
+                        const minC = Math.round(data.daily.temperature_2m_min[i]);
+                        const maxF = toFahrenheit(data.daily.temperature_2m_max[i]);
+                        const minF = toFahrenheit(data.daily.temperature_2m_min[i]);
+
+                        const signMax = maxC > 0 ? "+" : "";
+                        const signMin = minC > 0 ? "+" : "";
+                        const signMaxF = maxF > 0 ? "+" : "";
+                        const signMinF = minF > 0 ? "+" : "";
+
+                        const col = document.createElement("div");
+                        col.className = "win-sunken-panel";
+                        col.style.cssText = "background: #e4e4e4; padding: 6px 2px; text-align: center; border: 1px solid #808080;";
+                        col.innerHTML = `
+                            <div style="font-weight: bold; font-size: 11px; color: #000080;">
+                                ${dayTitle} <span style="font-size: 9px; color: #555;">(${dateFormatted})</span>
+                            </div>
+                            <div style="height: 38px; display: flex; align-items: center; justify-content: center; margin: 2px 0;">
+                                <div class="w-forecast-icon" style="background-position: ${fWeather.posForecast};"></div>
+                            </div>
+                            <div style="font-size: 10px; color: #222; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 4px;">
+                                ${fWeather.text}
+                            </div>
+                            <div style="font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 2px;">
+                                <span>${signMax}${maxC}</span><span class="w-unit-mini-c"></span>
+                                <span style="font-weight: normal; color: #555; margin: 0 1px;">/</span>
+                                <span>${signMin}${minC}</span><span class="w-unit-mini-c"></span>
+                            </div>
+                            <div style="font-size: 10px; color: #555; display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 1px;">
+                                <span>${signMaxF}${maxF}</span><span class="w-unit-mini-f"></span>
+                                <span style="margin: 0 1px;">/</span>
+                                <span>${signMinF}${minF}</span><span class="w-unit-mini-f"></span>
+                            </div>
+                        `;
+                        forecastBox.appendChild(col);
+                    }
+                }
+
+                const statusEl = document.getElementById("w-status");
+                if (statusEl) {
+                    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    statusEl.innerText = `Сводка обновлена в ${time} (Метео-сервер ОК)`;
+                }
+            })
+            .catch(err => {
+                console.error("Ошибка:", err);
+                const statusEl = document.getElementById("w-status");
+                if (statusEl) statusEl.innerText = "Автономный режим (нет связи)";
+            });
+    }
+
+    fetchWeather();
+    setInterval(fetchWeather, 15 * 60 * 1000);
 });
 
 
@@ -197,16 +208,23 @@ function googleTranslateElementInit() {
     }, 'google_translate_element');
 }
 
-function applyGoogleTranslate(langCode) {
+let translateRetryTimer = null;
+
+function applyGoogleTranslate(langCode, attempt = 0) {
     if (!langCode) return;
+
+    if (translateRetryTimer) {
+        clearTimeout(translateRetryTimer);
+        translateRetryTimer = null;
+    }
 
     const googleCombo = document.querySelector('.goog-te-combo');
     
     if (googleCombo) {
         googleCombo.value = langCode;
         googleCombo.dispatchEvent(new Event('change', { bubbles: true }));
-    } else {
-        setTimeout(() => applyGoogleTranslate(langCode), 300);
+    } else if (attempt < 20) {
+        translateRetryTimer = setTimeout(() => applyGoogleTranslate(langCode, attempt + 1), 300);
     }
 }
 
@@ -249,15 +267,6 @@ document.addEventListener("DOMContentLoaded", function() {
     let cols = 0;
     let rows = 0;
 
-    function resizeCanvas() {
-        canvas.width = container.clientWidth;
-        canvas.height = container.clientHeight;
-        cols = Math.floor(canvas.width / gridSize);
-        rows = Math.floor(canvas.height / gridSize);
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
     let snake = [];
     let food = { x: 0, y: 0 };
     let dx = 1;
@@ -267,10 +276,38 @@ document.addEventListener("DOMContentLoaded", function() {
     let deathTimer = 0;
     let blinkState = true;
 
+    function spawnFood() {
+        if (cols <= 0 || rows <= 0) return;
+
+        const occupied = new Set(snake.map(part => `${part.x},${part.y}`));
+        const freeCells = [];
+
+        for (let x = 0; x < cols; x++) {
+            for (let y = 0; y < rows; y++) {
+                if (!occupied.has(`${x},${y}`)) {
+                    freeCells.push({ x, y });
+                }
+            }
+        }
+
+        if (freeCells.length === 0) {
+            resetGame();
+            return;
+        }
+
+        const picked = freeCells[Math.floor(Math.random() * freeCells.length)];
+        food.x = picked.x;
+        food.y = picked.y;
+    }
+
     function resetGame() {
         isDying = false;
         deathTimer = 0;
-        const startX = Math.floor(cols / 2);
+        if (cols <= 0 || rows <= 0) {
+            snake = [];
+            return;
+        }
+        const startX = Math.max(2, Math.floor(cols / 2));
         const startY = Math.floor(rows / 2);
         snake = [
             { x: startX, y: startY },
@@ -282,20 +319,23 @@ document.addEventListener("DOMContentLoaded", function() {
         spawnFood();
     }
 
-    function spawnFood() {
-        let safe = false;
-        while (!safe && cols > 0 && rows > 0) {
-            food.x = Math.floor(Math.random() * cols);
-            food.y = Math.floor(Math.random() * rows);
-            safe = true;
-            for (let part of snake) {
-                if (part.x === food.x && part.y === food.y) {
-                    safe = false;
-                    break;
-                }
-            }
+    function resizeCanvas() {
+        canvas.width = container.clientWidth;
+        canvas.height = container.clientHeight;
+        cols = Math.floor(canvas.width / gridSize);
+        rows = Math.floor(canvas.height / gridSize);
+
+        if (cols <= 0 || rows <= 0) return;
+
+        const snakeOutOfBounds = snake.length === 0 || snake.some(p => p.x < 0 || p.x >= cols || p.y < 0 || p.y >= rows);
+        if (snakeOutOfBounds) {
+            resetGame();
+        } else if (food.x < 0 || food.x >= cols || food.y < 0 || food.y >= rows) {
+            spawnFood();
         }
     }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
 
     function countFreeSpace(startX, startY) {
         let visited = new Set();
@@ -380,7 +420,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     function update() {
-        if (cols <= 0 || rows <= 0) return;
+        if (cols <= 0 || rows <= 0 || snake.length === 0) return;
 
         if (isDying) {
             deathTimer++;
@@ -425,7 +465,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        if (cols <= 0 || rows <= 0) return;
+        if (cols <= 0 || rows <= 0 || snake.length === 0) return;
 
         if (isDying) {
             if (blinkState) {
@@ -462,7 +502,6 @@ document.addEventListener("DOMContentLoaded", function() {
         }, 130);
     }, 100);
 });
-
 
 /* ==========================================================================
    DUUM RAYCASTER ENGINE
@@ -782,6 +821,10 @@ itemSprites.time.src = 'resorse/images/textures/items/tms.png';
 
 /* --- WINDOW CONTROLS (DUUM & MANUAL) --- */
 function toggleModalMaximize(id, e) {
+    if (typeof resetWinPos === 'function') {
+        resetWinPos(id, e);
+        return;
+    }
     if (e) {
         e.preventDefault();
         e.stopPropagation();
@@ -797,6 +840,7 @@ function openDoomGuide() {
     const win = document.getElementById('doom-guide-window');
     if (win) {
         win.style.display = 'flex';
+        win.classList.remove('win-closed', 'win-minimized');
         if (typeof bringWindowToFront === 'function') bringWindowToFront(win);
         if (document.activeElement) document.activeElement.blur();
     }
@@ -809,8 +853,26 @@ function closeDoomGuide(e) {
     }
     const win = document.getElementById('doom-guide-window');
     if (win) {
-        win.classList.remove('win-maximized');
+        win.classList.remove('win-maximized', 'win-minimized');
         win.style.display = 'none';
+    }
+    if (typeof activeWindowId !== 'undefined' && activeWindowId === 'doom-guide-window') {
+        activeWindowId = null;
+    }
+    if (typeof renderTaskbarTabs === 'function') renderTaskbarTabs();
+}
+
+let doomSplashStartTimer = null;
+let doomSplashHideTimer = null;
+
+function clearDoomSplashTimers() {
+    if (doomSplashStartTimer) {
+        clearTimeout(doomSplashStartTimer);
+        doomSplashStartTimer = null;
+    }
+    if (doomSplashHideTimer) {
+        clearTimeout(doomSplashHideTimer);
+        doomSplashHideTimer = null;
     }
 }
 
@@ -818,10 +880,45 @@ function openDoomEasterEgg() {
     if (typeof isMobileMode === 'function' && isMobileMode()) return;
     const win = document.getElementById('doom-window');
     if (!win) return;
+
+    clearDoomSplashTimers();
+    doomInterval = false;
+
+    const canvas = document.getElementById('doomCanvas');
+    if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    const miniCanvas = document.getElementById('minimapCanvas');
+    if (miniCanvas) miniCanvas.style.display = 'none';
+
     win.style.display = 'flex';
     if (typeof bringWindowToFront === 'function') bringWindowToFront(win);
+
     doomAudio.startMusic();
-    startDoomGame();
+
+    const splash = document.getElementById('doom-splash');
+    if (splash) {
+        splash.classList.remove('is-fading', 'is-playing');
+        splash.style.display = 'flex';
+        void splash.offsetWidth;
+        splash.classList.add('is-playing');
+
+        doomSplashStartTimer = setTimeout(() => {
+            if (win.style.display === 'none') return;
+            startDoomGame();
+            splash.classList.add('is-fading');
+        }, 1500);
+
+        doomSplashHideTimer = setTimeout(() => {
+            splash.style.display = 'none';
+            splash.classList.remove('is-fading', 'is-playing');
+        }, 1950);
+    } else {
+        startDoomGame();
+    }
+
     if (document.activeElement) {
         document.activeElement.blur();
     }
@@ -832,6 +929,14 @@ function closeDoomEasterEgg(e) {
         e.preventDefault();
         e.stopPropagation();
     }
+    clearDoomSplashTimers();
+
+    const splash = document.getElementById('doom-splash');
+    if (splash) {
+        splash.style.display = 'none';
+        splash.classList.remove('is-fading', 'is-playing');
+    }
+
     const win = document.getElementById('doom-window');
     if (win) {
         win.style.display = 'none';
@@ -2580,16 +2685,24 @@ document.addEventListener('pointerdown', function(e) {
     }
 });
 
+let mugshotBubbleTimer = null;
+
 function toggleMugshotBubble(event) {
     event.stopPropagation();
     
     const bubble = document.getElementById('mugshot-bubble');
     if (!bubble) return;
 
+    if (mugshotBubbleTimer) {
+        clearTimeout(mugshotBubbleTimer);
+        mugshotBubbleTimer = null;
+    }
+
     if (bubble.style.display === 'none' || !bubble.style.display) {
         bubble.style.display = 'block';
-        setTimeout(() => {
+        mugshotBubbleTimer = setTimeout(() => {
             bubble.style.display = 'none';
+            mugshotBubbleTimer = null;
         }, 6000);
     } else {
         bubble.style.display = 'none';
@@ -2676,11 +2789,16 @@ function loadDocFrame(fileSource, docTitle, triggerEl) {
         const mBox = document.getElementById('mobile-pdf-box');
         const mFrame = document.getElementById('mobile-pdf-frame');
         const mTitle = document.getElementById('mobile-pdf-title');
+        const mOpen = document.getElementById('mobile-pdf-open');
         if (mBox && mFrame) {
             mBox.style.display = 'block';
             mFrame.src = finalUrl;
             if (mTitle) {
                 mTitle.textContent = resolvedTitle;
+            }
+            if (mOpen) {
+                mOpen.href = finalUrl;
+                mOpen.style.display = 'inline-block';
             }
             mBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
@@ -2710,6 +2828,205 @@ function loadDocFrame(fileSource, docTitle, triggerEl) {
     win.classList.add('win-open-anim');
     if (typeof bringWindowToFront === 'function') bringWindowToFront(win);
 }
+
+function closeMobilePdf(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    const mBox = document.getElementById('mobile-pdf-box');
+    const mFrame = document.getElementById('mobile-pdf-frame');
+    const mOpen = document.getElementById('mobile-pdf-open');
+    if (mFrame) {
+        mFrame.src = 'about:blank';
+    }
+    if (mOpen) {
+        mOpen.href = '#';
+        mOpen.style.display = 'none';
+    }
+    if (mBox) {
+        mBox.style.display = 'none';
+    }
+}
+
+async function downloadPdfDirect(url, fileName, btnEl) {
+    const origText = btnEl ? btnEl.textContent : '';
+    if (btnEl) {
+        btnEl.textContent = '[Скачивание...]';
+        btnEl.style.pointerEvents = 'none';
+    }
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = fileName || url.split('/').pop();
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+    } catch (err) {
+        window.open(url, '_blank');
+    } finally {
+        if (btnEl) {
+            btnEl.textContent = origText;
+            btnEl.style.pointerEvents = '';
+        }
+    }
+}
+
+function closeDocFrame(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    const win = document.getElementById('doc-viewer-window');
+    const frame = document.getElementById('doc-frame');
+
+    document.querySelectorAll('li.lib.active-doc').forEach(el => el.classList.remove('active-doc'));
+
+    if (frame) {
+        frame.src = 'about:blank';
+    }
+    if (win) {
+        win.classList.remove('win-maximized', 'win-minimized');
+        win.style.display = 'none';
+    }
+    if (typeof activeWindowId !== 'undefined' && activeWindowId === 'doc-viewer-window') {
+        activeWindowId = null;
+    }
+    if (typeof renderTaskbarTabs === 'function') renderTaskbarTabs();
+}
+
+
+function openVideoPlayer(videoUrl) {
+    const win = document.getElementById('video-player-window');
+    const video = document.getElementById('master-video-el');
+    const status = document.getElementById('video-player-status');
+    if (!win || !video) return;
+
+    win.style.display = 'flex';
+    win.classList.remove('win-closed', 'win-minimized');
+
+    if (video.getAttribute('data-current-src') !== videoUrl) {
+        video.src = videoUrl;
+        video.setAttribute('data-current-src', videoUrl);
+        video.load();
+    }
+
+    if (status) {
+        status.innerText = 'Воспроизведение: ' + videoUrl.split('/').pop();
+    }
+
+    if (typeof isMobileMode === 'function' && !isMobileMode()) {
+        if (typeof centerWindowOnScreen === 'function') centerWindowOnScreen(win);
+        void win.offsetWidth;
+        win.classList.add('win-open-anim');
+        if (typeof bringWindowToFront === 'function') bringWindowToFront(win);
+    }
+
+    video.play().catch(() => {});
+}
+
+function closeVideoPlayer(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    const win = document.getElementById('video-player-window');
+    const video = document.getElementById('master-video-el');
+
+    if (video) {
+        video.pause();
+        video.currentTime = 0;
+    }
+    if (win) {
+        win.classList.remove('win-maximized', 'win-minimized');
+        win.style.display = 'none';
+    }
+    if (typeof activeWindowId !== 'undefined' && activeWindowId === 'video-player-window') {
+        activeWindowId = null;
+    }
+    if (typeof renderTaskbarTabs === 'function') renderTaskbarTabs();
+}
+
+window.addEventListener('hashchange', function() {
+    switchTab(window.location.hash);
+});
+
+window.addEventListener('DOMContentLoaded', function() {
+    const bg = document.querySelector('.background-image');
+    if (bg && bg.getAttribute('data-src')) {
+        bg.src = bg.getAttribute('data-src');
+    }
+
+    const tabButtons = document.querySelectorAll('.tab-link');
+    tabButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetHash = this.getAttribute('href');
+            history.pushState(null, '', targetHash);
+            switchTab(targetHash);
+        });
+    });
+
+    switchTab(window.location.hash);
+});
+
+// /* Открытие PDF  */
+// function loadDocFrame(fileSource, docTitle, triggerEl) {
+    // const finalUrl = /^https?:\/\//i.test(fileSource) ? fileSource : ('resorse/pdf/' + fileSource);
+    // const resolvedTitle = docTitle || fileSource.split('/').pop();
+
+    // document.querySelectorAll('li.lib.active-doc').forEach(el => el.classList.remove('active-doc'));
+    // const parentLi = triggerEl ? triggerEl.closest('li.lib') : null;
+    // if (parentLi) {
+        // parentLi.classList.add('active-doc');
+    // }
+
+    // if (typeof isMobileMode === 'function' && isMobileMode()) {
+        // const mBox = document.getElementById('mobile-pdf-box');
+        // const mFrame = document.getElementById('mobile-pdf-frame');
+        // const mTitle = document.getElementById('mobile-pdf-title');
+        // if (mBox && mFrame) {
+            // mBox.style.display = 'block';
+            // mFrame.src = finalUrl;
+            // if (mTitle) {
+                // mTitle.textContent = resolvedTitle;
+            // }
+            // mBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        // }
+        // return;
+    // }
+
+    // const win = document.getElementById('doc-viewer-window');
+    // const frame = document.getElementById('doc-frame');
+    // const title = document.getElementById('pdf-viewer-title');
+    // const status = document.getElementById('doc-viewer-status');
+
+    // if (!win || !frame) return;
+
+    // win.style.display = 'flex';
+    // win.classList.remove('win-closed', 'win-minimized');
+    // frame.src = finalUrl;
+
+    // if (title) {
+        // title.innerText = resolvedTitle;
+    // }
+    // if (status) {
+        // status.innerText = 'Файл: ' + finalUrl.split('/').pop();
+    // }
+
+    // if (typeof centerWindowOnScreen === 'function') centerWindowOnScreen(win);
+    // void win.offsetWidth;
+    // win.classList.add('win-open-anim');
+    // if (typeof bringWindowToFront === 'function') bringWindowToFront(win);
+// }
 
 function closeMobilePdf(e) {
     if (e) {
@@ -3044,7 +3361,7 @@ function powerOnPC() {
 
 
 /* ==========================================================================
-   INTERACTIVE WINDOW MANAGER (DRAG, SMOOTH RESIZE, MEDIA SCALE, MAXIMIZE)
+   INTERACTIVE WINDOW MANAGER
    ========================================================================== */
 
 const DESKTOP_WINDOW_IDS = [
@@ -3168,6 +3485,10 @@ function closeWin(id, event) {
         closeVideoPlayer(event);
         return;
     }
+    if (id === 'doom-guide-window') {
+        closeDoomGuide(event);
+        return;
+    }
     const win = document.getElementById(id);
     if (!win) return;
     win.classList.add('win-closed');
@@ -3188,6 +3509,20 @@ function applyWindowCustomGeometry(win, geom) {
     win.style.maxHeight = 'none';
     if (geom.width) win.style.width = `${geom.width}px`;
     if (geom.height) win.style.height = `${geom.height}px`;
+    win.style.setProperty('--win-tx', '0px');
+    win.style.setProperty('--win-ty', '0px');
+}
+
+function clearWindowInlineGeometry(win) {
+    if (!win) return;
+    win.style.width = '';
+    win.style.height = '';
+    win.style.left = '';
+    win.style.top = '';
+    win.style.right = '';
+    win.style.bottom = '';
+    win.style.maxWidth = '';
+    win.style.maxHeight = '';
     win.style.setProperty('--win-tx', '0px');
     win.style.setProperty('--win-ty', '0px');
 }
@@ -3213,32 +3548,14 @@ function resetWinPos(id, event) {
                 height: Math.round(curRect.height)
             };
         }
-        win.style.width = '';
-        win.style.height = '';
-        win.style.left = '';
-        win.style.top = '';
-        win.style.right = '';
-        win.style.bottom = '';
-        win.style.maxWidth = '';
-        win.style.maxHeight = '';
-        win.style.setProperty('--win-tx', '0px');
-        win.style.setProperty('--win-ty', '0px');
+        clearWindowInlineGeometry(win);
         win.classList.add('win-maximized');
     } else {
         win.classList.remove('win-maximized');
         if (init && init.savedGeom) {
             applyWindowCustomGeometry(win, init.savedGeom);
         } else {
-            win.style.width = '';
-            win.style.height = '';
-            win.style.left = '';
-            win.style.top = '';
-            win.style.right = '';
-            win.style.bottom = '';
-            win.style.maxWidth = '';
-            win.style.maxHeight = '';
-            win.style.setProperty('--win-tx', '0px');
-            win.style.setProperty('--win-ty', '0px');
+            clearWindowInlineGeometry(win);
         }
     }
 
@@ -3263,7 +3580,9 @@ function centerWindowOnScreen(win) {
 function openDesktopApp(id) {
     const win = document.getElementById(id);
     if (!win) return;
-    if (id === 'doc-viewer-window') win.style.display = 'flex';
+    if (id === 'doc-viewer-window' || id === 'doom-guide-window' || id === 'video-player-window') {
+        win.style.display = 'flex';
+    }
     win.classList.remove('win-closed', 'win-minimized', 'desktop-boot-hidden');
     if (!isMobileMode()) {
         centerWindowOnScreen(win);
@@ -3284,20 +3603,11 @@ function openDesktopTab(hash) {
 
 function restoreAllWindows() {
     DESKTOP_WINDOW_IDS.forEach(id => {
-        if (id === 'doc-viewer-window') return;
+        if (id === 'doc-viewer-window' || id === 'doom-guide-window' || id === 'video-player-window') return;
         const win = document.getElementById(id);
         if (!win) return;
         win.classList.remove('win-closed', 'win-minimized', 'win-maximized', 'desktop-boot-hidden');
-        win.style.width = '';
-        win.style.height = '';
-        win.style.left = '';
-        win.style.top = '';
-        win.style.right = '';
-        win.style.bottom = '';
-        win.style.maxWidth = '';
-        win.style.maxHeight = '';
-        win.style.setProperty('--win-tx', '0px');
-        win.style.setProperty('--win-ty', '0px');
+        clearWindowInlineGeometry(win);
         const init = initialWindowState[id];
         if (init) init.savedGeom = null;
         updateWindowMediaScale(win);
@@ -3456,10 +3766,40 @@ function initDraggableWindows() {
     });
 }
 
+let wasMobileMode = isMobileMode();
+
+function handleViewportModeChange() {
+    const nowMobile = isMobileMode();
+    if (nowMobile) {
+        DESKTOP_WINDOW_IDS.forEach(id => {
+            const win = document.getElementById(id);
+            if (!win) return;
+            clearWindowInlineGeometry(win);
+            win.style.zIndex = '';
+            win.classList.remove('win-maximized', 'is-dragging', 'is-resizing');
+        });
+        renderTaskbarTabs();
+    } else if (wasMobileMode && !nowMobile) {
+        if (typeof closeMobilePdf === 'function') closeMobilePdf();
+        DESKTOP_WINDOW_IDS.forEach(id => {
+            const win = document.getElementById(id);
+            if (!win) return;
+            const init = initialWindowState[id];
+            if (init && init.savedGeom) {
+                applyWindowCustomGeometry(win, init.savedGeom);
+            }
+            updateWindowMediaScale(win);
+        });
+        renderTaskbarTabs();
+    }
+    wasMobileMode = nowMobile;
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     updateTrayClock();
     setInterval(updateTrayClock, 15000);
     initDraggableWindows();
+    window.addEventListener('resize', handleViewportModeChange);
 
     const profileWin = document.getElementById('header');
     if (profileWin) {

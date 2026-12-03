@@ -5,18 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Назарюк В.Ю.</title>
     <link rel="shortcut icon" href="resorse/images/icons/master.webp" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="resorse/style.css?v=4">
+    <link rel="stylesheet" type="text/css" href="resorse/style.css?v=5">
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 
-    <!-- Базовые стили отрисовки окон и системных иконок 16x16 -->
+    <!-- Базовые стили системных иконок 16x16 и журнальной верстки DuuM manual -->
     <style type="text/css">
-        .win-window {
-            background: #c0c0c0 !important;
-            border: 1px solid !important;
-            border-color: #ffffff #404040 #404040 #ffffff !important;
-            box-shadow: 0 0 0 1px #000000, 4px 4px 0px rgba(0, 0, 0, 0.7) !important;
-            box-sizing: border-box !important;
-        }
         .win-ui-icon {
             width: 16px;
             height: 16px;
@@ -25,6 +18,21 @@
             border: 0;
             display: inline-block;
         }
+        .mag-layout { font-family: 'Georgia', 'Times New Roman', serif; }
+        .mag-header { border-bottom: 3px solid #b71c1c; padding-bottom: 8px; margin-bottom: 15px; }
+        .mag-title { font-family: 'Arial Black', 'Impact', sans-serif; font-size: 26px; text-transform: uppercase; color: #111; margin: 0 0 5px 0; line-height: 1.1; letter-spacing: -0.5px; }
+        .mag-subtitle { font-family: 'Arial', sans-serif; font-size: 11px; font-weight: bold; color: #b71c1c; text-transform: uppercase; margin: 0; letter-spacing: 1px; }
+        .mag-lead { font-size: 15px; font-style: italic; font-weight: bold; text-align: justify; margin-bottom: 20px; line-height: 1.4; color: #333; }
+        .mag-text { font-size: 14px; line-height: 1.6; text-align: justify; margin-bottom: 15px; }
+        .mag-h2 { font-family: 'Arial', sans-serif; font-size: 15px; font-weight: bold; color: #b71c1c; margin: 20px 0 8px 0; text-transform: uppercase; }
+        .mag-img-box { margin: 15px 0; padding: 4px; border: 1px solid #dcdcdc; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .mag-img-box img { width: 100%; display: block; image-rendering: pixelated; }
+        .mag-caption { font-family: 'Arial', sans-serif; font-size: 11px; padding: 8px; background: #f4f4f4; color: #555; line-height: 1.4; border-top: 1px dotted #ccc; }
+        .mag-sidebar { float: right; width: 200px; background: #f9f9f9; border-left: 4px solid #b71c1c; padding: 12px; margin: 0 0 15px 20px; font-family: 'Arial', sans-serif; font-size: 12px; box-shadow: 2px 2px 5px rgba(0,0,0,0.05); }
+        .mag-sidebar h3 { margin: 0 0 10px 0; color: #111; font-size: 13px; text-transform: uppercase; }
+        .mag-sidebar ul { padding-left: 15px; margin: 0; line-height: 1.6; color: #333; }
+        .mag-sidebar li { margin-bottom: 6px; }
+        .mag-highlight { font-weight: bold; color: #b71c1c; }
     </style>
 
     <!-- Резервный скрипт навигации (ES5) для устаревших браузеров -->
@@ -182,9 +190,6 @@
 		<div class="anime-sitter anime-sitter-mobile" title="Добро пожаловать!">
             <video src="resorse/images/gif/1anime5.webm" autoplay loop muted playsinline aria-label="Сидящий персонаж"></video>
         </div>
-        <div class="anime-sitter anime-sitter-desktop" title="Добро пожаловать!">
-            <video src="resorse/images/gif/1anime5.webm" autoplay loop muted playsinline aria-label="Сидящий персонаж"></video>
-        </div>
         <div class="win-title-bar">
             <div class="win-title-text">
                 <img src="resorse/images/icons/folder.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> C:\DonNTU\Masters\Nazaryuk_V_Yu.exe
@@ -298,15 +303,15 @@
                                     Магистратура: ДонНТУ, 2025-2027 гг. (направление 22.04.02 &laquo;Металлургия&raquo;)
                                 </td>
                             </tr>
-                            <tr class="even">
+                            <tr class="odd">
                                 <td class="c1">Знание языков</td>
                                 <td class="c2">Русский - родной; Украинский - B1; Английский - A2-B1.</td>
                             </tr>
-                            <tr class="odd">
+                            <tr class="even">
                                 <td class="c1">Увлечения</td>
                                 <td class="c2">Спортивный туризм (велосипедный туризм, байкпакинг, пешие и водные походы), легкая атлетика, спортивное ориентирование, компьютерные игры.</td>
                             </tr>
-                            <tr class="even">
+                            <tr class="odd">
                                 <td class="c1">Общие навыки</td>
                                 <td class="c2">
                                     <ol>
@@ -319,7 +324,7 @@
                                     </ol>
                                 </td>
                             </tr>
-                            <tr class="odd">
+                            <tr class="even">
                                 <td class="c1">Профессиональные навыки</td>
                                 <td class="c2">
                                     <ol>
@@ -329,11 +334,11 @@
                                         <li>Проведение тепловых и технологических расчетов параметров металлургического оборудования (ДСП, индукционные печи, установки внепечной обработки).</li>
                                         <li>Моделирование металлургических и литейных процессов.</li>
                                         <li>Подготовка и оформление научных статей, отчетов, курсовых и дипломных работ по стандартам ГОСТ.</li>
-                                        <li>Веб-разработка и программирование прикладных проектов (HTML, CSS, JavaScript, Python, С++, С#).</li>
+                                        <li>Веб-разработка и программирование прикладных проектов (HTML, CSS, JavaScript, Python, C++, C#).</li>
                                     </ol>
                                 </td>
                             </tr>
-                            <tr class="even">
+                            <tr class="odd">
                                 <td class="c1">Надпрофессиональные навыки</td>
                                 <td class="c2">
                                     <ol>
@@ -347,7 +352,7 @@
                                     </ol>
                                 </td>
                             </tr>
-                            <tr class="odd">
+                            <tr class="even">
                                 <td class="c1">Личные достижения</td>
                                 <td class="c2">
                                     <ol>
@@ -358,7 +363,7 @@
                                     </ol>
                                 </td>
                             </tr>
-                            <tr class="even">
+                            <tr class="odd">
                                 <td class="c1">Планы на будущее</td>
                                 <td class="c2">Успешная защита магистерской диссертации, поступление в аспирантуру, продолжение научно-исследовательской деятельности в области металлургии черных металлов и материаловедения, развитие в качестве востребованного инженера-исследователя.</td>
                             </tr>
@@ -382,7 +387,7 @@
                                     <img src="resorse/images/icons/save.png" alt="" class="win-ui-icon" style="margin-right: 4px;" onerror="this.style.display='none'">Скачать PDF
                                 </a>
                             </div>
-                            <iframe id="referat-frame" class="article-frame" data-src="resorse/pdf/referat.pdf" src="resorse/pdf/referat.pdf"></iframe>
+                            <iframe id="referat-frame" class="article-frame" data-src="resorse/pdf/referat.pdf" src="about:blank"></iframe>
                         </div>
                     </div>
 
@@ -739,7 +744,10 @@
                         <div id="mobile-pdf-box" class="mobile-pdf-box" style="display: none;">
                             <div class="mobile-pdf-bar">
                                 <strong id="mobile-pdf-title">Документ</strong>
-                                <button type="button" class="button color" onclick="if(typeof closeMobilePdf === 'function') closeMobilePdf(event)">Закрыть</button>
+                                <div style="display: flex; gap: 6px; flex-shrink: 0;">
+                                    <a id="mobile-pdf-open" href="#" target="_blank" class="button color" style="display: none; font-size: 12px; text-decoration: none;">Открыть PDF</a>
+                                    <button type="button" class="button color" onclick="if(typeof closeMobilePdf === 'function') closeMobilePdf(event)">Закрыть</button>
+                                </div>
                             </div>
                             <iframe id="mobile-pdf-frame" src="about:blank"></iframe>
                         </div>
@@ -759,12 +767,12 @@
                             <h2>Туризм как способ перезагрузки</h2>
 
                             <figure class="tour-fig tour-fig-side-wide win-sunken-panel">
-                                <img src="resorse/images/Bike1.webp" alt="подпись">
+                                <img src="resorse/images/Bike1.webp" alt="Я на вершине Саур-Могилы с велосипедом">
                                 <figcaption class="tour-caption">Я на вершине Саур-Могилы с велосипедом</figcaption>
                             </figure>
 
                             <p>
-                                Для инженера важно уметь переключаться с расчетов на живую практику другого рода. Мое главное увлечение в свободное время — <strong>автономный и спортивный туризм</strong>: велопутешествия, водные походы,  и выезды с палаткой.
+                                Для инженера важно уметь переключаться с расчетов на живую практику другого рода. Мое главное увлечение в свободное время — <strong>автономный и спортивный туризм</strong>: велопутешествия, водные походы и выезды с палаткой.
                             </p>
                             <p>
                                 Больше всего в таком формате мне нравится полная самостоятельность. Ты сам прокладываешь маршрут, рассчитываешь снаряжение, провизию, а в пути напрямую зависишь от погоды, рельефа и надежности собственной техники. Это дает чувство свободы и контролируемого риска, которое невозможно получить в обычной поездке на автомобиле.
@@ -775,27 +783,27 @@
                             <h2>Водные походы: по Волге под парусом</h2>
 
                             <figure class="tour-fig tour-fig-right win-sunken-panel">
-                                <img src="resorse/images/boat1.webp" alt="подпись">
-                                <figcaption class="tour-caption">Я у паруса посреди волги</figcaption>
+                                <img src="resorse/images/boat1.webp" alt="Я у паруса посреди Волги">
+                                <figcaption class="tour-caption">Я у паруса посреди Волги</figcaption>
                             </figure>
 
                             <p>
-                                Один из самых запоминающихся моих маршрутов - автономный водный поход по Волге на <strong>надувной лодке с самодельным парусным вооружением</strong>, который продлился больше 20 дней. Вместо готового заводского комплекта использовался самодельный парусный каркас, что превратило поход еще и в настоящее инженерно-конструкторское испытание на воде. Лодку собрал мой товарищь Сергей Алексеевич Холин, в походе он занимал роль капитана.
+                                Один из самых запоминающихся моих маршрутов - автономный водный поход по Волге на <strong>надувной лодке с самодельным парусным вооружением</strong>, который продлился больше 20 дней. Вместо готового заводского комплекта использовался самодельный парусный каркас, что превратило поход еще и в настоящее инженерно-конструкторское испытание на воде. Лодку собрал мой товарищ Сергей Алексеевич Холин, в походе он занимал роль капитана.
                             </p>
                             <p>
-                                Идти под парусом по большой реке - совершенно особый опыт. Здесь нужно постоянно читать ветер, учитывать течение, судовой ход и рельеф берегов, вовремя настраивать такелаж (который, в угоду мастерства коснтруктора, требовал постоянного ухода) и следить за поведением лодки при порывах ветра. Когда парус наполняется и лодка без мотора и весел начинает уверенно резать волну, ощущение непередаваемое.
+                                Идти под парусом по большой реке - совершенно особый опыт. Здесь нужно постоянно читать ветер, учитывать течение, судовой ход и рельеф берегов, вовремя настраивать такелаж (который, в угоду мастерству конструктора, требовал постоянного ухода) и следить за поведением лодки при порывах ветра. Когда парус наполняется и лодка без мотора и весел начинает уверенно резать волну, ощущение непередаваемое.
                             </p>
                             <p>
-                                Весь маршрут проходил в полностью автономном режиме: ночевки в палатках на диких берегах, готовка на костре, просушка вещей и постоянный контроль погоды. Прошли тогда Волгограда до Астрахани. Такой формат учит спокойствию, собранности и умению быстро принимать решения в меняющихся условиях.
+                                Весь маршрут проходил в полностью автономном режиме: ночевки в палатках на диких берегах, готовка на костре, просушка вещей и постоянный контроль погоды. Прошли тогда от Волгограда до Астрахани. Такой формат учит спокойствию, собранности и умению быстро принимать решения в меняющихся условиях.
                             </p>
 
                             <div class="tour-grid-2">
                                 <figure class="tour-fig win-sunken-panel">
-                                    <img src="resorse/images/boat.webp" alt="подпись">
+                                    <img src="resorse/images/boat.webp" alt="Место рулевого на лодке">
                                     <figcaption class="tour-caption">Место рулевого на лодке</figcaption>
                                 </figure>
                                 <figure class="tour-fig win-sunken-panel">
-                                    <img src="resorse/images/boat2.webp" alt="подпись">
+                                    <img src="resorse/images/boat2.webp" alt="Проход по Астрахани">
                                     <figcaption class="tour-caption">Проход по Астрахани</figcaption>
                                 </figure>
                             </div>
@@ -805,19 +813,19 @@
                             <h2>Велотуризм и байкпакинг</h2>
 
                             <figure class="tour-fig tour-fig-right win-sunken-panel">
-                                <img src="resorse/images/Bike2.webp" alt="подпись">
-                                <figcaption class="tour-caption">подпись</figcaption>
+                                <img src="resorse/images/Bike2.webp" alt="Велопоход с байкпакингом">
+                                <figcaption class="tour-caption">Велопоход с байкпакингом</figcaption>
                             </figure>
 
                             <p>
                                 На суше основным инструментом для путешествий остается велосипед. Он дает идеальный баланс между скоростью и вовлеченностью: за день можно пройти больше сотни километров, но при этом ты чувствуешь каждый подъем, встречный ветер, утренний туман и смену пейзажей.
                             </p>
 							<p>
-                                Велосипедные походы выбают разного масштаба. Начиная от прогулки по парку, заканчивая кругосветными путешествиями. Однако я практикую только два формата:
+                                Велосипедные походы бывают разного масштаба. Начиная от прогулки по парку, заканчивая кругосветными путешествиями. Однако я практикую только два формата:
                             </p>
                             <ul>
-                                <li><strong>ПВД (Походы выходного дня):</strong> радиальные и линейные выезды на 80–150 км, с начевкой или без. Такие выезды позволяющие держать форму и разведывать навыки маршруты, а так же развивать навыки полевой кухни и ремонта. </li>
-                                <li><strong>Многодневный байкпакинг:</strong> автономные выезды с палаткой, когда все снаряжение компактно размещено прямо на раме велосипеда. Такой поход может начинаться прямо из дома, или с "заброса" на автобусе или электричку в отдаленные регионы страны</li>
+                                <li><strong>ПВД (Походы выходного дня):</strong> радиальные и линейные выезды на 80–150 км, с ночевкой или без. Такие выезды позволяют держать форму и разведывать новые маршруты, а также развивать навыки полевой кухни и ремонта.</li>
+                                <li><strong>Многодневный байкпакинг:</strong> автономные выезды с палаткой, когда все снаряжение компактно размещено прямо на раме велосипеда. Такой поход может начинаться прямо из дома или с &laquo;заброса&raquo; на автобусе или электричке в отдаленные регионы страны.</li>
                             </ul>
                         </div>
 
@@ -831,11 +839,11 @@
 
                             <div class="tour-grid-2-land">
                                 <figure class="tour-fig win-sunken-panel">
-                                    <img src="resorse/images/Bike3.webp" alt="подпись">
+                                    <img src="resorse/images/Bike3.webp" alt="ПВД в Зуевке">
                                     <figcaption class="tour-caption">ПВД в Зуевке</figcaption>
                                 </figure>
                                 <figure class="tour-fig win-sunken-panel">
-                                    <img src="resorse/images/bike.webp" onerror="this.onerror=null; this.src='resorse/images/bike.jpg';" alt="подпись">
+                                    <img src="resorse/images/bike.webp" onerror="this.onerror=null; this.src='resorse/images/bike.jpg';" alt="ПВД в Зуевке">
                                     <figcaption class="tour-caption">ПВД в Зуевке</figcaption>
                                 </figure>
                             </div>
@@ -911,6 +919,15 @@
                     </div>
 
                 </div>
+
+                <!-- Офисный помощник (Скрепка): внутри flex-панели для мобильного order: 2 и поверх окна на ПК -->
+                <div id="clippy-assistant" class="clippy-assistant">
+                    <div class="clippy-bubble">
+                        <button type="button" class="clippy-close-btn" title="Скрыть подсказку" onclick="event.stopPropagation(); document.getElementById('clippy-assistant').classList.add('is-collapsed')">×</button>
+                        <span id="clippy-text">Рад знакомству! Это мое резюме!</span>
+                    </div>
+                    <img src="resorse/images/gif/anime4.gif" alt="Помощник" class="clippy-avatar" title="Нажмите, чтобы показать/скрыть подсказку" onclick="document.getElementById('clippy-assistant').classList.toggle('is-collapsed')">
+                </div>
             </div>
         </div>
 
@@ -918,15 +935,6 @@
             <div class="status-cell">Готово (Документов: 4)</div>
             <div class="status-cell">В сети / ДонНТУ LAN</div>
             <div class="status-cell fit">100%</div>
-        </div>
-
-        <!-- Офисный помощник (Скрепка) в правом нижнем углу окна -->
-        <div id="clippy-assistant" class="clippy-assistant">
-            <div class="clippy-bubble">
-                <button type="button" class="clippy-close-btn" title="Скрыть подсказку" onclick="event.stopPropagation(); document.getElementById('clippy-assistant').classList.add('is-collapsed')">×</button>
-                <span id="clippy-text">Рад знакомству! Это мое резюме!</span>
-            </div>
-            <img src="resorse/images/gif/anime4.gif" alt="Помощник" class="clippy-avatar" title="Нажмите, чтобы показать/скрыть подсказку" onclick="document.getElementById('clippy-assistant').classList.toggle('is-collapsed')">
         </div>
     </div>
 
@@ -994,14 +1002,14 @@
     <!-- ======================================================================
          DUUM MANUAL MODAL WINDOW
          ====================================================================== -->
-    <div id="doom-guide-window" class="win-window" style="display: none;">
+    <div id="doom-guide-window" class="win-window" data-win-title="DuuM manual.txt" style="display: none;">
         <div class="win-title-bar">
             <div class="win-title-text">
                 <img src="resorse/images/icons/doc.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> DuuM manual.txt - Блокнот
             </div>
             <div class="win-controls">
-                <button class="win-btn" type="button" title="Свернуть" onclick="if(typeof closeDoomGuide === 'function') closeDoomGuide(event)">_</button>
-                <button class="win-btn" type="button" title="На весь экран" onclick="if(typeof toggleModalMaximize === 'function') toggleModalMaximize('doom-guide-window', event)">□</button>
+                <button class="win-btn" type="button" title="Свернуть" onclick="if(typeof minimizeWin === 'function') minimizeWin('doom-guide-window', event)">_</button>
+                <button class="win-btn" type="button" title="Развернуть / Восстановить" onclick="if(typeof resetWinPos === 'function') resetWinPos('doom-guide-window', event)">□</button>
                 <button class="win-btn close" type="button" title="Закрыть" onclick="if(typeof closeDoomGuide === 'function') closeDoomGuide(event)">✕</button>
             </div>
         </div>
@@ -1016,24 +1024,6 @@
             </div>
             
             <div class="win-sunken-panel mag-layout">
-                <style type="text/css">
-                    .mag-layout { font-family: 'Georgia', 'Times New Roman', serif; }
-                    .mag-header { border-bottom: 3px solid #b71c1c; padding-bottom: 8px; margin-bottom: 15px; }
-                    .mag-title { font-family: 'Arial Black', 'Impact', sans-serif; font-size: 26px; text-transform: uppercase; color: #111; margin: 0 0 5px 0; line-height: 1.1; letter-spacing: -0.5px; }
-                    .mag-subtitle { font-family: 'Arial', sans-serif; font-size: 11px; font-weight: bold; color: #b71c1c; text-transform: uppercase; margin: 0; letter-spacing: 1px; }
-                    .mag-lead { font-size: 15px; font-style: italic; font-weight: bold; text-align: justify; margin-bottom: 20px; line-height: 1.4; color: #333; }
-                    .mag-text { font-size: 14px; line-height: 1.6; text-align: justify; margin-bottom: 15px; }
-                    .mag-h2 { font-family: 'Arial', sans-serif; font-size: 15px; font-weight: bold; color: #b71c1c; margin: 20px 0 8px 0; text-transform: uppercase; }
-                    .mag-img-box { margin: 15px 0; padding: 4px; border: 1px solid #dcdcdc; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-                    .mag-img-box img { width: 100%; display: block; image-rendering: pixelated; }
-                    .mag-caption { font-family: 'Arial', sans-serif; font-size: 11px; padding: 8px; background: #f4f4f4; color: #555; line-height: 1.4; border-top: 1px dotted #ccc; }
-                    .mag-sidebar { float: right; width: 200px; background: #f9f9f9; border-left: 4px solid #b71c1c; padding: 12px; margin: 0 0 15px 20px; font-family: 'Arial', sans-serif; font-size: 12px; box-shadow: 2px 2px 5px rgba(0,0,0,0.05); }
-                    .mag-sidebar h3 { margin: 0 0 10px 0; color: #111; font-size: 13px; text-transform: uppercase; }
-                    .mag-sidebar ul { padding-left: 15px; margin: 0; line-height: 1.6; color: #333; }
-                    .mag-sidebar li { margin-bottom: 6px; }
-                    .mag-highlight { font-weight: bold; color: #b71c1c; }
-                </style>
-
                 <div class="mag-header">
                     <h1 class="mag-title">DuuM: Анатомия выживания</h1>
                     <p class="mag-subtitle">Спецпроект - Руководство по тактике - Журнал "Игрожурия"</p>
@@ -1227,6 +1217,12 @@
         </div>
         
         <div class="win-window-body">
+            <div id="doom-splash" style="display: none;">
+                <img src="resorse/images/icons/doom_icon.webp"
+                     onerror="this.onerror=null; this.src='resorse/images/icons/Duum.webp';"
+                     alt="DuuM">
+            </div>
+
             <div class="vhs-container" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 0 10px rgba(0,0,0,0.5); background: #000; transform: translateZ(0);">
                 <canvas id="doomCanvas" width="720" height="460" style="display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; object-fit: contain;"></canvas>
                 <div class="vhs-scanlines" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></div>
@@ -1265,7 +1261,11 @@
             </button>
             <div class="start-menu-sep"></div>
             <button type="button" class="start-menu-item" onclick="if(typeof openDesktopApp === 'function') { closeStartMenu(); openDesktopApp('weather-window'); }">
-                <img src="resorse/images/icons/masters.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Погода
+                <img src="resorse/images/icons/weather.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Погода
+            </button>
+            <div class="start-menu-sep"></div>
+            <button type="button" class="start-menu-item" onclick="if(typeof openDesktopApp === 'function') { closeStartMenu(); openDesktopApp('contacts-window'); }">
+                <img src="resorse/images/icons/email.webp" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Контакты
             </button>
             <div class="start-menu-sep"></div>
             <button type="button" class="start-menu-item" onclick="if(typeof openDoomEasterEgg === 'function') { closeStartMenu(); openDoomEasterEgg(); }">
@@ -1288,7 +1288,7 @@
     <!-- ======================================================================
          EXTERNAL SCRIPTS
          ====================================================================== -->
-    <script type="text/javascript" src="resorse/script.js"></script>
+	<script type="text/javascript" src="resorse/script.js?v=5"></script>
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 </body>

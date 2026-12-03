@@ -348,9 +348,9 @@ iframe[id=":2.container"],
     --win-media-scale: 1;
     position: fixed;
     background: #c0c0c0;
-    border: 3px solid;
+    border: 1px solid;
     border-color: #ffffff #404040 #404040 #ffffff;
-    box-shadow: 0 0 0 2px #000000, 4px 4px 0 rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 0 1px #000000, 4px 4px 0 rgba(0, 0, 0, 0.7);
     box-sizing: border-box;
     transform: translate(var(--win-tx), var(--win-ty));
     transition: opacity 0.18s ease;
@@ -504,7 +504,7 @@ iframe[id=":2.container"],
     cursor: text;
     text-align: left;
 }
-/* --- DUUM.EXE (сразу на весь экран без изменения размера) --- */
+
 #doom-window {
     position: fixed;
     top: 38px;
@@ -544,6 +544,191 @@ iframe[id=":2.container"],
     max-width: 100%;
     max-height: calc(100vh - 110px);
     aspect-ratio: 720 / 460;
+}
+
+#doom-splash {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: radial-gradient(circle at center, #1a0200 0%, #000000 72%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.42s ease;
+}
+
+#doom-splash.is-fading {
+    opacity: 0;
+}
+
+/* Вращающиеся лучи света на фоне */
+#doom-splash::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 180vmax;
+    height: 180vmax;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    background: conic-gradient(
+        from 0deg,
+        rgba(255, 60, 0, 0) 0deg,
+        rgba(255, 90, 20, 0.55) 8deg,
+        rgba(255, 225, 130, 0.8) 13deg,
+        rgba(255, 60, 0, 0) 21deg,
+        rgba(255, 60, 0, 0) 35deg,
+        rgba(220, 20, 0, 0.5) 45deg,
+        rgba(255, 60, 0, 0) 57deg,
+        rgba(255, 60, 0, 0) 70deg,
+        rgba(255, 130, 30, 0.65) 80deg,
+        rgba(255, 240, 180, 0.85) 85deg,
+        rgba(255, 60, 0, 0) 95deg,
+        rgba(255, 60, 0, 0) 115deg,
+        rgba(200, 30, 0, 0.45) 128deg,
+        rgba(255, 60, 0, 0) 141deg,
+        rgba(255, 60, 0, 0) 162deg,
+        rgba(255, 110, 20, 0.6) 174deg,
+        rgba(255, 230, 140, 0.8) 180deg,
+        rgba(255, 60, 0, 0) 191deg,
+        rgba(255, 60, 0, 0) 212deg,
+        rgba(220, 40, 0, 0.5) 224deg,
+        rgba(255, 60, 0, 0) 238deg,
+        rgba(255, 60, 0, 0) 255deg,
+        rgba(255, 120, 20, 0.65) 268deg,
+        rgba(255, 240, 170, 0.85) 273deg,
+        rgba(255, 60, 0, 0) 285deg,
+        rgba(255, 60, 0, 0) 308deg,
+        rgba(200, 20, 0, 0.5) 322deg,
+        rgba(255, 60, 0, 0) 338deg,
+        rgba(255, 60, 0, 0) 360deg
+    );
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.8) 26%, transparent 62%);
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.8) 26%, transparent 62%);
+    transform: translate(-50%, -50%) scale(0.15) rotate(0deg);
+}
+
+/* Центральная вспышка + засветка при появлении иконки */
+#doom-splash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    background: radial-gradient(
+        circle at center,
+        rgba(255, 250, 215, 0.95) 0%,
+        rgba(255, 130, 30, 0.65) 22%,
+        rgba(190, 15, 0, 0.35) 48%,
+        rgba(0, 0, 0, 0) 75%
+    );
+}
+
+#doom-splash img {
+    position: relative;
+    z-index: 2;
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    opacity: 0;
+    will-change: transform, opacity, filter;
+}
+
+/* Запуск всех слоёв синхронно по классу .is-playing */
+#doom-splash.is-playing::before {
+    animation: doomRaysSpin 1.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#doom-splash.is-playing::after {
+    animation: doomCoreFlash 1.95s ease-out forwards;
+}
+
+#doom-splash.is-playing img {
+    animation: doomLogoSlam 1.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes doomRaysSpin {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.15) rotate(-25deg);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.05) rotate(5deg);
+    }
+    76% {
+        opacity: 0.78;
+        transform: translate(-50%, -50%) scale(1.18) rotate(38deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.35) rotate(55deg);
+    }
+}
+
+@keyframes doomCoreFlash {
+    0% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+    18% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+    34% {
+        opacity: 0.32;
+        transform: scale(1.0);
+    }
+    78% {
+        opacity: 0.22;
+        transform: scale(1.08);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.25);
+    }
+}
+
+@keyframes doomLogoSlam {
+    0% {
+        opacity: 0;
+        transform: scale(0.18);
+        filter: brightness(3) drop-shadow(0 0 0 rgba(255, 100, 0, 0));
+    }
+    18% {
+        opacity: 1;
+        transform: scale(1.06);
+        filter: brightness(1.8) drop-shadow(0 0 42px rgba(255, 160, 40, 0.95));
+    }
+    23% {
+        transform: scale(0.98) translate(-3px, 2px);
+        filter: brightness(1.25) drop-shadow(0 0 28px rgba(255, 70, 0, 0.85));
+    }
+    28% {
+        transform: scale(1.01) translate(2px, -2px);
+    }
+    33% {
+        transform: scale(1.0) translate(0, 0);
+        filter: brightness(1.08) drop-shadow(0 0 24px rgba(220, 35, 0, 0.75));
+    }
+    78% {
+        opacity: 1;
+        transform: scale(1.08);
+        filter: brightness(1.05) drop-shadow(0 0 32px rgba(220, 35, 0, 0.65));
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.22);
+        filter: brightness(1.6) drop-shadow(0 0 50px rgba(255, 100, 0, 0));
+    }
 }
 
 .win-window.win-open-anim {
@@ -1848,6 +2033,7 @@ li.lib.active-doc {
 
     #desktop-snake-widget {
         order: 1;
+		z-index: 10;
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
@@ -1899,6 +2085,7 @@ li.lib.active-doc {
 
     #header {
         order: 2;
+		z-index: 30;
         margin-top: 44px;
         margin-bottom: 14px;
     }
@@ -1906,7 +2093,7 @@ li.lib.active-doc {
     #header .anime-sitter {
         display: block;
         position: absolute;
-        top: -54px;
+        top: -96px;
         right: 16px;
         z-index: 30;
         pointer-events: none;
@@ -2068,15 +2255,24 @@ li.lib.active-doc {
     }
 
     .mobile-pdf-box {
-        margin-top: 12px;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 10px;
         padding: 8px;
         background: #c0c0c0;
         border: 2px solid;
         border-color: #808080 #dfdfdf #dfdfdf #808080;
     }
+	
+	#mobile-pdf-title {
+        flex: 1 1 180px;
+        min-width: 0;
+        word-break: break-word;
+    }
 
     .mobile-pdf-bar {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
@@ -2120,10 +2316,6 @@ li.lib.active-doc {
 
     .w-temp-divider {
         font-size: 22px;
-    }
-
-    #w-forecast-container {
-        grid-template-columns: 1fr;
     }
 }
 
