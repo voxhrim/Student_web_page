@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regularization and Variable Selection via the Elastic Net — Zou H., Hastie T. (2005)</title>
+<link rel="stylesheet" href="../resorse/style.css?v=8">
+</head>
+<body class="article-page">
+<main>
+<div class="pdf-bar">
+  <a class="pdf-btn" href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Zou_H._Hastie_T._-_Regularization_and_Variable_Selection_via_the_Elastic_Net.pdf" target="_blank" rel="noopener noreferrer" onclick="try{if(window.parent&amp;&amp;window.parent!==window&amp;&amp;typeof window.parent.loadDocFrame==='function'){window.parent.loadDocFrame(this.href,document.title,null);return false;}}catch(e){}">Перейти к PDF формату статьи</a>
+</div>
+<header>
+  <p class="meta">J. R. Statist. Soc. B (2005), Vol.&nbsp;67, Part&nbsp;2, pp.&nbsp;301&ndash;320</p>
+  <h1>Regularization and variable selection via the elastic net</h1>
+  <p class="authors">Hui Zou and Trevor Hastie</p>
+  <p class="affil">Stanford University, USA</p>
+</header>
+
+<div class="abstract">
+  <p><strong>Summary.</strong> We propose the elastic net, a new regularization and variable selection method. Real world data and a simulation study show that the elastic net often outperforms the lasso, while enjoying a similar sparsity of representation. In addition, the elastic net encourages a grouping effect, where strongly correlated predictors tend to be in or out of the model together. The elastic net is particularly useful when the number of predictors (<i>p</i>) is much bigger than the number of observations (<i>n</i>). By contrast, the lasso is not a very satisfactory variable selection method in the <i>p</i> &Gt; <i>n</i> case. An algorithm called LARS-EN is proposed for computing elastic net regularization paths efficiently, much like algorithm LARS does for the lasso.</p>
+  <p><strong>Keywords:</strong> Grouping effect; LARS algorithm; Lasso; Penalization; <i>p</i> &Gt; <i>n</i> problem; Variable selection.</p>
+</div>
+
+<h2>1. Introduction and Motivation</h2>
+
+<p>We consider the usual linear regression model: given <i>p</i> predictors <i>x</i><sub>1</sub>, &hellip;, <i>x<sub>p</sub></i>, the response <i>y</i> is predicted by</p>
+
+<div class="formula">
+  <span class="expr"><i>y&#770;</i> = <i>&beta;&#770;</i><sub>0</sub> + <i>x</i><sub>1</sub><i>&beta;&#770;</i><sub>1</sub> + &hellip; + <i>x<sub>p</sub>&beta;&#770;<sub>p</sub></i></span>
+  <span class="num">(1)</span>
+</div>
+
+<p>Ordinary least squares (OLS) often performs poorly in both prediction accuracy and model interpretation. Ridge regression minimizes the residual sum of squares subject to an <i>L</i><sub>2</sub>-norm bound, achieving better prediction via bias&ndash;variance trade-off, but it cannot produce a parsimonious model because it keeps all predictors. The lasso (Tibshirani, 1996) imposes an <i>L</i><sub>1</sub>-penalty and performs continuous shrinkage and automatic variable selection simultaneously, yet it suffers from three limitations:</p>
+<ul>
+  <li><strong>(a) <i>p</i> &gt; <i>n</i> case:</strong> the lasso selects at most <i>n</i> variables before saturating due to the convex optimization geometry.</li>
+  <li><strong>(b) Grouped variables:</strong> when pairwise correlations among a group of variables are very high, the lasso tends to select only one variable from the group arbitrarily.</li>
+  <li><strong>(c) Usual <i>n</i> &gt; <i>p</i> with high collinearity:</strong> empirical evidence shows that lasso prediction accuracy is dominated by ridge regression when predictors are strongly correlated.</li>
+</ul>
+
+<p>To overcome these limitations, we propose the <strong>elastic net</strong>, a convex combination of <i>L</i><sub>1</sub> (lasso) and <i>L</i><sub>2</sub> (ridge) penalties that acts like a stretchable fishing net retaining all correlated important predictors (&ldquo;grouped selection&rdquo;).</p>
+
+<h2>2. Na&iuml;ve Elastic Net and Grouping Effect</h2>
+
+<p>Assuming centred response <i>y</i> and standardized predictors <i>X</i> (&sum;<sub><i>i</i></sub> <i>y<sub>i</sub></i> = 0, &sum;<sub><i>i</i></sub> <i>x<sub>ij</sub></i> = 0, &sum;<sub><i>i</i></sub> <i>x<sub>ij</sub></i><sup>2</sup> = 1), for fixed non-negative &lambda;<sub>1</sub> and &lambda;<sub>2</sub> we define the na&iuml;ve elastic net criterion:</p>
+
+<div class="formula">
+  <span class="expr"><i>L</i>(&lambda;<sub>1</sub>, &lambda;<sub>2</sub>, <i>&beta;</i>) = |<i>y</i> &minus; <i>X&beta;</i>|<sup>2</sup> + &lambda;<sub>2</sub>|<i>&beta;</i>|<sup>2</sup> + &lambda;<sub>1</sub>|<i>&beta;</i>|<sub>1</sub></span>
+  <span class="num">(3)</span>
+</div>
+
+<p>Letting &alpha; = &lambda;<sub>2</sub> / (&lambda;<sub>1</sub> + &lambda;<sub>2</sub>), minimizing (3) is equivalent to minimizing |<i>y</i> &minus; <i>X&beta;</i>|<sup>2</sup> subject to the elastic net penalty (1 &minus; &alpha;)|<i>&beta;</i>|<sub>1</sub> + &alpha;|<i>&beta;</i>|<sup>2</sup> &le; <i>t</i>. For all &alpha; &isin; (0, 1), the penalty function is singular at 0 (enabling sparsity) and strictly convex (enabling grouped selection).</p>
+
+<div class="fig-note">
+  Figure 1 &mdash; Two-dimensional contour plots (level 1) of the ridge penalty, lasso penalty, and elastic net penalty (&alpha; = 0.5)
+  <small>Geometric comparison of constraint boundaries (singularities at vertices with strictly convex edges) omitted for file size optimization; available in the original PDF.</small>
+</div>
+
+<p><strong>Lemma 1 (Augmented Lasso Representation).</strong> Defining augmented data <i>X</i>*<sub>(<i>n</i>+<i>p</i>)&times;<i>p</i></sub> = (1 + &lambda;<sub>2</sub>)<sup>&minus;1/2</sup> [<i>X</i>; &radic;&lambda;<sub>2</sub><i>I</i>] and <i>y</i>*<sub>(<i>n</i>+<i>p</i>)</sub> = [<i>y</i>; 0], with &gamma; = &lambda;<sub>1</sub> / &radic;(1 + &lambda;<sub>2</sub>) and <i>&beta;</i>* = &radic;(1 + &lambda;<sub>2</sub>)<i>&beta;</i>, the na&iuml;ve elastic net criterion reduces to an equivalent lasso problem |<i>y</i>* &minus; <i>X</i>*<i>&beta;</i>*|<sup>2</sup> + &gamma;|<i>&beta;</i>*|<sub>1</sub>. Because <i>X</i>* has rank <i>p</i> and <i>n</i> + <i>p</i> rows, it can select all <i>p</i> predictors even when <i>p</i> &Gt; <i>n</i>.</p>
+
+<p><strong>Theorem 1 (Quantitative Grouping Effect).</strong> If <i>&beta;&#770;<sub>i</sub></i>(&lambda;<sub>1</sub>, &lambda;<sub>2</sub>)<i>&beta;&#770;<sub>j</sub></i>(&lambda;<sub>1</sub>, &lambda;<sub>2</sub>) &gt; 0 for standardized predictors with sample correlation &rho; = <i>x<sub>i</sub><sup>T</sup>x<sub>j</sub></i>, then the normalized difference between coefficient paths satisfies:</p>
+
+<div class="formula">
+  <span class="expr"><i>D</i><sub>&lambda;<sub>1</sub>,&lambda;<sub>2</sub></sub>(<i>i</i>, <i>j</i>) = <span class="frac"><span class="n">|<i>&beta;&#770;<sub>i</sub></i> &minus; <i>&beta;&#770;<sub>j</sub></i>|</span><span class="d">|<i>y</i>|<sub>1</sub></span></span> &le; <span class="frac"><span class="n">1</span><span class="d">&lambda;<sub>2</sub></span></span> &radic;<span style="text-decoration:overline;">2(1 &minus; &rho;)</span></span>
+  <span class="num">(Thm. 1)</span>
+</div>
+
+<p class="no-indent">Thus as &rho; &rarr; 1, the difference between estimated coefficients approaches zero.</p>
+
+<h2>3. The Corrected Elastic Net &amp; LARS-EN Algorithm</h2>
+
+<p>Because the na&iuml;ve elastic net performs a two-stage shrinkage (ridge shrinkage followed by lasso thresholding), it introduces unnecessary double-shrinkage bias. We correct this by rescaling the na&iuml;ve elastic net estimate by (1 + &lambda;<sub>2</sub>):</p>
+
+<div class="formula">
+  <span class="expr"><i>&beta;&#770;</i>(elastic net) = (1 + &lambda;<sub>2</sub>)<i>&beta;&#770;</i>(na&iuml;ve elastic net) = &radic;<span style="text-decoration:overline;">1 + &lambda;<sub>2</sub></span> <i>&beta;&#770;</i>*</span>
+  <span class="num">(11&ndash;12)</span>
+</div>
+
+<p><strong>Theorem 2.</strong> Equivalently, the elastic net estimator solves:</p>
+
+<div class="formula">
+  <span class="expr"><i>&beta;&#770;</i> = arg min<sub><i>&beta;</i></sub> &nbsp; <i>&beta;<sup>T</sup></i> <span class="frac"><span class="n"><i>X<sup>T</sup>X</i> + &lambda;<sub>2</sub><i>I</i></span><span class="d">1 + &lambda;<sub>2</sub></span></span> <i>&beta;</i> &minus; 2<i>y<sup>T</sup>X&beta;</i> + &lambda;<sub>1</sub>|<i>&beta;</i>|<sub>1</sub></span>
+  <span class="num">(14)</span>
+</div>
+
+<p class="no-indent">which replaces the sample covariance matrix <i>&Sigma;&#770;</i> = <i>X<sup>T</sup>X</i> in the lasso with its shrunk version (1 &minus; &gamma;)<i>&Sigma;&#770;</i> + &gamma;<i>I</i>, where &gamma; = &lambda;<sub>2</sub> / (1 + &lambda;<sub>2</sub>). As &lambda;<sub>2</sub> &rarr; &infin;, the elastic net converges to univariate soft thresholding (UST). To compute the full piecewise-linear regularization path efficiently, we propose algorithm <strong>LARS-EN</strong>, which updates/downdates the Cholesky factorization of <i>X<sub>A</sub><sup>T</sup>X<sub>A</sub></i> + &lambda;<sub>2</sub><i>I</i> without explicitly forming the augmented matrix <i>X</i>*, requiring <i>O</i>(<i>m</i><sup>3</sup> + <i>pm</i><sup>2</sup>) operations for <i>m</i> steps.</p>
+
+<h2>4. Prostate Cancer Data &amp; 5. Simulation Study</h2>
+
+<p>On the Stamey et al. (1989) prostate cancer dataset (67 training, 30 test observations, 8 clinical predictors), tuning parameters were chosen by tenfold cross-validation. As shown in Table&nbsp;1, the elastic net achieves a 24% lower test mean-squared error than the lasso while selecting a sparse subset of 5 predictors.</p>
+
+<p class="tbl-caption">Table 1 &mdash; Prostate cancer data: comparing different methods</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr>
+      <th class="l">Method</th>
+      <th>Parameter(s)</th>
+      <th>Test mean-squared error</th>
+      <th>Variables selected</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="l">OLS</td><td>&mdash;</td><td>0.586 (0.184)</td><td>All</td></tr>
+    <tr><td class="l">Ridge regression</td><td>&lambda; = 1</td><td>0.566 (0.188)</td><td>All</td></tr>
+    <tr><td class="l">Lasso</td><td><i>s</i> = 0.39</td><td>0.499 (0.161)</td><td>(1, 2, 4, 5, 8)</td></tr>
+    <tr><td class="l">Na&iuml;ve elastic net</td><td>&lambda; = 1, <i>s</i> = 1</td><td>0.566 (0.188)</td><td>All</td></tr>
+    <tr><td class="l">Elastic net</td><td>&lambda; = 1000, <i>s</i> = 0.26</td><td>0.381 (0.105)</td><td>(1, 2, 5, 6, 8)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>In a simulation study across four scenarios (50 replications each; Scenario&nbsp;4 features three correlated groups of 5 variables plus 25 noise variables), the elastic net consistently outperformed the lasso in prediction accuracy (Table&nbsp;2) and recovered grouped variables (Table&nbsp;3).</p>
+
+<p class="tbl-caption">Table 2 &mdash; Median mean-squared errors for the simulated examples based on 50 replications</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr>
+      <th class="l">Method</th>
+      <th>Example 1</th>
+      <th>Example 2</th>
+      <th>Example 3</th>
+      <th>Example 4</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="l">Lasso</td><td>3.06 (0.31)</td><td>3.87 (0.38)</td><td>65.0 (2.82)</td><td>46.6 (3.96)</td></tr>
+    <tr><td class="l">Elastic net</td><td>2.51 (0.29)</td><td>3.16 (0.27)</td><td>56.6 (1.75)</td><td>34.5 (1.64)</td></tr>
+    <tr><td class="l">Ridge regression</td><td>4.49 (0.46)</td><td>2.84 (0.27)</td><td>39.5 (1.80)</td><td>64.5 (4.78)</td></tr>
+    <tr><td class="l">Na&iuml;ve elastic net</td><td>5.70 (0.41)</td><td>2.73 (0.23)</td><td>41.0 (2.13)</td><td>45.9 (3.72)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="tbl-caption">Table 3 &mdash; Median number of non-zero coefficients</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr>
+      <th class="l">Method</th>
+      <th>Example 1</th>
+      <th>Example 2</th>
+      <th>Example 3</th>
+      <th>Example 4</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="l">Lasso</td><td>5</td><td>6</td><td>24</td><td>11</td></tr>
+    <tr><td class="l">Elastic net</td><td>6</td><td>7</td><td>27</td><td>16</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>6. Microarray Classification and Gene Selection</h2>
+
+<p>On the Golub et al. (1999) leukaemia dataset (7129 genes, 38 training samples, 34 test samples), LARS-EN with early stopping at 200 steps (&lambda; = 0.01, <i>k</i> = 82) achieved 0/34 test classification errors while selecting 45 genes (exceeding the <i>n</i> = 38 saturation limit of the lasso).</p>
+
+<p class="tbl-caption">Table 4 &mdash; Summary of the leukaemia classification results</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr>
+      <th class="l">Method</th>
+      <th>Tenfold CV error</th>
+      <th>Test error</th>
+      <th>Number of genes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="l">Golub</td><td>3/38</td><td>4/34</td><td>50</td></tr>
+    <tr><td class="l">Support vector machine&ndash;recursive feature elimination</td><td>2/38</td><td>1/34</td><td>31</td></tr>
+    <tr><td class="l">Penalized logistic regression&ndash;recursive feature elimination</td><td>2/38</td><td>1/34</td><td>26</td></tr>
+    <tr><td class="l">Nearest shrunken centroids</td><td>2/38</td><td>2/34</td><td>21</td></tr>
+    <tr><td class="l">Elastic net</td><td>3/38</td><td>0/34</td><td>45</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>7. Discussion</h2>
+
+<p>The elastic net generalizes the lasso by combining <i>L</i><sub>1</sub> sparsity with <i>L</i><sub>2</sub> decorrelation and rescaling. It overcomes the <i>p</i> &Gt; <i>n</i> sample-size saturation barrier, induces automatic grouped variable selection for correlated predictors, and improves out-of-sample prediction accuracy across both regression and classification tasks.</p>
+
+<h2>Key References</h2>
+<ol class="refs">
+  <li>Tibshirani, R. (1996) Regression shrinkage and selection via the lasso. <i>J. R. Statist. Soc. B</i>, 58, 267&ndash;288.</li>
+  <li>Efron, B., Hastie, T., Johnstone, I. and Tibshirani, R. (2004) Least angle regression. <i>Ann. Statist.</i>, 32, 407&ndash;499.</li>
+  <li>Hoerl, A. and Kennard, R. (1988) Ridge regression. In <i>Encyclopedia of Statistical Sciences</i>, vol.&nbsp;8, pp.&nbsp;129&ndash;136. New York: Wiley.</li>
+  <li>Hastie, T., Tibshirani, R. and Friedman, J. (2001) <i>The Elements of Statistical Learning</i>. New York: Springer.</li>
+  <li>Golub, T. et al. (1999) Molecular classification of cancer: class discovery and class prediction by gene expression monitoring. <i>Science</i>, 286, 513&ndash;536.</li>
+</ol>
+</main>
+</body>
+</html>

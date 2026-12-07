@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Development of Charge Calculation Program for Target Steel in Induction Furnace — Seidu S. O., Onigbajumo A. (2015)</title>
+<link rel="stylesheet" href="../resorse/style.css?v=8">
+</head>
+<body class="article-page">
+<main>
+<div class="pdf-bar">
+  <a class="pdf-btn" href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Seidu_S.O._Onigbajumo_A._-_Development_of_Charge_Calculation_Program_for_Target_Steel_in_Induction_Furnace.pdf" target="_blank" rel="noopener noreferrer" onclick="try{if(window.parent&amp;&amp;window.parent!==window&amp;&amp;typeof window.parent.loadDocFrame==='function'){window.parent.loadDocFrame(this.href,document.title,null);return false;}}catch(e){}">Перейти к PDF формату статьи</a>
+</div>
+<header>
+  <p class="meta">Leonardo Electronic Journal of Practices and Technologies &bull; ISSN 1583-1078 &bull; Issue 27, July&ndash;December 2015, pp.&nbsp;81&ndash;97</p>
+  <h1>Development of charge calculation program for target steel in induction furnace</h1>
+  <p class="authors">Saliu Ojo SEIDU and Adetunji ONIGBAJUMO</p>
+  <p class="affil">Department of Metallurgical and Materials Engineering, Federal University of Technology, Akure, Ondo State, Nigeria</p>
+</header>
+
+<div class="abstract">
+  <p><strong>Abstract.</strong> This paper presents the development of charge calculation program for target steel in induction furnace. The simulation modelling function developed is based on mass balance analysis of the furnace production. The process engineering of the furnace follows linear algebraic mathematical function. Visual Basic / C# programming language is used in the coding and interface integration to develop a unit-process-based simulation program (TROS) with a user-friendly interface. Iteration of scrap charge for optimization is incorporated to simulate changes and manipulate scrap charge before ferro-alloys and carbon additives are charged. On validation against production data from an integrated steel complex, the program gave charge optimization results very close to standard charge rates.</p>
+  <p><strong>Keywords:</strong> Charge calculation; Induction furnace; Simulation modelling; Material balance; Process engineering; Alloy steel; Scrap; Optimization; Foundry.</p>
+</div>
+
+<h2>Introduction</h2>
+
+<p>Steel scrap is the most important raw material in secondary steelmaking shops, contributing between 60% and 80% of total production costs [1]. In induction furnace steelmaking, the final alloy chemistry largely depends on the scrap mix, initial furnace heel, operational elemental recovery values, and accurate additions of ferro-alloys and slag formers [2&ndash;8]. Computer-aided mass balance optimization enables real-time charge calculation and reduces melting downtime.</p>
+
+<h2>Materials and Method: Deterministic Model (TROS)</h2>
+
+<p>The TROS algorithm models stoichiometric reactions, spectrometric meltdown analysis, operational recovery factors, and target grade specifications (such as Standards Organization of Nigeria &mdash; SON &mdash; medium-carbon low-alloy construction steel). Let <i>M</i><sub>st</sub> be the mass of initial charged scrap, <i>R<sup>i</sup></i> the operational recovery of element <i>x</i> in meltdown, <i>x<sup>i</sup></i> the spectrometric weight percent of element <i>x</i>, <i>x<sup>o</sup></i> the target standard percentage, <i>M</i><sub>sc</sub> and <i>x<sup>n</sup></i> the mass and elemental percentage of additional scrap, <i>M</i><sub>fa</sub> and <i>x<sup>m</sup></i> the mass and elemental percentage of ferro-alloy, and <i>R<sup>o</sup></i> the recovery factor of the addition.</p>
+
+<p>The resultant weight percentage of element <i>x</i> when both additional scrap and ferro-alloy are charged is given by:</p>
+
+<div class="formula">
+  <span class="expr">% <i>x</i><sup>o</sup> = <span class="frac"><span class="n">(<i>R<sup>i</sup></i> &middot; <i>M</i><sub>st</sub> &times; <i>x<sup>i</sup></i>) + (<i>M</i><sub>sc</sub> &times; <i>x<sup>n</sup></i> &times; <i>R<sup>o</sup></i>) + (<i>M</i><sub>fa</sub> &times; <i>x<sup>m</sup></i> &times; <i>R<sup>o</sup></i>)</span><span class="d">(<i>M</i><sub>st</sub> + <i>M</i><sub>fa</sub> + <i>M</i><sub>sc</sub>) &times; 100%</span></span></span>
+  <span class="num">(1)</span>
+</div>
+
+<p>From the material balance, the required mass of additional scrap <i>M</i><sub>sc</sub> and required mass of ferro-alloy <i>M</i><sub>fa</sub> to meet the target specification <i>x<sup>o</sup></i> are derived as:</p>
+
+<div class="formula">
+  <span class="expr"><i>M</i><sub>sc</sub> = <span class="frac"><span class="n"><i>M</i><sub>st</sub>(<i>x<sup>i</sup>R<sup>i</sup></i> &minus; <i>x<sup>o</sup></i>)</span><span class="d"><i>x<sup>o</sup></i> &minus; <i>x<sup>n</sup>R<sup>o</sup></i></span></span></span>
+  <span class="num">(2)</span>
+</div>
+
+<div class="formula">
+  <span class="expr"><i>M</i><sub>fa</sub> = <span class="frac"><span class="n"><i>M</i><sub>st</sub>(<i>R<sup>i</sup>x<sup>i</sup></i> &minus; <i>x<sup>o</sup></i>) + <i>M</i><sub>sc</sub>(<i>x<sup>n</sup>R<sup>o</sup></i> &minus; <i>x<sup>o</sup></i>)</span><span class="d"><i>x<sup>o</sup></i> &minus; <i>x<sup>m</sup>R<sup>o</sup></i></span></span></span>
+  <span class="num">(3)</span>
+</div>
+
+<p>Slag mass <i>Q</i><sub>sl</sub> and flux additions (lime and dolomite) are evaluated from slag heel <i>Q</i><sup>r</sup><sub>sl</sub>, oxidation slag <i>Q</i><sup>ch</sup><sub>oxyd</sub> = <i>Q</i><sup>m</sup><sub>ch</sub> &minus; <i>Q</i><sup>st</sup>, and slag iron oxide fraction (Fe)<sub>sl</sub>:</p>
+
+<div class="formula">
+  <span class="expr"><i>Q</i><sub>sl</sub> = (<i>Q</i><sup>r</sup><sub>sl</sub> + <i>Q</i><sup>ch</sup><sub>oxyd</sub>) / (1 &minus; (Fe)<sub>sl</sub>)</span>
+  <span class="num">(4)</span>
+</div>
+
+<div class="fig-note">
+  Figures 1&ndash;5 &mdash; TROS Work Tool Interfaces (1st WTI: Standard &amp; Melt Input; 2nd WTI: Target vs. Melt Loss/Gain &amp; Flux; 3rd WTI: Alloying/Refining Optimization; 4th WTI: Multi-Scrap Iteration; 5th WTI: Summary Display)
+  <small>Application screenshots and VB.NET/C# source code appendix omitted for file size optimization; available in the original PDF.</small>
+</div>
+
+<h2>Results, Discussion and Validation</h2>
+
+<p>The TROS simulation program was validated against industrial production records from Universal Steel Ltd. (Lagos, Nigeria) over a 96.04&nbsp;t total melt campaign, comparing shop &ldquo;thumb-rule&rdquo; additive practices against TROS model outputs and SON standard charge rates (Table&nbsp;1).</p>
+
+<p class="tbl-caption">Table 1 &mdash; Comparison of the developed simulation with integrated steel complex additive charge (Universal Steel Ltd., Lagos)</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Day</th>
+      <th>FeMn* (kg)</th>
+      <th>FeMn** (kg)</th>
+      <th>FeSi* (kg)</th>
+      <th>FeSi** (kg)</th>
+      <th>Coke* (kg)</th>
+      <th>Coke** (kg)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>28/08</td><td>Not released</td><td>357.323</td><td>Not released</td><td>100.080</td><td>Not released</td><td>129.90</td></tr>
+    <tr><td>30/08</td><td>Not released</td><td>327.440</td><td>Not released</td><td>91.972</td><td>Not released</td><td>116.20</td></tr>
+    <tr><td>31/08 (a)</td><td>Not released</td><td>335.750</td><td>Not released</td><td>93.980</td><td>Not released</td><td>119.10</td></tr>
+    <tr><td>31/08 (b)</td><td>Not released</td><td>323.460</td><td>Not released</td><td>90.540</td><td>Not released</td><td>120.12</td></tr>
+    <tr><td><strong>Total (kg)</strong></td><td><strong>1130</strong></td><td><strong>1343.973</strong></td><td><strong>295</strong></td><td><strong>376.572</strong></td><td><strong>301.58</strong></td><td><strong>485.32</strong></td></tr>
+    <tr><td>Total Weight of Melt (t)</td><td>96.04</td><td>96.04</td><td>96.04</td><td>96.04</td><td>96.04</td><td>96.04</td></tr>
+    <tr><td><strong>Rate (kg/t)</strong></td><td><strong>11.77</strong></td><td><strong>13.99</strong></td><td><strong>3.07</strong></td><td><strong>3.99</strong></td><td><strong>3.14</strong></td><td><strong>5.05</strong></td></tr>
+    <tr><td><strong>Standard (kg/t)</strong></td><td colspan="2"><strong>14.00</strong></td><td colspan="2"><strong>4.15</strong></td><td colspan="2"><strong>5.00</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tbl-note">* Guess / Thumb rule (plant practice); &nbsp; ** TROS program simulation result.</p>
+
+<p><strong>Error Function Correction.</strong> Validation revealed a slight positive silicon overshoot (0.260&ndash;0.264% vs. 0.25% max SON specification), representing a 4&ndash;6% relative error range (0.010&ndash;0.015% Si). Setting a 10% lower target margin (0.225% Si) or applying a &minus;0.01% correction factor in the FeSi calculation routine constrains final melt silicon to 0.235%, well within specification.</p>
+
+<h2>Conclusion</h2>
+
+<p>The close agreement between TROS simulation outputs (13.99&nbsp;kg/t FeMn, 3.99&nbsp;kg/t FeSi, 5.05&nbsp;kg/t coke) and industrial standard charge rates (14.0, 4.15, and 5.0&nbsp;kg/t respectively) validates the mass-balance optimization model and demonstrates significant reduction in composition deviation compared to empirical thumb-rule charging.</p>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>Melting of scrap &mdash; A worldwide phenomenon. Available at: http://www.steelworld.com (2010).</li>
+  <li>Hiroyuki, M., Christopher, P.&nbsp;M., Raimundo, A.&nbsp;F., Richard, J.&nbsp;F. Development of a decarburization and slag formation model for electric arc furnace // <i>ISIJ International</i>. &mdash; 2008. &mdash; Vol.&nbsp;48(9). &mdash; pp.&nbsp;1197&ndash;1205.</li>
+  <li>Mills, K. A short course on estimation of slag properties // <i>Southern African Pyrometallurgy</i>, Imperial College, London, 2011.</li>
+  <li>Yasar, Y., Unal, C., Ismail, E. Optimum charging materials for electric arc furnace (EAF) and ladle furnace (LF) system // <i>International Iron &amp; Steel Symposium</i>, Turkey, 2012. &mdash; pp.&nbsp;1&ndash;6.</li>
+  <li>Ekmekci, I., Yetisken, Y., Camdali, U. Mass balance modeling for electric arc furnace and ladle furnace system in steelmaking facility // <i>Journal of Iron and Steel Research International</i>. &mdash; 2008. &mdash; Vol.&nbsp;14(5). &mdash; pp.&nbsp;1&ndash;6.</li>
+  <li>Abubakre, O.&nbsp;K., Muriana, R.&nbsp;A. Mathematical model for optimizing charge and heel levels in steel re-melting induction furnace for foundry shop // <i>Journal of Minerals &amp; Materials Characterization &amp; Engineering</i>. &mdash; 2009. &mdash; Vol.&nbsp;8(6). &mdash; pp.&nbsp;417&ndash;425.</li>
+  <li>Rao, Y.&nbsp;K. <i>Stoichiometry and Thermodynamics of Metallurgical Processes</i>. &mdash; Cambridge University Press, New York, 1985.</li>
+</ol>
+</main>
+</body>
+</html>

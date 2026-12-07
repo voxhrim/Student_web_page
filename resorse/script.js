@@ -3057,58 +3057,76 @@ function switchTab(hash) {
     });
 }
 
-/* Открытие PDF */
+/* Открытие PDF и HTML-статей в окне (ПК) или новой вкладке (мобильные) */
 function loadDocFrame(fileSource, docTitle, triggerEl) {
-    const source = String(fileSource || '');
-    // Remote links must be http(s); local ones are reduced to a bare file name,
-    // so "..", "javascript:" and similar tricks cannot escape the PDF folder.
+    const source = String(fileSource || '').trim();
+    if (!source) return false;
+
+    // Разрешаем внешние http(s)-ссылки, локальные HTML-статьи из папки articles/
+    // и локальные PDF-файлы из resorse/pdf/ (с защитой от path traversal).
     let finalUrl;
     if (/^https?:\/\//i.test(source)) {
+        finalUrl = source;
+    } else if (/^articles\/[A-Za-z0-9._-]+\.html?(?:[?#].*)?$/i.test(source)) {
         finalUrl = source;
     } else {
         const fileName = source.split(/[\\/]/).pop();
         finalUrl = 'resorse/pdf/' + fileName;
     }
-    const resolvedTitle = docTitle || source.split('/').pop();
+
+    const isHtml = /\.html?(?:[?#].*)?$/i.test(finalUrl);
+    const resolvedTitle = docTitle || finalUrl.split('/').pop();
 
     document.querySelectorAll('li.lib.active-doc').forEach(el => el.classList.remove('active-doc'));
-    const parentLi = triggerEl ? triggerEl.closest('li.lib') : null;
+    const parentLi = (triggerEl && triggerEl.closest) ? triggerEl.closest('li.lib') : null;
     if (parentLi) {
         parentLi.classList.add('active-doc');
     }
 
+    // На телефоне и HTML-статьи, и PDF всегда открываем в новой вкладке
     if (typeof isMobileMode === 'function' && isMobileMode()) {
-        const newTab = window.open(finalUrl, '_blank');
+        if (triggerEl && triggerEl.tagName === 'A') {
+            return true; // Браузер откроет штатную ссылку <a target="_blank">
+        }
+        const newTab = window.open(finalUrl, '_blank', 'noopener,noreferrer');
         if (newTab) {
             newTab.opener = null;
         } else {
             window.location.href = finalUrl;
         }
-        return;
+        return false;
     }
 
+    // На ПК открываем во встроенном окне Doc_Viewer.exe без новой вкладки
     const win = document.getElementById('doc-viewer-window');
     const frame = document.getElementById('doc-frame');
     const title = document.getElementById('pdf-viewer-title');
     const status = document.getElementById('doc-viewer-status');
+    const typeCell = document.querySelector('#doc-viewer-window .win-statusbar .status-cell.fit');
 
-    if (!win || !frame) return;
+    if (!win || !frame) return false;
 
     win.style.display = 'flex';
-    win.classList.remove('win-closed', 'win-minimized');
+    win.classList.remove('win-closed', 'win-minimized', 'desktop-boot-hidden');
+    frame.style.background = isHtml ? '#ffffff' : '#525659';
     frame.src = finalUrl;
 
     if (title) {
         title.innerText = resolvedTitle;
     }
     if (status) {
-        status.innerText = 'Файл: ' + finalUrl.split('/').pop();
+        status.innerText = (isHtml ? 'Статья: ' : 'Файл: ') + finalUrl.split('/').pop();
+    }
+    if (typeCell) {
+        typeCell.textContent = isHtml ? 'HTML' : 'PDF';
     }
 
     if (typeof centerWindowOnScreen === 'function') centerWindowOnScreen(win);
     void win.offsetWidth;
     win.classList.add('win-open-anim');
     if (typeof bringWindowToFront === 'function') bringWindowToFront(win);
+
+    return false;
 }
 
 async function downloadPdfDirect(url, fileName, btnEl) {
@@ -3243,6 +3261,55 @@ window.addEventListener('DOMContentLoaded', function() {
     });
 
     switchTab(window.location.hash);
+
+    const scientificSection = document.getElementById('scientific');
+    if (scientificSection) {
+        scientificSection.addEventListener('click', function(e) {
+            const downloadLink = e.target.closest('a[data-download-pdf]');
+            if (downloadLink) {
+                e.preventDefault();
+                downloadPdfDirect(
+                    downloadLink.getAttribute('href'),
+                    downloadLink.getAttribute('data-download-pdf'),
+                    downloadLink
+                );
+                return;
+            }
+
+            const titleLink = e.target.closest('li.lib > a');
+            if (titleLink) {
+                const res = loadDocFrame(
+                    titleLink.getAttribute('href'),
+                    titleLink.textContent.trim(),
+                    titleLink
+                );
+                if (res === false) {
+                    e.preventDefault();
+                }
+                return;
+            }
+
+            const openBtn = e.target.closest('li.lib button');
+            if (openBtn) {
+                e.preventDefault();
+                const li = openBtn.closest('li.lib');
+                const mainLink = li ? li.querySelector('a') : null;
+                const targetUrl = openBtn.getAttribute('data-pdf') || (mainLink ? mainLink.getAttribute('href') : '');
+                const docTitle = mainLink ? mainLink.textContent.trim() : '';
+                if (targetUrl) {
+                    loadDocFrame(targetUrl, docTitle, openBtn);
+                }
+            }
+        });
+    }
+
+    window.addEventListener('message', function(e) {
+        const docFrame = document.getElementById('doc-frame');
+        if (!docFrame || e.source !== docFrame.contentWindow) return;
+        if (e.data && e.data.type === 'loadDocFrame' && typeof e.data.url === 'string') {
+            loadDocFrame(e.data.url, e.data.title || '', null);
+        }
+    });
 });
 
 

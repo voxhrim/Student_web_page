@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сравнительные испытания материала отливок колес шламовых насосов на абразивный износ (2025) — Назарюк В.Ю., Симоненко В.И.</title>
+<link rel="stylesheet" href="../resorse/style.css?v=8">
+</head>
+<body class="article-page">
+<main>
+<div class="pdf-bar">
+  <a class="pdf-btn" href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sravnitelnye_ispytaniya_materiala_otlivok_koles_shlamovykh_nasosov_na_abrazivnyy_iznos_2025.pdf" target="_blank" rel="noopener noreferrer" onclick="try{if(window.parent&amp;&amp;window.parent!==window&amp;&amp;typeof window.parent.loadDocFrame==='function'){window.parent.loadDocFrame(this.href,document.title,null);return false;}}catch(e){}">Перейти к PDF формату статьи</a>
+</div>
+<header>
+  <h1>Сравнительные испытания материала отливок колес шламовых насосов на абразивный износ</h1>
+  <p class="authors">Назарюк В.&nbsp;Ю., Симоненко В.&nbsp;И.</p>
+  <p class="affil">Донецкий национальный технический университет</p>
+</header>
+
+<p>Материалом для исследования служили образцы легированных чугунов: ИЧХ13 и Г300. В нашей работе образцы сравнивались с эталонным образцом Ст20, который имеет заведомо более низкую износостойкость. Испытания на абразивный износ производили в соответствии с требованиями ГОСТ 30480-97 &laquo;Обеспечение износостойкости изделий. Методы испытаний на износостойкость&raquo; по схеме трения образца о незакрепленный абразив. Ознакомиться с методикой можно в работе [1].</p>
+
+<p>По полученным данным была построена линейная модель регрессии, которая прогнозировала относительную истираемость в зависимости от химического состава образцов. Данными для обучения модели послужили данные работы [1].</p>
+
+<p class="tbl-caption">Таблица 1 &mdash; Коэффициенты корреляции химических элементов на значение <i>K</i> от Ст20 первой модели</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>Коэффициент</th><th>C</th><th>Si</th><th>Mn</th><th>Cr</th><th>Ni</th><th>P</th><th>S</th><th>Ti</th><th>V</th><th>C</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="l">Значение</td><td>&minus;0,84</td><td>&minus;0,653</td><td>0,848</td><td>&minus;0,852</td><td>&minus;0,613</td><td>&minus;0,268</td><td>&minus;0,277</td><td>&minus;0,33</td><td>&minus;0,376</td><td>&minus;0,84</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="formula">
+  <span class="expr"><i>K</i><sub>от Ст20</sub> = &beta; + <span class="frac"><span class="n">([C%] &times; C<sub>коэф</sub>) + ([Si%] &times; Si<sub>коэф</sub>) &hellip; ([Fe%] &times; Fe<sub>коэф</sub>)</span><span class="d">100</span></span></span>
+  <span class="num">(1)</span>
+</div>
+
+<p class="no-indent">где &beta; &mdash; свободный член = 0,9; [элемент%] &mdash; содержание элемента в составе.</p>
+
+<p class="tbl-caption">Таблица 2 &mdash; Результаты относительной износостойкости образцов</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>Марка стали</th><th><i>K</i><sub>п</sub> от Ст20</th><th>Среднее значение <i>K</i> от Ст20</th><th>Прогноз <i>K</i> от Ст20</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>ИЧХ13</td><td>2,8</td><td rowspan="4">2,55</td><td rowspan="4">2,74</td></tr>
+    <tr><td>ИЧХ13</td><td>2,5</td></tr>
+    <tr><td>ИЧХ13</td><td>3,29</td></tr>
+    <tr><td>ИЧХ13</td><td>1,61</td></tr>
+    <tr><td>Г300</td><td>4,53</td><td rowspan="3">4,14</td><td rowspan="3">3,27</td></tr>
+    <tr><td>Г300</td><td>3,77</td></tr>
+    <tr><td>Г300</td><td>4,12</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Исходя из полученных результатов, можно отметить, что показатель относительной износостойкости образца Г300 выше образца ИЧХ13 в 1,6 раза. Отклонение значений измерений относительно прогнозного расчета в среднем составляет 16,92%.</p>
+
+<p>С целью получить более достоверную прогнозную модель была просчитана вторая модель, которая учитывает зависимость удельной истираемости от реального химического состава каждого образца. Был проведен химический анализ образцов на установке &laquo;Искролайн-100&raquo;. Методом наименьших квадратов получили коэффициенты линейной корреляционной зависимости удельной износостойкости от химического состава, представленные в таблице&nbsp;3.</p>
+
+<p class="tbl-caption">Таблица 3 &mdash; Коэффициенты линейной корреляционной зависимости удельной износостойкости от химических элементов составов</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>Элемент</th><th><i>Y</i><sub>пер</sub></th><th>C</th><th>Si</th><th>Mn</th><th>Mo</th><th>Cr</th><th>Ni</th><th>Fe</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="l">Коэффиц.</td><td>70,8</td><td>&minus;0,963</td><td>&minus;2,4</td><td>&minus;0,335</td><td>&minus;0,820</td><td>&minus;0,622</td><td>&minus;0,648</td><td>&minus;0,7</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Для расчета этой модели была использована следующая формула:</p>
+
+<div class="formula">
+  <span class="expr">&Delta;<i>P</i> = <i>Y</i><sub>пересечения</sub> + ([C%] &times; C<sub>коэф</sub>) + ([Si%] &times; Si<sub>коэф</sub>) &hellip; ([Fe%] &times; Fe<sub>коэф</sub>)</span>
+  <span class="num">(4)</span>
+</div>
+
+<p class="no-indent">где <i>Y</i><sub>пересечения</sub> &mdash; свободный член = 70,8276.</p>
+
+<p>Построенная модель прогнозирует удельную истираемость, которая затем переводится в значение относительной истираемости <i>K</i> от Ст20 [1].</p>
+
+<p class="tbl-caption">Таблица 4 &mdash; Полученные при моделировании данные и их расхождение с фактическими данными</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>Показатель</th><th>ИЧХ564</th><th>ИЧХ4,4</th><th>ИЧХ562</th><th>ИЧХ563</th><th>ИЧХ567</th><th>ИЧХ575</th><th>ИЧХ13</th><th>Г300</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="l">Факт <i>K</i><sub>от20</sub></td><td>5,020</td><td>3,626</td><td>4,224</td><td>3,897</td><td>4,718</td><td>4,404</td><td>2,377</td><td>4,117</td></tr>
+    <tr><td class="l">Прогн. <i>K</i><sub>от20</sub></td><td>5,431</td><td>4,091</td><td>4,552</td><td>4,115</td><td>5,023</td><td>4,875</td><td>2,415</td><td>4,551</td></tr>
+    <tr><td class="l">Расх-е, %</td><td>7,578</td><td>11,360</td><td>7,204</td><td>5,305</td><td>6,080</td><td>9,665</td><td>1,555</td><td>9,525</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Выводы</h2>
+<p>По полученным данным видно, что вторая модель демонстрирует ошибку в среднем 7,28%, что значительно лучше предыдущей модели, где ошибка составляла 16,92%. Для достижения большей точности необходимо увеличить базу исходных данных для обучения модели.</p>
+
+<h2>Литература</h2>
+<ol class="refs">
+  <li>Назарюк, В.&nbsp;Ю. Сравнительные испытания материала отливок колес шламовых насосов на абразивный износ / В.&nbsp;Ю.&nbsp;Назарюк, В.&nbsp;И.&nbsp;Симоненко // &laquo;Металлургия XXI столетия глазами молодых&raquo;, 28&ndash;29 мая 2024 года. &mdash; С.&nbsp;14&ndash;15.</li>
+</ol>
+</main>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Development of a Predictive Model for Wear Resistance of Cast Irons — Nazariuk V. Yu., Simonenko V. I.</title>
+<link rel="stylesheet" href="../resorse/style.css?v=8">
+</head>
+<body class="article-page">
+<main>
+<div class="pdf-bar">
+  <a class="pdf-btn" href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Development_of_a_Predictive_Model_for_Wear_Resistance_of_Cast_Irons.pdf" target="_blank" rel="noopener noreferrer" onclick="try{if(window.parent&amp;&amp;window.parent!==window&amp;&amp;typeof window.parent.loadDocFrame==='function'){window.parent.loadDocFrame(this.href,document.title,null);return false;}}catch(e){}">Перейти к PDF формату статьи</a>
+</div>
+<header>
+  <h1>Development of a Predictive Model for Wear Resistance of Cast Irons</h1>
+  <p class="authors">Nazariuk V.&nbsp;Yu., Simonenko V.&nbsp;I.</p>
+  <p class="affil">Donetsk National Technical University</p>
+</header>
+
+<p>The relevance of the study is driven by the need to increase the operational service life of slurry pump components (wheels and impellers), which are subjected to intense abrasive action during the pumping of mine water and slurry [1]. High wear intensity of working elements leads to their premature failure, negatively impacting the economic performance of mining industry enterprises [2]. Up to 90% of mining equipment failures are associated with wear processes occurring under conditions of contact interaction with an abrasive medium [3].</p>
+
+<p>High-chromium white cast irons possessing high hardness are traditionally used for manufacturing wear-resistant parts; however, material selection is often complicated by the lack of reliable wear resistance calculation methods during design [3]. Extending equipment service life requires not only experimental investigation of existing alloys, but also the construction of accurate mathematical models capable of predicting wear resistance based on chemical composition [4].</p>
+
+<p>The aim of this work is a comprehensive study of the abrasive wear resistance of various grades of alloyed cast irons and the development of a refined predictive wear model using modern ensemble modeling methods.</p>
+
+<p>Samples of alloyed cast irons of grades IChKh28, ChKh3, IChKh13, and G300 served as the objects of study. These samples were cut from the sprues of foundry billets and fully corresponded in structure and chemical composition to real industrial castings of slurry pump impellers. For testing, the billets were brought to a uniform size, and their working surfaces were ground [1].</p>
+
+<p>Abrasive wear tests were carried out in accordance with GOST 30480-97 [5] according to the scheme of friction of a sample against a loose abrasive located on a hard surface [4]. Quartzite with a fraction of less than 1&nbsp;mm served as the abrasive material, and the specific load on the sample was 1.25&nbsp;kg/cm<sup>2</sup> [1].</p>
+
+<p>The absolute weight loss (&Delta;<i>P</i><sub>abs</sub>) was recalculated into specific weight loss (&Delta;<i>P</i><sub>sp</sub>) using the formula:</p>
+
+<div class="formula">
+  <span class="expr">&Delta;<i>P</i><sub>sp</sub> = <span class="frac"><span class="n">&Delta;<i>P</i><sub>abs</sub></span><span class="d"><i>S</i> &middot; <i>L</i></span></span></span>
+  <span class="num">(1)</span>
+</div>
+
+<p class="no-indent">where <i>L</i> is the wear path, and <i>S</i> is the wear surface area of the sample.</p>
+
+<p>To evaluate the comparative efficiency of the materials, the relative wear resistance coefficient (<i>K</i><sub>w</sub>) was calculated with respect to reference St20 samples [4]:</p>
+
+<div class="formula">
+  <span class="expr"><i>K</i><sub>w</sub> = <span class="frac"><span class="n">&Delta;<i>P</i><sub>sp St20</sub></span><span class="d">&Delta;<i>P</i><sub>sp <i>n</i></sub></span></span></span>
+  <span class="num">(2)</span>
+</div>
+
+<p class="no-indent">where &Delta;<i>P</i><sub>sp St20</sub> is the specific weight loss of the St20 sample = 2.119.</p>
+
+<p>Chemical analysis of all studied samples was performed on the &ldquo;Iskroline-100&rdquo; spectral analysis unit, which ensured high data accuracy for subsequent mathematical analysis [4]. Unlike previous works [4], which used simple linear regression, this study employs an ensemble modeling method combining OLS, Ridge, Lasso, and ElasticNet algorithms.</p>
+
+<p>The application of ensemble modeling with 1/RMSE weight optimization yielded a more robust predictive model with a coefficient of determination <i>R</i><sup>2</sup> &approx; 0.72 on the hold-out test sample. This indicates an acceptable level of generalization capability without pronounced overfitting.</p>
+
+<p>The final ensemble model equation for determining specific wear (<i>y</i>) has the form:</p>
+
+<div class="formula">
+  <span class="expr"><i>y</i> = 0.2616 + 0.1646&middot;C + 0.0200&middot;Cr &minus; 1.4055&middot;Mn &minus; 1.4990&middot;Ni &minus; 17.8888&middot;Ti + 7.5163&middot;Si &minus; 41.5126&middot;V + 0.6607&middot;Mo</span>
+  <span class="num">(3)</span>
+</div>
+
+<p class="no-indent">where the elements (C, Cr, Mn, Ni, Ti, Si, V, Mo) are indicated in mass fractions in percent.</p>
+
+<p>The sign of the coefficient reflects the direction of influence: positive means an increase in specific wear, negative means its decrease (increase in wear resistance). The summary results of the conducted tests are presented in Table&nbsp;1.</p>
+
+<h2>Analysis of the Influence of Alloying Elements</h2>
+
+<p><strong>Dominant factors:</strong> titanium and vanadium, whose coefficients in equation&nbsp;(3) have the largest absolute negative values, provide the greatest reduction in specific wear. Increasing the content of Ti and V within the studied range leads to a noticeable decrease in <i>y</i>, i.e., an increase in wear resistance. This agrees with established concepts: vanadium promotes the formation of finely dispersed special carbides that strengthen the matrix, while titanium forms hard TiC inclusions that act as a barrier against abrasive micro-cutting [2, 6].</p>
+
+<p class="tbl-caption">Table 1 &mdash; Results of abrasive wear testing of the studied samples [1, 4]</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Number, <i>n</i></th>
+      <th>Initial mass</th>
+      <th>Final mass</th>
+      <th>Mass difference</th>
+      <th><i>S</i>, mm<sup>2</sup></th>
+      <th>&Delta;<i>P</i><sub>sp</sub></th>
+      <th>Relative index to St20</th>
+      <th>Relative index to St20 (predicted)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>575</td><td>71.500</td><td>71.405</td><td>0.095</td><td>0.00051</td><td>0.62557</td><td>6.4</td><td>4.54</td></tr>
+    <tr><td>575.1</td><td>70.334</td><td>70.149</td><td>0.185</td><td>0.00051</td><td>0.58457</td><td>3.29</td><td>4.54</td></tr>
+    <tr><td>575.2</td><td>70.149</td><td>69.996</td><td>0.153</td><td>0.00051</td><td>0.52155</td><td>3.97</td><td>4.54</td></tr>
+    <tr><td>564</td><td>60.205</td><td>60.007</td><td>0.198</td><td>0.00056</td><td>0.39667</td><td>3.39</td><td>5.22</td></tr>
+    <tr><td>4.4</td><td>45.210</td><td>45.028</td><td>0.182</td><td>0.00055</td><td>0.42973</td><td>3.63</td><td>3.79</td></tr>
+    <tr><td>567</td><td>73.876</td><td>73.734</td><td>0.142</td><td>0.00048</td><td>0.41901</td><td>4.06</td><td>4.80</td></tr>
+    <tr><td>567.1</td><td>73.725</td><td>73.617</td><td>0.108</td><td>0.00048</td><td>0.36897</td><td>5.34</td><td>4.80</td></tr>
+    <tr><td>567.2</td><td>73.617</td><td>73.500</td><td>0.117</td><td>0.00048</td><td>1.34801</td><td>4.93</td><td>4.80</td></tr>
+    <tr><td>563</td><td>54.172</td><td>54.048</td><td>0.124</td><td>0.00052</td><td>0.66906</td><td>5.06</td><td>4.26</td></tr>
+    <tr><td>562</td><td>51.950</td><td>51.850</td><td>0.1</td><td>0.00048</td><td>0.63463</td><td>5.75</td><td>4.62</td></tr>
+    <tr><td>563.1</td><td>54.048</td><td>53.850</td><td>0.198</td><td>0.00052</td><td>0.65682</td><td>3.17</td><td>4.26</td></tr>
+    <tr><td>562.1</td><td>51.850</td><td>51.678</td><td>0.172</td><td>0.00048</td><td>0.31905</td><td>3.34</td><td>4.62</td></tr>
+    <tr><td>564.2</td><td>59.853</td><td>59.751</td><td>0.102</td><td>0.00056</td><td>1.91478</td><td>6.58</td><td>5.22</td></tr>
+    <tr><td>575.3</td><td>69.956</td><td>69.837</td><td>0.119</td><td>0.00051</td><td>1.99237</td><td>5.11</td><td>4.54</td></tr>
+    <tr><td>IChKh13.1</td><td>&mdash;</td><td>&mdash;</td><td>0.188</td><td>0.00044</td><td>1.31892</td><td>2.8</td><td>2.60</td></tr>
+    <tr><td>IChKh13.2</td><td>&mdash;</td><td>&mdash;</td><td>0.211</td><td>0.00044</td><td>0.46806</td><td>2.5</td><td>2.60</td></tr>
+    <tr><td>IChKh13.3</td><td>&mdash;</td><td>&mdash;</td><td>0.16</td><td>0.00044</td><td>0.51487</td><td>3.29</td><td>2.60</td></tr>
+    <tr><td>IChKh13.4</td><td>&mdash;</td><td>&mdash;</td><td>0.328</td><td>0.00044</td><td>0.56168</td><td>1.61</td><td>2.60</td></tr>
+    <tr><td>G300.1</td><td>&mdash;</td><td>&mdash;</td><td>0.1</td><td>0.00038</td><td>0.62557</td><td>4.53</td><td>4.11</td></tr>
+    <tr><td>G300.2</td><td>&mdash;</td><td>&mdash;</td><td>0.11</td><td>0.00038</td><td>0.58457</td><td>4.12</td><td>4.11</td></tr>
+    <tr><td>G300.3</td><td>&mdash;</td><td>&mdash;</td><td>0.12</td><td>0.00038</td><td>0.52155</td><td>3.77</td><td>4.11</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The coefficients for Mn and Ni are also negative, but their absolute values are smaller than those of Ti and V, indicating their moderately positive contribution to wear resistance. Increasing the content of manganese and nickel within the considered ranges leads to a reduction in specific wear due to the stabilization of the austenitic phase and its work hardening during friction [2].</p>
+
+<p>Silicon is characterized by a positive coefficient, meaning that its increase leads to higher specific wear and lower wear resistance. This aligns with literature data: excessive Si content can cause undesirable structural changes and reduce matrix toughness, promoting material spalling under abrasive wear conditions. This conclusion holds true specifically within the Si content ranges present in the studied alloys [7].</p>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>Nazariuk, V.&nbsp;Yu. Comparative abrasive wear tests of slurry pump impeller casting materials / V.&nbsp;Yu.&nbsp;Nazariuk, V.&nbsp;I.&nbsp;Simonenko // Metallurgy of the 21st Century Through the Eyes of the Young: Proceedings of the X International Scientific and Practical Conference of Young Scientists and Students (May 28&ndash;29, 2024). &mdash; Donetsk: DonNTU, 2024. &mdash; pp.&nbsp;14&ndash;15.</li>
+  <li>Nazariuk, V.&nbsp;Yu. Comparative abrasive wear tests of slurry pump impeller casting materials / V.&nbsp;Yu.&nbsp;Nazariuk, V.&nbsp;I.&nbsp;Simonenko // Metallurgy of the 21st Century Through the Eyes of the Young: Proceedings of the XI International Scientific and Practical Conference of Young Scientists and Students (May 2025). &mdash; Donetsk: DonNTU, 2025.</li>
+  <li>Microstructural analysis and wear resistance of alloyed cast irons with manganese / N.&nbsp;N.&nbsp;Khamroev, I.&nbsp;P.&nbsp;Egamberdiev, Kh.&nbsp;Kh.&nbsp;Ashurov, Sh.&nbsp;B.&nbsp;Buronov // Universum: Technical Sciences: electronic scientific journal. &mdash; 2025. &mdash; No.&nbsp;6 (135). URL: https://7universum.com/ru/tech/archive/item/20264.</li>
+  <li>Bakhracheva, Yu.&nbsp;S. A new method for predicting the wear resistance of steel / Yu.&nbsp;S.&nbsp;Bakhracheva // Bulletin of Volgograd State University. Series 10, Innovative Activity. &mdash; 2014. &mdash; No.&nbsp;4 (13). &mdash; pp.&nbsp;74&ndash;78.</li>
+  <li>GOST 30480-97. Ensuring wear resistance of products. Wear resistance test methods. General requirements. &mdash; Introduced 1999-01-01. &mdash; Moscow: Publishing House of Standards, 2001. &mdash; 10&nbsp;p.</li>
+  <li>Increasing the wear resistance of high-manganese steel / M.&nbsp;S.&nbsp;Shramko, V.&nbsp;P.&nbsp;Karginov, A.&nbsp;V.&nbsp;Malyi [et al.] // Liteinoe Proizvodstvo (Foundry Production). &mdash; 2015. &mdash; No.&nbsp;2. &mdash; pp.&nbsp;100&ndash;103.</li>
+  <li>Bogodukhov, S.&nbsp;I. Heat treatment of wear-resistant cast irons / S.&nbsp;I.&nbsp;Bogodukhov, I.&nbsp;Sh.&nbsp;Tavtilov, Nguyen Hoang Linh // Intelligence. Innovations. Investments. &mdash; 2017. &mdash; No.&nbsp;6. &mdash; pp.&nbsp;71&ndash;77.</li>
+</ol>
+</main>
+</body>
+</html>

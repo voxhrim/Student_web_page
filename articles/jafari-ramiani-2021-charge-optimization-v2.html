@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Джафари-Рамиани А. и др. — Итеративная стратегия нелинейной оптимизации шихты плавильных печей</title>
+    <link rel="stylesheet" type="text/css" href="../resorse/style.css?v=8">
+    <style type="text/css">
+body.article-page,
+body.article-page * {
+    box-sizing: border-box;
+}
+
+html:has(body.article-page) {
+    font-size: 14px;
+    height: auto;
+    overflow: auto;
+}
+
+body.article-page {
+    display: block;
+    height: auto;
+    overflow: auto;
+    margin: 0;
+    padding: 16px 20px 32px;
+    background: #ffffff;
+    color: #111111;
+    font: 14px/1.55 Tahoma, "MS Sans Serif", Arial, sans-serif;
+}
+
+body.article-page main {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+body.article-page .pdf-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 12px;
+}
+
+body.article-page .pdf-btn {
+    display: inline-block;
+    padding: 5px 12px;
+    font: bold 12px/1.2 Tahoma, "MS Sans Serif", Arial, sans-serif;
+    color: #000080;
+    text-decoration: none;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #ffffff #404040 #404040 #ffffff;
+}
+
+body.article-page .pdf-btn:hover {
+    background: #d8d8d8;
+    color: #000080;
+}
+
+body.article-page .pdf-btn:active {
+    border-color: #404040 #ffffff #ffffff #404040;
+}
+
+body.article-page header {
+    border-bottom: 1px dotted #808080;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+body.article-page .meta {
+    font-size: 12px;
+    color: #555555;
+    margin: 0 0 6px;
+    text-indent: 0;
+    text-align: center;
+}
+
+body.article-page h1 {
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: bold;
+    color: #000080;
+    margin: 8px 0 8px;
+}
+
+body.article-page .authors {
+    font-weight: bold;
+    font-size: 13.5px;
+    color: #111111;
+    margin: 0 0 3px;
+    text-indent: 0;
+    text-align: center;
+}
+
+body.article-page .affil {
+    font-size: 12.5px;
+    color: #444444;
+    margin: 0;
+    text-indent: 0;
+    text-align: center;
+}
+
+body.article-page .abstract {
+    background: #f2f2f2;
+    border: 2px solid;
+    border-color: #808080 #dfdfdf #dfdfdf #808080;
+    padding: 9px 12px;
+    margin: 12px 0 16px;
+    font-size: 13px;
+}
+
+body.article-page .abstract p {
+    margin: 0 0 6px;
+    text-indent: 0;
+    text-align: justify;
+}
+
+body.article-page .abstract p:last-child {
+    margin-bottom: 0;
+}
+
+body.article-page h2 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #000080;
+    margin: 18px 6px 8px;
+    border-bottom: 1px dotted #808080;
+    padding-bottom: 3px;
+}
+
+body.article-page p {
+    margin: 9px 6px;
+    text-align: justify;
+    text-indent: 22px;
+}
+
+body.article-page p.no-indent {
+    text-indent: 0;
+}
+
+body.article-page .formula {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 6px;
+    padding: 8px 12px;
+    background: #f9f9f6;
+    border: 1px solid #c0c0c0;
+    font: 15px/1.4 "Times New Roman", Georgia, serif;
+    overflow-x: auto;
+}
+
+body.article-page .formula .expr {
+    flex: 1 1 auto;
+    text-align: center;
+    white-space: nowrap;
+}
+
+body.article-page .formula .num {
+    flex: 0 0 auto;
+    font: 13px Tahoma, Arial, sans-serif;
+    color: #333333;
+}
+
+body.article-page .tbl-caption {
+    font-size: 13px;
+    font-weight: bold;
+    color: #000080;
+    margin: 14px 6px 5px;
+    text-indent: 0;
+    text-align: left;
+}
+
+body.article-page .tbl-wrap {
+    overflow-x: auto;
+    margin: 0 6px 12px;
+}
+
+body.article-page table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #ffffff;
+}
+
+body.article-page th,
+body.article-page td {
+    border: 1px solid #808080;
+    padding: 5px 7px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+body.article-page th {
+    background: #e4e4f0;
+    color: #000080;
+    font-weight: bold;
+}
+
+body.article-page td.l,
+body.article-page th.l {
+    text-align: left;
+}
+
+body.article-page tbody tr:nth-child(even) {
+    background: #f6f6f6;
+}
+
+body.article-page tbody tr:hover td {
+    background: #ffffee;
+}
+
+body.article-page ol.toc-list {
+    padding-left: 26px;
+    margin: 6px 6px 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+body.article-page ol.toc-list li {
+    margin-bottom: 6px;
+    text-align: left;
+}
+
+body.article-page .subtopics {
+    display: block;
+    font-size: 12.5px;
+    color: #333333;
+    margin-top: 2px;
+}
+
+body.article-page .pg {
+    color: #555555;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+body.article-page ol.refs {
+    padding-left: 26px;
+    margin: 6px 6px 0;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+body.article-page ol.refs li {
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+    </style>
+</head>
+<body class="article-page">
+    <main>
+        <div class="pdf-bar">
+            <a class="pdf-btn" href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Jafari-Ramiani_A._Yousefi_D._Mohajeri_M._-_Iterative_Standard_Strategy_for_Non-Linear_Optimization_in_Melting_Furnace_Charge_Calculations.pdf" target="_blank" rel="noopener noreferrer">Открыть полный PDF</a>
+        </div>
+
+        <header>
+            <p class="meta">International Journal of Metalcasting • 2021 • Vol. 16 • P. 1423–1432</p>
+            <h1>Итеративная стандартная стратегия нелинейной оптимизации при расчете шихты плавильных печей</h1>
+            <p class="authors">А. Джафари-Рамиани, Д. Юсефи, М. Мохаджери</p>
+            <p class="affil">Amirkabir University of Technology (Tehran Polytechnic)</p>
+        </header>
+
+        <section class="abstract">
+            <p><strong>Аннотация:</strong> предложена модель расчета шихты индукционных и тигельных печей по материальному балансу с минимизацией стоимости шихтовых материалов. Учтены неоднородный угар элементов, неметаллические загрязнения лома и корректировка исходного расплава в печи путем приведения нелинейных соотношений к итеративному линейному программированию (проверено на примере 10-тонной печи, сходимость за 3–5 итераций).</p>
+        </section>
+
+        
+        <h2>Постановка задачи и модель шихтовки</h2>
+        <p>Плавление в тигельных и индукционных печах сопровождается не только фазовым переходом из твердого состояния в жидкое, но и окислением, испарением легирующих элементов, шлакообразованием и взаимодействием расплава с футеровкой.</p>
+        <p>Авторы рассматривают индукционную печь вместимостью <i>m</i><sub>F</sub> как открытую систему, в которую загружаются <i>N</i> шихтовых материалов массой <i>m</i><sub><i>j</i></sub> (включая возможный остаток исходного расплава <i>m</i><sub>0</sub> с индексом <i>j</i>&nbsp;=&nbsp;0). Выход включает годный расплав <i>m</i><sub>M</sub> и суммарные потери массы <i>m</i><sub>L</sub>, складывающиеся из потерь металлических элементов и неметаллических загрязнений <i>L</i><sub><i>j</i></sub><sup>C</sup>.</p>
+        <p>Для приведения нелинейного баланса к виду итеративного линейного программирования (LP) вводятся массовые доли <i>x</i><sub><i>j</i></sub>&nbsp;=&nbsp;<i>m</i><sub><i>j</i></sub>/<i>m</i><sub>Total</sub>, <i>x</i><sub>M</sub>&nbsp;=&nbsp;<i>m</i><sub>M</sub>/<i>m</i><sub>Total</sub> и <i>x</i><sub>L</sub>&nbsp;=&nbsp;<i>m</i><sub>L</sub>/<i>m</i><sub>Total</sub>:</p>
+
+        <div class="formula">
+            <span class="expr"><i>x</i><sub>L</sub> = &sum;<sub><i>j</i>=0..<i>N</i></sub> [ (1 &minus; <i>L</i><sub><i>j</i></sub><sup>C</sup>) &sum;<sub><i>i</i>=1..<i>E</i></sub> <i>L</i><sub><i>ij</i></sub> <i>C</i><sub><i>ij</i></sub> + <i>L</i><sub><i>j</i></sub><sup>C</sup> ] <i>x</i><sub><i>j</i></sub></span>
+            <span class="num">(10)</span>
+        </div>
+
+        <p>Приведенные концентрации элементов и удельная стоимость шихты пересчитываются с учетом общих потерь (1 &minus; <i>x</i><sub>L</sub>) и обновляются на каждой итерации алгоритма (обычно сходимость при &sum;|&Delta;<i>x</i><sub><i>j</i></sub>|&nbsp;&le;&nbsp;10<sup>&minus;4</sup> достигается за 3–5 итераций, например в решателе Excel Solver).</p>
+
+        <h2>Тестовый расчет и практические выводы</h2>
+        <p>Модель проверена на примере корректировки 7&nbsp;т исходного расплава латуни C26000 в 10-тонной индукционной печи до состава сплава C47940 с использованием 8&nbsp;шихтовых материалов. Оптимизация сошлась за 4&nbsp;итерации, дав массу шихты около 9909&nbsp;кг, потери <i>x</i><sub>L</sub>&nbsp;=&nbsp;0,02624 (~262&nbsp;кг) и выход годного расплава около 9649&nbsp;кг при минимальной стоимости шихты.</p>
+        <p>Важное методическое правило для практики расчетов: ограничение суммы массовых долей &sum;<i>x</i><sub><i>j</i></sub>&nbsp;=&nbsp;1 эквивалентно балансу базового элемента-основы (наподобие железа в железоуглеродистых сплавах и чугунах), поэтому накладывать отдельные жесткие рамки одновременно на сумму долей и на элемент-основу не следует во избежание плохой обусловленности системы. При этом учет угара по каждому виду шихты (шихта с развитой поверхностью, стружка, слитки, возврат) и неметаллических примесей повышает точность попадания плавки в марочный состав.</p>
+
+    </main>
+</body>
+</html>

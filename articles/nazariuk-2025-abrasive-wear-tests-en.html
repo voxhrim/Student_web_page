@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparative Abrasive Wear Tests of Slurry Pump Impeller Casting Materials (2025) — Nazariuk V. Yu., Simonenko V. I.</title>
+<link rel="stylesheet" href="../resorse/style.css?v=8">
+</head>
+<body class="article-page">
+<main>
+<div class="pdf-bar">
+  <a class="pdf-btn" href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Comparative_Abrasive_Wear_Tests_of_Slurry_Pump_Impeller_Casting_Materials_2025.pdf" target="_blank" rel="noopener noreferrer" onclick="try{if(window.parent&amp;&amp;window.parent!==window&amp;&amp;typeof window.parent.loadDocFrame==='function'){window.parent.loadDocFrame(this.href,document.title,null);return false;}}catch(e){}">Перейти к PDF формату статьи</a>
+</div>
+<header>
+  <h1>Comparative Abrasive Wear Tests of Slurry Pump Impeller Casting Materials</h1>
+  <p class="authors">Nazariuk V.&nbsp;Yu., Simonenko V.&nbsp;I.</p>
+  <p class="affil">Donetsk National Technical University</p>
+</header>
+
+<p>Samples of alloyed cast irons &mdash; IChKh13 and G300 &mdash; served as the material for the study. In our work, the samples were compared with a reference sample of St20, which has a deliberately lower wear resistance. Abrasive wear tests were carried out in accordance with the requirements of GOST 30480-97 &ldquo;Ensuring wear resistance of products. Wear resistance test methods&rdquo; according to the scheme of friction of a sample against a loose abrasive. The methodology can be found in [1].</p>
+
+<p>Based on the obtained data, a linear regression model was constructed that predicted relative abrasion depending on the chemical composition of the samples. The data from [1] served as training data for the model.</p>
+
+<p class="tbl-caption">Table 1 &mdash; Correlation coefficients of chemical elements on the <i>K</i> value relative to St20 of the first model</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>Coefficient</th><th>C</th><th>Si</th><th>Mn</th><th>Cr</th><th>Ni</th><th>P</th><th>S</th><th>Ti</th><th>V</th><th>C</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="l">Value</td><td>&minus;0.84</td><td>&minus;0.653</td><td>0.848</td><td>&minus;0.852</td><td>&minus;0.613</td><td>&minus;0.268</td><td>&minus;0.277</td><td>&minus;0.33</td><td>&minus;0.376</td><td>&minus;0.84</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="formula">
+  <span class="expr"><i>K</i><sub>rel. to St20</sub> = &beta; + <span class="frac"><span class="n">([C%] &times; C<sub>coeff</sub>) + ([Si%] &times; Si<sub>coeff</sub>) &hellip; ([Fe%] &times; Fe<sub>coeff</sub>)</span><span class="d">100</span></span></span>
+  <span class="num">(1)</span>
+</div>
+
+<p class="no-indent">where &beta; is the intercept = 0.9; [element%] is the content of the element in the composition.</p>
+
+<p class="tbl-caption">Table 2 &mdash; Results of relative wear resistance of the samples</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>Steel grade</th><th><i>K</i><sub>w</sub> rel. to St20</th><th>Average value of <i>K</i> rel. to St20</th><th>Predicted <i>K</i> rel. to St20</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>IChKh13</td><td>2.8</td><td rowspan="4">2.55</td><td rowspan="4">2.74</td></tr>
+    <tr><td>IChKh13</td><td>2.5</td></tr>
+    <tr><td>IChKh13</td><td>3.29</td></tr>
+    <tr><td>IChKh13</td><td>1.61</td></tr>
+    <tr><td>G300</td><td>4.53</td><td rowspan="3">4.14</td><td rowspan="3">3.27</td></tr>
+    <tr><td>G300</td><td>3.77</td></tr>
+    <tr><td>G300</td><td>4.12</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Based on the obtained results, it can be noted that the relative wear resistance index of the G300 sample is 1.6 times higher than that of the IChKh13 sample. The deviation of measured values relative to the predicted calculation averages 16.92%.</p>
+
+<p>In order to obtain a more reliable predictive model, a second model was calculated that takes into account the dependence of specific abrasion on the actual chemical composition of each sample. Chemical analysis of the samples was performed on the &ldquo;Iskroline-100&rdquo; spectral analysis unit. Using the least squares method, the coefficients of the linear correlation dependence of specific wear resistance on chemical composition were obtained, presented in Table&nbsp;3.</p>
+
+<p class="tbl-caption">Table 3 &mdash; Coefficients of linear correlation dependence of specific wear resistance on chemical elements of compositions</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>Element</th><th>intercept</th><th>C</th><th>Si</th><th>Mn</th><th>Mo</th><th>Cr</th><th>Ni</th><th>Fe</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="l">Coeff.</td><td>70.8</td><td>&minus;0.963</td><td>&minus;2.4</td><td>&minus;0.335</td><td>&minus;0.820</td><td>&minus;0.622</td><td>&minus;0.648</td><td>&minus;0.7</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>To calculate this model, the following formula was used:</p>
+
+<div class="formula">
+  <span class="expr">&Delta;<i>P</i> = <i>Y</i><sub>intercept</sub> + ([C%] &times; C<sub>coeff</sub>) + ([Si%] &times; Si<sub>coeff</sub>) &hellip; ([Fe%] &times; Fe<sub>coeff</sub>)</span>
+  <span class="num">(4)</span>
+</div>
+
+<p class="no-indent">where <i>Y</i><sub>intercept</sub> &mdash; intercept = 70.8276.</p>
+
+<p>The constructed model predicts specific abrasion, which is then converted into the relative abrasion value <i>K</i> rel. to St20 [1].</p>
+
+<p class="tbl-caption">Table 4 &mdash; Data obtained during modeling and their discrepancy with actual data</p>
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>Parameter</th><th>IChKh564</th><th>IChKh4.4</th><th>IChKh562</th><th>IChKh563</th><th>IChKh567</th><th>IChKh575</th><th>IChKh13</th><th>G300</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="l">Actual <i>K</i><sub>rel.20</sub></td><td>5.020</td><td>3.626</td><td>4.224</td><td>3.897</td><td>4.718</td><td>4.404</td><td>2.377</td><td>4.117</td></tr>
+    <tr><td class="l">Pred. <i>K</i><sub>rel.20</sub></td><td>5.431</td><td>4.091</td><td>4.552</td><td>4.115</td><td>5.023</td><td>4.875</td><td>2.415</td><td>4.551</td></tr>
+    <tr><td class="l">Discrep., %</td><td>7.578</td><td>11.360</td><td>7.204</td><td>5.305</td><td>6.080</td><td>9.665</td><td>1.555</td><td>9.525</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Conclusions</h2>
+<p>From the obtained data, it can be seen that the second model demonstrates an average error of 7.28%, which is significantly better than the previous model, where the error was 16.92%. To achieve greater accuracy, it is necessary to expand the database of initial data for model training.</p>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>Nazariuk, V.&nbsp;Yu. Comparative abrasive wear tests of slurry pump impeller casting materials / V.&nbsp;Yu.&nbsp;Nazariuk, V.&nbsp;I.&nbsp;Simonenko // &ldquo;Metallurgy of the 21st Century Through the Eyes of the Young&rdquo;, May 28&ndash;29, 2024. &mdash; pp.&nbsp;14&ndash;15.</li>
+</ol>
+</main>
+</body>
+</html>
