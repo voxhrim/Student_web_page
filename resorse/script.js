@@ -153,27 +153,35 @@ document.addEventListener("DOMContentLoaded", function() {
                         const col = document.createElement("div");
                         col.className = "win-sunken-panel";
                         col.style.cssText = "background: #e4e4e4; padding: 6px 2px; text-align: center; border: 1px solid #808080;";
+                        // The skeleton is static; every API-derived value below is set via textContent,
+                        // so a compromised or spoofed weather response cannot inject markup.
                         col.innerHTML = `
                             <div style="font-weight: bold; font-size: 11px; color: #000080;">
-                                ${dayTitle} <span style="font-size: 9px; color: #555;">(${dateFormatted})</span>
+                                <span class="w-fc-day"></span> <span class="w-fc-date" style="font-size: 9px; color: #555;"></span>
                             </div>
                             <div style="height: 38px; display: flex; align-items: center; justify-content: center; margin: 2px 0;">
-                                <div class="w-forecast-icon" style="background-position: ${fWeather.posForecast};"></div>
+                                <div class="w-forecast-icon"></div>
                             </div>
-                            <div style="font-size: 10px; color: #222; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 4px;">
-                                ${fWeather.text}
-                            </div>
+                            <div class="w-fc-desc" style="font-size: 10px; color: #222; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 4px;"></div>
                             <div style="font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 2px;">
-                                <span>${signMax}${maxC}</span><span class="w-unit-mini-c"></span>
+                                <span class="w-fc-maxc"></span><span class="w-unit-mini-c"></span>
                                 <span style="font-weight: normal; color: #555; margin: 0 1px;">/</span>
-                                <span>${signMin}${minC}</span><span class="w-unit-mini-c"></span>
+                                <span class="w-fc-minc"></span><span class="w-unit-mini-c"></span>
                             </div>
                             <div style="font-size: 10px; color: #555; display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 1px;">
-                                <span>${signMaxF}${maxF}</span><span class="w-unit-mini-f"></span>
+                                <span class="w-fc-maxf"></span><span class="w-unit-mini-f"></span>
                                 <span style="margin: 0 1px;">/</span>
-                                <span>${signMinF}${minF}</span><span class="w-unit-mini-f"></span>
+                                <span class="w-fc-minf"></span><span class="w-unit-mini-f"></span>
                             </div>
                         `;
+                        col.querySelector(".w-fc-day").textContent = dayTitle;
+                        col.querySelector(".w-fc-date").textContent = `(${dateFormatted})`;
+                        col.querySelector(".w-forecast-icon").style.backgroundPosition = fWeather.posForecast;
+                        col.querySelector(".w-fc-desc").textContent = fWeather.text;
+                        col.querySelector(".w-fc-maxc").textContent = signMax + maxC;
+                        col.querySelector(".w-fc-minc").textContent = signMin + minC;
+                        col.querySelector(".w-fc-maxf").textContent = signMaxF + maxF;
+                        col.querySelector(".w-fc-minf").textContent = signMinF + minF;
                         forecastBox.appendChild(col);
                     }
                 }
@@ -192,7 +200,9 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     fetchWeather();
-    setInterval(fetchWeather, 15 * 60 * 1000);
+    setInterval(() => {
+        if (!document.hidden) fetchWeather();
+    }, 15 * 60 * 1000);
 });
 
 
@@ -508,12 +518,14 @@ document.addEventListener("DOMContentLoaded", function() {
    ========================================================================== */
 
 let doomInterval = null;
+let doomGameAbort = null;
 
 /* --- AUDIO ENGINE --- */
 const SOUND_PATH = 'resorse/sounds/';
 const SOUND_EXT = '.mp3';
 
 const doomAudio = {
+    initialized: false,
     shotPool: [],
     deathSounds: [],
     growlPool: [],
@@ -596,6 +608,8 @@ const doomAudio = {
             });
             this.sequenceTracks.push(audio);
         });
+
+        this.initialized = true;
     },
 
     playStep() {
@@ -723,28 +737,53 @@ const doomAudio = {
     }
 };
 
-doomAudio.init();
-
 /* --- TEXTURES & SPRITES --- */
+/* Doom assets are queued here and fetched only when the game is opened,
+   so the portfolio itself does not download ~470 KB of textures up front. */
+const doomAssetQueue = [];
+let doomAssetsStarted = false;
+
+function queueDoomImage(img, src) {
+    doomAssetQueue.push([img, src]);
+}
+
+function loadDoomAssets() {
+    if (doomAssetsStarted) return;
+    doomAssetsStarted = true;
+    doomAssetQueue.forEach(([img, src]) => { img.src = src; });
+}
 const TEXTURE_PATH = 'resorse/images/textures/walls/';
+const WALL_TEXTURE_DATA_URLS = {
+    'BRICK_1A.PNG': 'data:image/png;base64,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',
+    'BRICK_1B.PNG': 'data:image/png;base64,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',
+    'BRICK_2A.PNG': 'data:image/png;base64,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',
+    'BRICK_2B.PNG': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAFv1JREFUeJylm1uMJNd533/n1K2rqy8zPTM7u7M3LpcizeVSDENRikA6MCwLFkIpCQQENhI7RowEeQhgwAESP/ghzlMe/JDHIEiiIAYSIwhgKIJgyxCCKDJJK7Ilkgov4WXvO9fu6Znuru66n5OH6uqpru6Z3UU+YDA9U33Odznf+c73fedf4vWbz2iW0KrrANDyTACG43T293Cczn5X6SiIlo5d9v2jIFrguWx8mcpzVcdX5yiPP00G8TsvPrdggH6QME5iPMtmb9VdEKQ8SfNgwOevPZUrdNidjfWjlP56g6vrHj9v1+isXOFOv48n83EPdh8uCF/lXybPstlqewBsrJ0DoHt4wMbaObqHBwCEcTzHX19eo+WZZ/I3+4mGtGQV0wTTxAPGScyN0IIwZXVtY/aVo7CbW3ttA66tcmvvYDZHYTiAz25ts+o+TbPV5Ps/e2+eD9BxrROlK3J4ls2+P2GzUZ/JtTMYA7AzuDMb3z08mP2/yv/d929z/eZy/h3Xop9ozAXlYfZFz7LpB0kuYEnJYoJbewdz3y/GFEJ03Fz4T7b3F5THNHOlC6o+hznlq3J2LJHLNpXvNP5HQbTAv1CeNEXOGFSUB9j3J0sFLE+wTPBiBfrBZOEZwFbbY8tzTsYumaNMHUssjO1XFH9c/lttLx+bpmCamMsUP4u22t6cy51GxR4+CiJw3Pyf05WbjS9WtrLCZTcuU8e1Hot3mf+q64DihB+lz2mKPG0V5/ZfedCyzyVq1fK9e38UnAhQKGCJE7cvK18RvKp8P0hOvO4RVOVfPinmjD/lLavMi99V5YuAtTMYnyo8wKe949KY+kyAjmuduF5JgPICFMqXT4COay0qX/B9DP7FAsz4l+eYxYAp+dFJ8DuVTnFbyK1fpmIP3h2MqNlL5lzi9lUP6AfJ/AnxhPyPgmg5/+nYmQHmAt5ZdMrKt2o2n/aOaTgnz4pTAHjk3i0rv+9PTryg6m1PyL/wgNP4y2IwMBtcTUKgck5X3BaYMfcsm4Zj0rHzLbPqOhz54ZnKF/sW8oX4zt4e/+XewzzxWbJVnoQ/cCZ/WbbcMhec0ZJAWXbbYjzMb6EiBpzmYVX+/Tjh9c4ar3fWuLBWX+rqT8IfoB8np/KXuyN/LuCduf9LjMvkWfbCuM1GnX4wmblg2TULxff9yZzyAM932nzl2ha/9oVn+Mnt7qmGf1z+AB3bOpW/PM1qZUbLGJ42ZpmQZQULKkdrP0rnvr8zGOfKL5nr/5d/2fAAM7MULlL+sh+ls89lF1rID0rPi2fFibLs+TiJ6ceLmZwfpbPxRUFT/K2OjuhazhPx/zAIuF55Xtaj4ZiI1ztrc9lFP5jQcXP3+TDIk4kbrjvHrHhejvLVOQCu33yalmdyrzemf2t74Xtrbp3jYMJNt8ZDJLoyXgCfhgG/2m7yTpSiAP2Y/D8MAr7x6gu0PJP//IP35nQojxd/7xde0stq63JdvewZnNT+BuAHERpoug69JfX4vd54bq5V12EwCbk2HDPstOgnGS2vxvH0uSTX9vn+gDRJOby4QTdTC7yXyVYt38u8q/2CWT+gXEc3f24TyOv+17y83C0Kkn6iKUqT/mBEL4oxt1b525liqDT3M8Fm22NnHLHlOeyMI165sgrA7uGEC2t1dg+nbqg1D46HiNGEQ8OkncYkXr6qjs7Y6HQ47nYxogSEYP3ieaRhAPDOdpd+nMyOu3KQK2+/ue0yrUXKZNzorP1eEOdnrS0EQmje/eQhFy6t8UuNOh9sH0KaEsQpq57LKMkw0pRLtRqehC/XHT7uDujVGoz9CddXWxwEEWmaMYoSUIrdowl7oxg/iNg9mjCKEvwowZGCjuMQTibUs4S0XkcCnmnxbrdPJwpxpEHcaEIUMZYmDcdlZ+jTsC1UpujHCU+1mxwFEbYp8zzAthBCE2eKRikfQCmCNP9xLYN+ojFeWWn/XvEQwDYMxqliYBhsxDAKIlCKC22PvYNDEALTsngqijhvwG1pse7YXGnW+JJjIichDxWUA4sBSKW4pDLGQuIZBq2aiaElh5MQI8vQWuMKycbKCpnv00JjORZSaXQwQbfbbDWb7I5GMw8UQmMgGMcJ39nbo21YvHR+jT1/jGfZCKGxpx5Tpvl+QNELmKaX+/5k7vwGON/y2N/rId060raxxz5Dz8PUsG6ZvIRiMpzwdpByF4EHtErKG8ArZOxJg0tejeelph3ExHGCFAJpmnTW1sGrY0nJuc1NPnflKiJO6axvIC2L1ZrNru9jBRM2XBdzkitpoGfJ05v9Qy6s1c9M6Kr9gLwWqJTE5SpOAN39LrruIoE1w2D93CamlHwoDS4FEyaAjeZlMp5C8zyKCDj0JxjAF8m4jeRpFIEfECQpa2jaSrFed5FuDcu22ajXOTrsIaWk2z1ACEHvYJ/z5zY5yvKyPnbr9CYTVN1DDQesNzyuNPMI/y9eeZEffpyfNtWqcoGmCy7LxUW5B+AKyXs7PUwhaK92MMMQMRnjWBYGkBkGN7OMu0jawE0UHrAC1NB8CUXLMfnsaEiK4DkJq4AhBFmmOERiOw6GELRshygMUEpz7vwFsiRhfeMchpTYloVl21xtNhFTOZUQKEA2mrPA/Xynzc5gPLfqyzxgrh8AJx5Q7QHEWnGx1eQ4jOgFE1ZbbUSaMup1MbXCyjK6zRbXABOBVIpMGAxsBxPJwyTlnYMu7w+POWrUqQnBUc1lC42WEqkVx0lMOhrREgLbtNAqJYxCDMtif2cbrRQbF7YAnceUalos5ZySZ674Mg8o9wOq1jKA/9vr8UyrSS2OOT7sYQLPmhKpFEoKzvtDxo6NoRV9r0VsGGghCYGmFHxzbY1/fvEC1+KUrltnLUkY1WoIy8IRknoYsiklpspoozGlyWDkE4UB5y5sYZomWZqyt7PDw+EQgCsrK5QPsqIQ2vcnj1XHzKjaDyhPCPl++1rLw5YCp+7xgusiFGRao+KYzfGIOEtpRwFCCJpJhLJtVtIYQwpWTYtXmnWea7jUBNSyDN/JkyZh22jT5LptYQOmVoSGSb9/iFQZ/miElJLzly5jmiZpmqKyDMsw2B+N2Gq354zgWfYsxX5SWtoSg9wD/sco4CAMWbEtkGBL+IPDYxrjMbrhYAmBVJpMSkylqMch0jBxTRPLMlGASBVZptBxjIgikAaZYaDRTIBYZexECWGWEZs2chpzVJbRO9gHIbh4+QoXGg22Wi0utFoIwJRyIdKf5gFnNXvmOkJ+lM6yqAx4zTX5pNvjo16f9/0Jm7bJq66LU7Oxj8dopVBSEkuJoSFFIlA0BdS1RihNoBSTTNGPIsZpymQyZtf32dHwB90juho+HAz56UGXlmOzapq4aEzDYG3jHPs720gpOep1EYDSmu54jBCCFae2sOqtmk2rlp8AZcVPM4L4m+fPa2CuIfLuwSHnrl/Ev7PDr3RaOIaJheKH4wnDOOPvvvp5du9sc0VoMgQWgtC2aGUpmZQECDytMIVkkGb00pQfjSe0HIcszRgjSA1JEEX004xREvNbly/yMEup2TUumwb3LYc0iwGJ1hrLskiSBGEYGFKSZBmGlNw/OppLuk7rLRaGqrbeJOT5cvXcbLoOida8qTSJyvjzVPGc41Brehx+fJtnRB6ZXcBG0cxSTK2pCYEfRdyOYnpKcT/L+DRNuRcE3PV97kQx98IQSwiOs4wwS/lr6xscZ4oXbBviiDthSJbE2KadK2+a7G7n57shBFIIbMPIhRfzuf1ZgbCsfBE8zc1GnX1/MvOAwlWOgoi6a3IcTvh+rU4cBYS1Ot+wLTzyBMnVGqbC6CxDWRY6y9hOM/YzRRLE7KuMh5OQQZKyojSmoRmlKYdRhGMYvLSxxhXHYT+KOc5SNoCVLCEJA/bWOjx13OctLbi+ucFut8f65iaZUkghSJQCPX9XUChYXf3yAhe5AzDfD5i1kK5fnJWNG5OAvcGQC+0W6WiMRvOVep1v90f89sYqNcPAEYIMSLTGNy38LEM7Np8EET/oHrIdRmRKYRsGDdMkUgoTTcep0TAMXmy3uCw0HwxH7EQxn7MNXMvihufx9nDIy47DX/gBhiHYOH8ew7L48W6XF8+t89bDbZSel//DIOCG6z5WP0M8Ch9QpMQbrkMGqEnEN9OMTGmuTd1Pac2K43CkNQqRp7Cmyd1U8eZBl1sjHz9JcaSkbplEWmOiueY4PF13ybKMX9ro8NNgwoM0o6UV16XkLuCfbyOiFPtBD8MwMC0Lb2OduzKjGyVoINRqJnO1T3B13TsTz2B+ff18ruhhl36ikWmKAFZEymGQ8IJrIQArSLim8gl+tNHgK12fds2lRl75BWlKR0qEEPhaczlLGWWKy7ZFWHPY05oEiNIU17JIVMbfaDVIgStNjzhKWE8y4jCk2WzxUZLQNEwujhWDgz7Sdmh3OgyO+4x7PZ7b2OQyU4VEXvH1jwKaSYzf82GKTSiU/lvnniUJj/Kb4rIBjg7z5mNRHgrgWRR3g4RgPGFAPb9bNE0utFaYODafO+zxtD3NA6aKeabJcRzTsiwawCDL+JwUbEvJXa3ZsAz2khRTStI05bpjs26ZXLBtPClQWnPF8lCex1gpXkDwVhLT3dkHKZEiY8/3wXZwp3t5GbbBm34ssAkFQGIZPgAKgATMHtrALSSvkjH0auyjwTC4niUE/T5xkYO5Jh8EIetoLjgOCMGKbaMBqTVCQ5KlfNl1uDOeEAnBv7y8xV+OxtSkwBEC2zRwTRNDZSAlqRC0tMaTgkQrLD9iokF7DZQAGQSoch+wim0o4Ro6bn3m9sdYC98t9DarEwXkWeAHGNwgY9uwyLKMREAdjQlsGoJMKW46NkprHk5CbAmbrosA4iwjSTNqhiBRmt84t0ZdCHbimJv1GpnWpFqjpOQd0+LFMMU2BLcMiwd7ewgheKXhMU5TZq0VaaA8D3M4hJozp0zVCLOexpI9X8BsiqpwrhwuaJjEjAvrZBl1NI1poOlIgcrgu3HGGEAIDCGIVe72mdZEQtDTiijT1C2TliHppyl1KSHT2NKgaVn0DBuU4raGB1HEh8MRX/Dq3HQd/rh/xPqVizOZxGjIubpDrbO6XPklPQ3Ig3ixzQt8weyG2zSnHaESjZOYhpW78s8weA7FdRQpIIVgYkjeRvCyUNjkKfN/0/k6tQ2DiVKsGAYXTIOWY2EIST8M2UOToTkWgh6a7TjFCgM2/DFvafgzJfCmq+0Imae897c5f/USAOcvnufe0RC/dwjAw8Fg8aqdRVzD3PV4FZtQBUiMk5gNy8ZIYiwgAn6G5EcYfEye4v440QxMkz9VAj1NQiTwP4XgP01C/jhKSYBhkrAXhPSCCUoIPAGbtRq3bJP3U0UDjakz/o8h0WmKRvPFAsqhFWZ7BaPV5uDeQ9xwwu7DXVzbQUk5k3Xu3nBJT6PwgNW1jcXL3ZkHlFbes2wOk5i/apncRHEDRXF/c4jARaNME5mmqKnFQ6X4+zWLoYZjDftaEwDfGseESqF07h65EQRPKcVNFBkageQgU/wCii+VM3oxFWva0OzbDrRaBHGEbDSBacpbaZBU0+CjIOLK6JSb4ZkHlAYXRngXSQPNB0hSICXvD7xp2Kg05WWRC/tvg/w4+vej8QyG06zZ/P7BEf/Ys/nvYcJavc4ky2hlms/GE1SS8RcYdBEMp0H1B0g84N+N8/m+p3Llv6ozAOqWjRoOcZ0aYuwvV6hEZXzQ5689NQfjq9IMH1DUAGqq8J9h8HKaT1TYVU4n+YkWcxP+ZqkZ8WnvmHXH5NvC5O+4FrfGExIhiLUiUxk/RjAG3kPyHpKfQ9Gq2XzLD/lHXs7pi2TEWvP9qVX3/Amy1WacxOhmi4lde6TyUMIHnQEAW8AHFEYoO1MxpeIEcFVm5kfJXIVlWDZfI0NLSUtK/nA4QQDHSvPQzz+/hOLL5CfMs75PwzE5FoK+ypByvlFV7OtHtbyqPY1V15mdAKcaoKp8QRPggmnl3dfKoHESz9Xbf4SYq8K+Rsb3MBDAQMDt8ZiRgO+EKQ3HxCb3AICO1tRNg1828gRLSkkTwRso4qkhCshM9bq+8Nzip+GYbDbqNBxzhg9aBrstj5OweD9f0G6ah8DRKYCE8phlq/M9DP40yWhKyR+tNGg6Jg3LJiGPFR2t+Q/jmBXEbNWbCL6L5LtI3kBx7uql2b1ftZ4vY4KW9TQKY1X/X8YmyH6c0I8T/CidaxuNk5hvh/Oo0eKnrPQwnGdYbT35UcpInWycA3/CK2nMXw9O8AgZkGYZaZbBNOH6Ogq04uDeQ35leudXrec3G/XZ78JLPMueuxwtFrdYoAKbUPyIG66rq/fsZYhpUVPDfF1d1NyQZ11v9g9n3/nW9asA/Oate/nz6xe5uu4xGqd89v5tJHks+ScbHQD+0A/5By2X/zgM6AcT/tXWCTD7T46H/HAyfwV+Fj6g3NMAZriEYkx5DgDxjVdf0I/C3QNz9/rl/xdUrcN/O0z41zVrDvsvyK/c3xgFmFKQKo0pBd/25qP6Pzwe8/uOyS/aNd4xHo0OfRS24eq6tzCm6BGYN8J0Vk+XqVxb68trs8l+/doNkvAIgAfDkGA0AOBumEKYIvyQ32icGOeN1QbH8ckVdaAG7HgeW+MxDQ1BGHMkBden2+2b0y3wz4KYP9nt0Ww0ENfW5gSvUhU08Zq3SqAGoODTUcio5/PZYMBv/fznSWnw3v0HXLJELu/vvPicrpbEwCzNLLrEnesX+bWtNe7sngSQAnracS1qtj2rsL5GxsWay7tbbf789v7sEsNCzub9ggn/K4i5Pwp47eL63Piv65T/miqeWVvh3Z0enw0GvPylZxmOU3792g36x/dnRg1GA9xme+7zrYc7c8DKuQ5xBXa3+MJE5UtFbb3qOtzZPT4BLgfJqbj9izWXfxOGJB/7eJbNJImpFwKUeN0fBfzTSxsMJgFvl8Z/V5h4FhzcewhWbbbyb6w2+P5PfwJMUevjKJ9vXEp4KpefhQ4zqjRF5LK3RWafOcELFGdqofxZuP3tMMDmJHJXd3H5SPrf+tF7HPIYUkBrZpD9ZSjSJbTsUqTACZzkOI9RWxfKz9XVZ1DZ9cpCXG7lQakfTOgnmrdZjEEF9eOEjluf2/tzfB/zPYc5Kul6YoDHqK2fBLdfTkDKeD+AB8Ncgd/96mtngp8hR3kWx9c722entafRAvS/9N7AvAc8oraee1XmEeRZ+R1dcXNbRoAXXjHr0C6Zr8jWGo4588AC83sagvW0/y3oUNq2ix5QUuCRdMqLC9+bunSRJRbGLDK0RwlZNn4hx1EQ5d5Qylqr2eGytLdK1fcGlr/3UhEGpmdtWIoNZeWXrGCrlqfJy1br/igA1yaMFwWtvvRQUH7W+1xpugtxxY/SM9HiZarGrTMNsFBbL0mYztoOxf4vFywf9QfcH/tAeyGWlKs6AG+1M3dXeaVStZa36BMjRKa0gBApT1itrWf0iLc3AHZH/iz4lavHcj7+1r0HAHN3+cVKPokyxZYpL9hpnlQ9EmcdoUfV1qcqfwqev1ylFXR/FPC7X32NX752lb9MT47XIlAuK2nL/E+LIVXXb9VsdkeLrbNCr/K2NKvWr0LWC2p5Jv2jYOlLS1UwQjFHsTIf9fN64Ve/8Ff4wSf3Z+Oe77T5qD+Y29fLYC/lqu80AMRMzqnyy76zrK8gC6s+qrYejqdNk3K+wOLeK1v3/ijgre1d+sGE1y6u8/bHHy94TMe2Zu/4FcJVqeyB5fp+Wafn097xqQ2esvKFjEv7AVXGBe5/OE659f7thXq8/I5BQeV+QfXv0+r5+2OfK15jjveHQcDrN585kan03sGj+gJlmaryFOP/HwbbnLVwEYbfAAAAAElFTkSuQmCC',
+    'BRICK_3D.PNG': 'data:image/png;base64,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',
+    'CONSOLE_1B.PNG': 'data:image/png;base64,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',
+    'CRATE_1C.PNG': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAABKlJREFUeJztmkFo21YYx/82yUKD8YaVWNjB9UrUsJpljGWweWUJO2TpICPsMjbCLoN1G/S0027bbT31FLZbLqWwy8glEEbHRluGW2gLq0YKi0zqlHrIWGJ4IiHZITvYUiT5WU9+0bNsJb+LrKen932f/N7T0/f+sZ9u/nKIFvJTFSS0nW0IZ88Ry7yOJLzu4YWX/7FvV28cbpVuczPe78TDdiBMdE1D3OyquryJ88VZ6JoWslt8IMWXEgTE7WPj3vpaGL71DHd8jh4AAKiqSAlCj93qIa74UoKAIetkuhCKT72CFJ+uaSd7EgSAIf3ZU88Kf/66AQDIjuc7V8qKQFU9OvYat/2saF2iDemh1EQOXg8hO54HsiJ9bjCvhzWHMNqn9gAz+EF7PaYEAbQ/FwDiqYmcd0thdOmAoP65wNFboCOt8TSIr0dqD6iqPh5AVQUGdAhQyYrR7gFUqurpOiDuZ6KIMvS3wADjJ8kS6SHQKStlhz4J2vj0tXVmZ3iy+nDR4dvqw0UAzR5AXQhx9SxkaD3AqFei/QBoc0BiLN/dEDC7Vj/C4lvke4AfqD3A/Kqy020On1f+n9TudE501Nkqebfhawi4Z1KWxZN5T9ALL3e7tIDd0PMBaObOHJkWd/bF65PZTzKFZtcPhKyQH7tWRkiXN/HG5S9wb33NcaPpxMbdO9TGJGkSilJ2HM8D0NH9x1TXdu/ecRzddjvF5/gWIO4LUJyQpMkjJ1zBK0oZW/UqpFde9Rc1Z7uk+Jw5waralj6WLi1AqlehKGV888fHAIBa4i+kjSnIsgyxOIJ5zAAA5jEDtbSP+eIMbi78YznJgt1upyBJR/vDaYMQX2z5s88PybWPSE3krNn2mfQjxOII0sYUYg8W8ei579rqi8URqKV9AMCE8hHzxGe3a8fPzrK2s021u/PbBmLvvfn2oVGvECskxvIw6hXHEQBevLELAHiyPAoA2P2wjMJSBk+WR2HUK3j553Hruv3+Tm17QbLvLuvkvx9iLPoAde4aAEC89RW0nW08Sn6PwlLGOhfOnoM6dw1D1z9oaysS+oDk1/cBAI2rrxPPBwnmpbA5xjudS1carE33jGPpAw4ODqzfaWOq7bqykgzGy4AIVB+QNqbwfOmdwJ3kDTd9gLKShFbTj+sff4LSB8iyjDO46CgrLGXQeByAk5wIXB+wN/f7sRzqF5j0AbsX9ObCZ2WzWZAVsVfax143X29B0mt9wC7KzcZb3Uq60oAst4ydBH1AYSkDAFZZLbENraZjtI82ULnrA9zvfvOh9BPc9AFpY9hR1rgqtM679pErHPUBw5BlGXvaS8f3khOc9QEN/0b6GVZ9gCzLQbsSCka9wqYPOHPrIr3SAPA3hk/1AZHeGqPtDmfwH5s+4PZbswCmMftvf+gFWPUBibE8ew8YhInwVB/ASx+QfPc+tJqO1cfvs3sXMKf6AEaY9AG4nkPhkzWIL8z6MhI5fQAAJAF0s58QOX1AEs1U84nVB3yJmbayE6UP+GHygWXccmIA9QHObwHCvoB0aaFt351mnLpP7wMudgnxda0PsBPUPn1Ydpn1ASRIe/Vee/j9og/4HwvnjGQMGRFcAAAAAElFTkSuQmCC',
+    'CRATE_1D.PNG': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAtpJREFUeJztmr9v00AUx7+JwpbJTmXhKFio7oJUhFiAAVZA6n/AhsSPP4O/JBsj6hIpAwgkOrRdugR1SaoqqTCyFHvKxhCG1knuOPtdrDqO7fdZTknO995z3p197761L1+/zXHD4MqHimByCfPefeV3Sa2KpGuyIsn/2qfu5/nw+Gdmxredet4O5EkYBKhHqRoOzrH37AXCIMjZrWxQxWeYJuqrc+O0d5iHbxtDjk/IAACA58MwzQ27tUGk+AzTRGPxYf9BLj5tClV8YRBUexEEgEb4+yqxw6/vfQCAvePEd7ItwPOX7aaR7dvW4idqSjeMdgdJN8HecQDboteG6Pe81pCU9skMiIIv2uPRME1Qfy4A1I12J3mkPFL6liD/XGD5FIjlZj4V8fFIZoDna9wAzwcKOgVIbKvcGUDi+fweUNdZKMoM/RQoMDpFllJPgbiq1Cr0IrjC28e91M5kSffsQPCte3YA4DoDyBehTD3LGSoDZtNxuW8AtQY0W856UyBKrW0kjW+lzwAdyAyIdlWrrFvDz6r+rxp3v2MJfYbHyWNoTQF5JU3z8hRdc9svXvK4VMAydD0A17UzodIiV1+Stsw6xRTKrg6KqpCO3UVFKByc48n7jzjtHQoXRk70T47IwVx3F6PRhdDuAQix/mZqbbsnR0Ir242LT9gLKM8FCCdcd3fphBT8aHSB4dSD+/CRXtQZ21XFJ+4FFOcC7quXgjEd43K/NGRiVxFf7c27D3N17yVGu6M88dU54Q0ml6kXvqztTn70UXv99Pl8Nh0rOzRbDmbTsdDGsdov7vq4sZNQ2Ze/i/NfhxrrA1gfUF1YH8D6ANYHsD6g0osgwPoA1gewPoD1ARQFPh1mfQAF6wMqrg+YTcfV1gf8wR3WB5R6ClCnw3fxt9r6gGbLqXYGlP50mPUBBKXPAB1YH6BjiPUBrA9gfUCi8YUTrA9gfcB/17I+YMv1Af8Aa9wZeCABqLkAAAAASUVORK5CYII=',
+    'TECH_1C.PNG': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAwxJREFUeJztWz1v2zAQfRIEGHCyyOrgKI2LovaaplProd4DdGnRLXOQv9Ff0q1/xIvRrWmBLi5QREXVBMhJiy0gUzoEJCiZor4cCaL8Fpp8PIr3dDzalGUAuEeHYZ2dXxQ2CogwcBxelrEpYrstyK5tnH742OkIMJueQNPYCdD0BJpGtgD+TQ3TaA5qAfwbXHpLrUWwVFtRD2scuK8AAHc1b1l1wQqI0ll/JVQU/VqMzAgAgDtnVNd8akeuXaBHnrLeZuQSQIyAHnn456+0EaHU94ADd3/b82gMSgFka1+3fKAUQBXmughROAJYe6dzQI+8bkQAoH8eyBRAl1BnCIgwODzi9VIR0FYERHj97j2Cv394W6fOA8bHJ1gu5rG2TgjAfvCJd55BWwG40xmnz1oKEBBhfHwSPwYXEp8I7QRgie7X92/c+WTiE6GVAMzZ5WLOnZclPhExAZSnQy2A6CwP/5Q7zxATgKnWVojO5n3splUElAEXoIvOA5IkWPcT26axIUDXIoELwO58pyOg7btAGexyQNMTaBrWZDqr9YLLxRyT6YyXMi6vbbJ/Gq8a10DH/yW2WwLj8QtE0Rq+fw3XHaLf30MUrXkHVteVt2zH5g2HR085EUVrXteZT10C/f5eGqUV3/kcYAIParjuMLWTzrwJgCeJNOjM7yKAfVApqDPPBVApqDO/2wUAxL4ZySDyIYVKvm32PAmqIPK2Yyv5ttmbIYWxbSKpkO68yRRx3SFCCjcU0p03mSK+fw3bsblCbN3ozluMFDuzkGFrR2fe+PT5S+aJEHm/4YyeS9tUpQwqm8eCav7G2fmFUoBtvN9Xdow87xhm9cn1D5G0ZwFVnQ+IKo2R5wXLKs4DgCl2mkxnMTGSxkk+CRkvjlHUPumAzL7q/PkbI8GPn/iqmFxRfuNV2RLjiw7IeNH5MuMHRA8RwOHfqEOmAC8NzS2OL42kgvYDx8lOgmVRNfE91viibUAE4/TN2/vV7ZW04/6TZ1jdXsXKNCT7XXpLvBxNYqUIkVNBdv1kW5X5/wcZU9/XT9a94wAAAABJRU5ErkJggg==',
+    'TECH_4E.PNG': 'data:image/png;base64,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',
+};
+
 const wallTextures = {};
 for (let i = 1; i <= 10; i++) {
     wallTextures[i] = new Image();
 }
 
-wallTextures[1].src = TEXTURE_PATH + 'BRICK_1A.PNG';
-wallTextures[2].src = TEXTURE_PATH + 'BRICK_2A.PNG';
-wallTextures[3].src = TEXTURE_PATH + 'TECH_1C.PNG';
-wallTextures[4].src = TEXTURE_PATH + 'CRATE_1D.PNG';
-wallTextures[5].src = TEXTURE_PATH + 'CONSOLE_1B.PNG';
-wallTextures[6].src = TEXTURE_PATH + 'BRICK_1B.PNG';
-wallTextures[7].src = TEXTURE_PATH + 'BRICK_2B.PNG';
-wallTextures[8].src = TEXTURE_PATH + 'CRATE_1C.PNG';
-wallTextures[9].src = TEXTURE_PATH + 'TECH_4E.PNG';
-wallTextures[10].src = TEXTURE_PATH + 'BRICK_3D.PNG';
+queueDoomImage(wallTextures[1], TEXTURE_PATH + 'BRICK_1A.PNG');
+queueDoomImage(wallTextures[2], TEXTURE_PATH + 'BRICK_2A.PNG');
+queueDoomImage(wallTextures[3], TEXTURE_PATH + 'TECH_1C.PNG');
+queueDoomImage(wallTextures[4], TEXTURE_PATH + 'CRATE_1D.PNG');
+queueDoomImage(wallTextures[5], TEXTURE_PATH + 'CONSOLE_1B.PNG');
+queueDoomImage(wallTextures[6], TEXTURE_PATH + 'BRICK_1B.PNG');
+queueDoomImage(wallTextures[7], TEXTURE_PATH + 'BRICK_2B.PNG');
+queueDoomImage(wallTextures[8], TEXTURE_PATH + 'CRATE_1C.PNG');
+queueDoomImage(wallTextures[9], TEXTURE_PATH + 'TECH_4E.PNG');
+queueDoomImage(wallTextures[10], TEXTURE_PATH + 'BRICK_3D.PNG');
 
 const decalImg = new Image();
-decalImg.src = 'resorse/images/textures/walls/hole1.png';
+queueDoomImage(decalImg, 'resorse/images/textures/walls/hole1.PNG');
 
 const weaponFrames = [];
 const frameNames = [
@@ -762,7 +801,7 @@ const faceFileNames = [
 
 faceFileNames.forEach(name => {
     let img = new Image();
-    img.src = 'resorse/images/textures/guyanim/' + name; 
+    queueDoomImage(img, 'resorse/images/textures/guyanim/' + name);
     faceFrames[name] = img;
 });
 
@@ -775,14 +814,14 @@ const monsterFrameNames = [
 
 monsterFrameNames.forEach(name => {
     let img = new Image();
-    img.src = 'resorse/images/textures/monster/' + name;
+    queueDoomImage(img, 'resorse/images/textures/monster/' + name);
     monsterFrames.push(img);
 });
 
 for (let i = 0; i < 13; i++) {
     let img = new Image();
     let fileName = frameNames[i]; 
-    img.src = 'resorse/images/textures/pistol/' + fileName; 
+    queueDoomImage(img, 'resorse/images/textures/pistol/' + fileName);
     weaponFrames.push(img);
 }
 
@@ -790,7 +829,7 @@ const knifeFrames = [];
 const knifeFrameNames = ['KNFSA0.png', 'KNFSB0.png', 'KNFSC0.png', 'KNFSD0.png', 'KNFSE0.png', 'KNFSF0.png'];
 knifeFrameNames.forEach(name => {
     let img = new Image();
-    img.src = 'resorse/images/textures/hend/' + name;
+    queueDoomImage(img, 'resorse/images/textures/hend/' + name);
     knifeFrames.push(img);
 });
 
@@ -798,7 +837,7 @@ const knifeSwingFrames = [];
 const knifeSwingFrameNames = ['KNFSA0.png', 'KNFLB0.png', 'KNFLC0.png', 'KNFLD0.png', 'KNFLE0.png', 'KNFLC0.png'];
 knifeSwingFrameNames.forEach(name => {
     let img = new Image();
-    img.src = 'resorse/images/textures/hend/' + name;
+    queueDoomImage(img, 'resorse/images/textures/hend/' + name);
     knifeSwingFrames.push(img);
 });
 
@@ -806,17 +845,17 @@ const hudWeapons = {
     pistols: new Image(),
     knife: new Image()
 };
-hudWeapons.pistols.src = 'resorse/images/textures/pistol/BLAPB0.png'; 
-hudWeapons.knife.src = 'resorse/images/textures/hend/KNFPA0.png';
+queueDoomImage(hudWeapons.pistols, 'resorse/images/textures/pistol/BLAPB0.png');
+queueDoomImage(hudWeapons.knife, 'resorse/images/textures/hend/KNFPA0.png');
 
 const itemSprites = {
     medkit: new Image(),
     ammo: new Image(),
     time: new Image() 
 };
-itemSprites.medkit.src = 'resorse/images/textures/items/med.png';
-itemSprites.ammo.src = 'resorse/images/textures/items/bulets.png';
-itemSprites.time.src = 'resorse/images/textures/items/tms.png';
+queueDoomImage(itemSprites.medkit, 'resorse/images/textures/items/med.png');
+queueDoomImage(itemSprites.ammo, 'resorse/images/textures/items/bulets.png');
+queueDoomImage(itemSprites.time, 'resorse/images/textures/items/tms.png');
 
 
 /* --- WINDOW CONTROLS (DUUM & MANUAL) --- */
@@ -896,6 +935,8 @@ function openDoomEasterEgg() {
     win.style.display = 'flex';
     if (typeof bringWindowToFront === 'function') bringWindowToFront(win);
 
+    if (!doomAudio.initialized) doomAudio.init();
+    loadDoomAssets();
     doomAudio.startMusic();
 
     const splash = document.getElementById('doom-splash');
@@ -943,22 +984,188 @@ function closeDoomEasterEgg(e) {
     }
     doomAudio.stopMusic();
     doomInterval = false;
+    if (doomGameAbort) {
+        doomGameAbort.abort();
+        doomGameAbort = null;
+    }
 }
 
 /* --- MAIN GAME LOOP --- */
 function startDoomGame() {
     const canvas = document.getElementById('doomCanvas');
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    if (doomGameAbort) doomGameAbort.abort();
+    doomGameAbort = new AbortController();
+    const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
     ctx.imageSmoothingEnabled = false; 
+    let currentCanvasFont = '';
+    function setCanvasFont(font) {
+        if (font !== currentCanvasFont) {
+            ctx.font = font;
+            currentCanvasFont = font;
+        }
+    }
 
     const screenWidth = 720;
     const screenHeight = 460;
     const viewportHeight = 350;
+    const miniCanvas = document.getElementById('minimapCanvas');
+    const mCtx = miniCanvas ? miniCanvas.getContext('2d') : null;
+    let miniBgCanvas = null, miniBgTileSize = -1;
+
+    /* The map grid never changes, so its tiles are painted once into a cache. */
+    function getMiniBg(tileSize) {
+        if (miniBgCanvas && miniBgTileSize === tileSize) return miniBgCanvas;
+        const bg = document.createElement('canvas');
+        bg.width = 180;
+        bg.height = 180;
+        const bctx = bg.getContext('2d');
+        bctx.fillStyle = '#444';
+        for (let y = 0; y < map.length; y++) {
+            for (let x = 0; x < map[0].length; x++) {
+                if (map[y][x] > 0) bctx.fillRect(x * tileSize, y * tileSize, tileSize, tileSize);
+            }
+        }
+        miniBgCanvas = bg;
+        miniBgTileSize = tileSize;
+        return bg;
+    }
     
     const fov = Math.PI / 3;
     const halfFov = fov / 2;
     const zBuffer = new Array(screenWidth);
+    /* Wall pass scratch buffers are reused every frame instead of being
+       reallocated, which removes GC churn on slow machines. */
+    const colWallHeight = new Int32Array(screenWidth);
+    const colDrawStart = new Int32Array(screenWidth);
+    const colEffLight = new Float32Array(screenWidth);
+    const colBaseHit = new Float32Array(screenWidth);
+    const colFallback = new Uint8Array(screenWidth);
+    const colFallbackTex = new Array(screenWidth);
+    const colFallbackTexX = new Int32Array(screenWidth);
+    const colMapX = new Int32Array(screenWidth);
+    const colMapY = new Int32Array(screenWidth);
+    const colSide = new Int8Array(screenWidth);
+    const colDir = new Int8Array(screenWidth);
+    /* The lens offset only depends on the column, so the atan() is computed once. */
+    const rayOffsets = new Float32Array(screenWidth);
+    {
+        const planeLen = Math.tan(halfFov);
+        for (let rx = 0; rx < screenWidth; rx++) {
+            rayOffsets[rx] = Math.atan((2 * rx / screenWidth - 1) * planeLen);
+        }
+    }
+
+    /* Floor, ceiling and walls are assembled in one pixel buffer and presented
+       with a single putImageData. This avoids hundreds of one-pixel drawImage
+       calls per frame, which dominate rendering time on slow CPUs. */
+    const floorBufferWidth = screenWidth >> 2;
+    const sceneImageData = ctx.createImageData(screenWidth, viewportHeight);
+    const scenePixels = new Uint32Array(sceneImageData.data.buffer);
+    const texturePixelCache = new Map();
+    const wallRowLutCache = new Map();
+    const wallFallbackImages = new Map();
+    /* Under file:// Chrome taints canvases drawn from <img>, so the same
+       textures are read from embedded data: URLs instead. */
+
+    /* Textures are 64x64, so the source row of every destination row only depends
+       on the wall height; caching that mapping removes a float multiply per pixel. */
+    let lastWallHeight = -1, lastWallTexHeight = -1, lastWallLut = null;
+    function getWallRowLut(wallHeight, texHeight) {
+        if (wallHeight === lastWallHeight && texHeight === lastWallTexHeight) return lastWallLut;
+        let lut = wallRowLutCache.get(wallHeight);
+        if (lut && texHeight === 64) {
+            lastWallHeight = wallHeight; lastWallTexHeight = texHeight; lastWallLut = lut;
+            return lut;
+        }
+        lut = new Int32Array(wallHeight);
+        const scale = texHeight / wallHeight;
+        for (let k = 0; k < wallHeight; k++) {
+            let sy = Math.ceil((k + 0.5) * scale) - 1;
+            if (sy < 0) sy = 0;
+            else if (sy >= texHeight) sy = texHeight - 1;
+            lut[k] = sy << 6;
+        }
+        wallRowLutCache.set(wallHeight, lut);
+        lastWallHeight = wallHeight; lastWallTexHeight = texHeight; lastWallLut = lut;
+        return lut;
+    }
+
+    function getWallTexturePixels(image) {
+        let entry = texturePixelCache.get(image);
+        if (entry) return entry;
+        if (!image.complete || !image.naturalWidth) return null;
+        entry = readTexturePixels(image);
+        if (!entry) {
+            /* file:// taints canvases drawn from <img>, so the same texture is
+               re-read from an embedded data: URL, which stays same-origin. */
+            const name = (image.src || '').split('/').pop();
+            const fallback = getWallFallbackImage(name);
+            if (fallback && fallback.complete && fallback.naturalWidth) {
+                entry = readTexturePixels(fallback);
+            }
+            if (!entry) return null;
+        }
+        texturePixelCache.set(image, entry);
+        return entry;
+    }
+
+    function readTexturePixels(source) {
+        const w = source.naturalWidth;
+        const h = source.naturalHeight;
+        const scratch = document.createElement('canvas');
+        scratch.width = w;
+        scratch.height = h;
+        const scratchCtx = scratch.getContext('2d', { willReadFrequently: true });
+        scratchCtx.drawImage(source, 0, 0);
+        try {
+            return {
+                data: new Uint32Array(scratchCtx.getImageData(0, 0, w, h).data.buffer),
+                w: w,
+                h: h
+            };
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function getWallFallbackImage(name) {
+        let img = wallFallbackImages.get(name);
+        if (!img) {
+            const url = WALL_TEXTURE_DATA_URLS[name];
+            if (!url) return null;
+            img = new Image();
+            img.src = url;
+            wallFallbackImages.set(name, img);
+        }
+        return img;
+    }
+
+    /* Draw a sprite (constant height) through the z-buffer. One draw call per
+       horizontal run sharing the same source texel, instead of one per pixel. */
+    function drawSpriteColumns(buffer, srcWidth, srcHeight, fromX, toX, spriteX, spriteWidth, drawY, drawHeight, dist) {
+        let runStart = -1;
+        let runTex = -1;
+        for (let sx = fromX; sx < toX; sx++) {
+            let texX = Math.floor(((sx - spriteX) / spriteWidth) * srcWidth);
+            if (texX < 0) texX = 0;
+            if (texX >= srcWidth) texX = srcWidth - 1;
+            if (zBuffer[sx] > dist && texX === runTex) continue;
+            if (runStart >= 0) {
+                ctx.drawImage(buffer, runTex, 0, 1, srcHeight, runStart, drawY, sx - runStart, drawHeight);
+            }
+            if (zBuffer[sx] > dist) {
+                runStart = sx;
+                runTex = texX;
+            } else {
+                runStart = -1;
+                runTex = -1;
+            }
+        }
+        if (runStart >= 0) {
+            ctx.drawImage(buffer, runTex, 0, 1, srcHeight, runStart, drawY, toX - runStart, drawHeight);
+        }
+    }
 
     const MAX_LIGHT_DIST = 9;
     const MIN_BRIGHTNESS = 0.01;
@@ -969,7 +1176,7 @@ function startDoomGame() {
     window.addEventListener('keydown', (e) => {
         if (e.code === 'KeyM') showMinimap = !showMinimap;
         if (e.code === 'KeyN') showAllMonsters = !showAllMonsters;
-    });
+    }, { signal: doomGameAbort.signal });
 
     const map = [ 
         [1,1,10,1,6,1,1,1,1,1,10,1,1,1,1,1,1,1,1,10,1,6,1,1],
@@ -998,16 +1205,15 @@ function startDoomGame() {
         [1,1,10,1,6,1,1,1,1,1,10,1,1,1,1,1,1,1,1,10,1,1,1,1]
     ];
 
-    function getRandomFloorTile() {
-        let emptyTiles = [];
-        for (let y = 0; y < map.length; y++) {
-            for (let x = 0; x < map[0].length; x++) {
-                if (map[y][x] === 0) {
-                    emptyTiles.push({ x: x + 0.5, y: y + 0.5 });
-                }
-            }
+    const floorTiles = [];
+    for (let y = 0; y < map.length; y++) {
+        for (let x = 0; x < map[0].length; x++) {
+            if (map[y][x] === 0) floorTiles.push({ x: x + 0.5, y: y + 0.5 });
         }
-        return emptyTiles[Math.floor(Math.random() * emptyTiles.length)];
+    }
+
+    function getRandomFloorTile() {
+        return floorTiles[Math.floor(Math.random() * floorTiles.length)] || { x: 1.5, y: 1.5 };
     }
 
     function calculateDistanceMap(targetX, targetY) {
@@ -1020,27 +1226,28 @@ function startDoomGame() {
         
         if (startY < 0 || startY >= rows || startX < 0 || startX >= cols) return dist;
 
-        let queue = [{x: startX, y: startY}];
+        let queue = new Int32Array(rows * cols);
+        let head = 0, tail = 0;
+        queue[tail++] = startY * cols + startX;
         dist[startY][startX] = 0;
 
-        let dx = [0, 0, -1, 1];
-        let dy = [-1, 1, 0, 0];
+        while (head < tail) {
+            let cellIdx = queue[head++];
+            let cy = (cellIdx / cols) | 0;
+            let cx = cellIdx - cy * cols;
+            let d = dist[cy][cx];
 
-        while(queue.length > 0) {
-            let curr = queue.shift();
-            let d = dist[curr.y][curr.x];
-
-            for(let i = 0; i < 4; i++) {
-                let nx = curr.x + dx[i];
-                let ny = curr.y + dy[i];
-
-                if(ny >= 0 && ny < rows && nx >= 0 && nx < cols) {
-                    let cell = map[ny][nx];
-                    if ((cell === 0 ) && dist[ny][nx] === -1) {
-                        dist[ny][nx] = d + 1;
-                        queue.push({x: nx, y: ny});
-                    }
-                }
+            if (cx + 1 < cols && map[cy][cx + 1] === 0 && dist[cy][cx + 1] === -1) {
+                dist[cy][cx + 1] = d + 1; queue[tail++] = cellIdx + 1;
+            }
+            if (cx > 0 && map[cy][cx - 1] === 0 && dist[cy][cx - 1] === -1) {
+                dist[cy][cx - 1] = d + 1; queue[tail++] = cellIdx - 1;
+            }
+            if (cy + 1 < rows && map[cy + 1][cx] === 0 && dist[cy + 1][cx] === -1) {
+                dist[cy + 1][cx] = d + 1; queue[tail++] = cellIdx + cols;
+            }
+            if (cy > 0 && map[cy - 1][cx] === 0 && dist[cy - 1][cx] === -1) {
+                dist[cy - 1][cx] = d + 1; queue[tail++] = cellIdx - cols;
             }
         }
         return dist;
@@ -1049,7 +1256,7 @@ function startDoomGame() {
     function hasLineOfSight(x0, y0, x1, y1) {
         let dx = x1 - x0;
         let dy = y1 - y0;
-        let dist = Math.hypot(dx, dy);
+        let dist = Math.sqrt((dx) * (dx) + (dy) * (dy));
         let steps = Math.ceil(dist / 0.2);
         for (let i = 1; i < steps; i++) {
             let t = i / steps;
@@ -1075,6 +1282,7 @@ function startDoomGame() {
 
     const DEATH_DELAY_FRAMES = 150;
     const ENEMY_COUNT = 22;
+    const MAX_DECALS = 96;
 
     function resetDoomState() {
         player = {
@@ -1109,7 +1317,7 @@ function startDoomGame() {
             let tile, dist = 0;
             do {
                 tile = getRandomFloorTile();
-                dist = Math.hypot(tile.x - player.x, tile.y - player.y);
+                dist = Math.sqrt((tile.x - player.x) * (tile.x - player.x) + (tile.y - player.y) * (tile.y - player.y));
             } while (dist < 5);
 
             enemies.push({
@@ -1164,14 +1372,23 @@ function startDoomGame() {
                 e.preventDefault();
             }
         }
-    });
+    }, { signal: doomGameAbort.signal });
 
     window.addEventListener('keyup', (e) => {
         let code = e.code === 'Space' ? 'Space' : e.code;
         if (keys.hasOwnProperty(code)) {
             keys[code] = false;
         }
-    });
+    }, { signal: doomGameAbort.signal });
+
+    const resetHeldKeys = () => {
+        for (let code in keys) keys[code] = false;
+        doomAudio.stopSteps();
+    };
+    window.addEventListener('blur', resetHeldKeys, { signal: doomGameAbort.signal });
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) resetHeldKeys();
+    }, { signal: doomGameAbort.signal });
 
     if (doomInterval) clearInterval(doomInterval);
 
@@ -1228,6 +1445,8 @@ function startDoomGame() {
             if (playerInvulnTimer > 0) playerInvulnTimer--;
             if (hpFlashTimer > 0) hpFlashTimer--;
             if (ammoFlashTimer > 0) ammoFlashTimer--;
+            if (damageFlash > 0) damageFlash--;
+            if (screenShake > 0) screenShake--;
 
             if (!isDead) {
                 player.timeLeft -= TIME_STEP / 1000;
@@ -1244,6 +1463,9 @@ function startDoomGame() {
             
             for (let i = 0; i < decals.length; i++) {
                 if (decals[i].life > 0) decals[i].life--;
+            }
+            if (decals.length > MAX_DECALS) {
+                decals.splice(0, decals.length - MAX_DECALS);
             }
             
             itemSpawnTimer++;
@@ -1312,7 +1534,7 @@ function startDoomGame() {
                 let isMoving = (moveForward !== 0 || moveStrafe !== 0);
 
                 if (isMoving) {
-                    let len = Math.hypot(moveForward, moveStrafe);
+                    let len = Math.sqrt((moveForward) * (moveForward) + (moveStrafe) * (moveStrafe));
                     moveForward /= len;
                     moveStrafe /= len;
 
@@ -1340,7 +1562,7 @@ function startDoomGame() {
 
                 if (canX) {
                     for (let en of enemies) {
-                        if (en.state === 'alive' && Math.hypot(targetX - en.x, player.y - en.y) < 0.2) { canX = false; break; }
+                        if (en.state === 'alive' && Math.sqrt((targetX - en.x) * (targetX - en.x) + (player.y - en.y) * (player.y - en.y)) < 0.2) { canX = false; break; }
                     }
                 }
                 if (canX) player.x = targetX;
@@ -1352,7 +1574,7 @@ function startDoomGame() {
 
                 if (canY) {
                     for (let en of enemies) {
-                        if (en.state === 'alive' && Math.hypot(player.x - en.x, targetY - en.y) < 0.2) { canY = false; break; }
+                        if (en.state === 'alive' && Math.sqrt((player.x - en.x) * (player.x - en.x) + (targetY - en.y) * (targetY - en.y)) < 0.2) { canY = false; break; }
                     }
                 }
                 if (canY) player.y = targetY;
@@ -1366,7 +1588,7 @@ function startDoomGame() {
                         let r1 = e1.isBoss ? 0.8 : 0.45;
                         let r2 = e2.isBoss ? 0.8 : 0.45;
                         let minDist = (r1 + r2) / 2;
-                        let distBetween = Math.hypot(e1.x - e2.x, e1.y - e2.y);
+                        let distBetween = Math.sqrt((e1.x - e2.x) * (e1.x - e2.x) + (e1.y - e2.y) * (e1.y - e2.y));
                         
                         if (distBetween < minDist && distBetween > 0.001) {
                             let push = (minDist - distBetween) * 0.15;
@@ -1393,13 +1615,14 @@ function startDoomGame() {
             backStalkWarning = false;
 
             /* --- ENEMY AI --- */
+            let cachedDistMap = null, cachedDistTileX = -1, cachedDistTileY = -1;
             enemies.forEach(en => {
                 if (en.attackCooldown > 0) {
                     en.attackCooldown--;
                     if (en.isStriking && en.attackCooldown === 12) {
                         en.isStriking = false;
-                        let dist = Math.hypot(player.x - en.x, player.y - en.y);
-                        if (dist <= 0.9 && !isDead && en.state === 'alive') {
+                        let dist = Math.sqrt((player.x - en.x) * (player.x - en.x) + (player.y - en.y) * (player.y - en.y));
+                        if (dist <= 0.9 && !isDead && en.state === 'alive' && playerInvulnTimer <= 0) {
                             playerInvulnTimer = 30;
                             player.health = Math.max(0, player.health - 20);
                             damageFlash = 12;
@@ -1412,7 +1635,7 @@ function startDoomGame() {
                 }
 
                 if (en.state === 'alive') {
-                    let distToPlayer = Math.hypot(player.x - en.x, player.y - en.y);
+                    let distToPlayer = Math.sqrt((player.x - en.x) * (player.x - en.x) + (player.y - en.y) * (player.y - en.y));
                     let canSeePlayer = hasLineOfSight(en.x, en.y, player.x, player.y);
 
                     if (en.isBoss) en.awake = true;
@@ -1463,7 +1686,14 @@ function startDoomGame() {
                                     targetX = player.x + en.targetOffsetX;
                                     targetY = player.y + en.targetOffsetY;
                                 } else {
-                                    let playerDistMap = calculateDistanceMap(player.x, player.y);
+                                    let playerTileX = Math.floor(player.x);
+                                    let playerTileY = Math.floor(player.y);
+                                    if (cachedDistMap === null || playerTileX !== cachedDistTileX || playerTileY !== cachedDistTileY) {
+                                        cachedDistMap = calculateDistanceMap(player.x, player.y);
+                                        cachedDistTileX = playerTileX;
+                                        cachedDistTileY = playerTileY;
+                                    }
+                                    let playerDistMap = cachedDistMap;
                                     let curTileX = Math.floor(en.x);
                                     let curTileY = Math.floor(en.y);
                                     let bestX = en.x;
@@ -1491,7 +1721,7 @@ function startDoomGame() {
                                     targetY = bestY;
                                 }
 
-                                let dToTarget = Math.hypot(targetX - en.x, targetY - en.y);
+                                let dToTarget = Math.sqrt((targetX - en.x) * (targetX - en.x) + (targetY - en.y) * (targetY - en.y));
                                 if (dToTarget > 0.05) {
                                     let dirX = (targetX - en.x) / dToTarget;
                                     let dirY = (targetY - en.y) / dToTarget;
@@ -1518,7 +1748,7 @@ function startDoomGame() {
                             en.wanderTimer--;
                             if (en.wanderTimer <= 0) {
                                 let wTile = getRandomFloorTile();
-                                if (Math.hypot(wTile.x - en.x, wTile.y - en.y) < 6.0) {
+                                if (Math.sqrt((wTile.x - en.x) * (wTile.x - en.x) + (wTile.y - en.y) * (wTile.y - en.y)) < 6.0) {
                                     en.wanderTargetX = wTile.x;
                                     en.wanderTargetY = wTile.y;
                                     en.wanderTimer = Math.floor(Math.random() * 105 + 105); 
@@ -1527,7 +1757,7 @@ function startDoomGame() {
                                 }
                             }
 
-                            let dToTarget = Math.hypot(en.wanderTargetX - en.x, en.wanderTargetY - en.y);
+                            let dToTarget = Math.sqrt((en.wanderTargetX - en.x) * (en.wanderTargetX - en.x) + (en.wanderTargetY - en.y) * (en.wanderTargetY - en.y));
                             if (dToTarget > 0.2) {
                                 let eSpeed = 0.020 * (en.speedMult || 1.0); 
                                 let dirX = (en.wanderTargetX - en.x) / dToTarget;
@@ -1566,7 +1796,7 @@ function startDoomGame() {
                         } else {
                             en.state = 'alive';
                             let tile;
-                            do { tile = getRandomFloorTile(); } while (Math.hypot(tile.x - player.x, tile.y - player.y) < 6.0);
+                            do { tile = getRandomFloorTile(); } while (Math.sqrt((tile.x - player.x) * (tile.x - player.x) + (tile.y - player.y) * (tile.y - player.y)) < 6.0);
                             en.x = tile.x; en.y = tile.y; 
                             en.awake = false; en.rage = 0; en.hp = 1;
                             en.lostSightTimer = 0; 
@@ -1597,7 +1827,7 @@ function startDoomGame() {
                             it.vx = 0; it.vy = 0;
                         }
                     }
-                    let d = Math.hypot(player.x - it.x, player.y - it.y);
+                    let d = Math.sqrt((player.x - it.x) * (player.x - it.x) + (player.y - it.y) * (player.y - it.y));
                     
                     if (d < 0.45) {
                         let collected = false;
@@ -1656,7 +1886,7 @@ function startDoomGame() {
                     doomAudio.playShot();
                     
                     enemies.forEach(en => {
-                        if (Math.hypot(en.x - player.x, en.y - player.y) < 12) en.awake = true;
+                        if (Math.sqrt((en.x - player.x) * (en.x - player.x) + (en.y - player.y) * (en.y - player.y)) < 12) en.awake = true;
                     });
 
                     let barrelOffset = (player.lastShotSide === 'left') ? -0.06 : 0.06;
@@ -1682,13 +1912,13 @@ function startDoomGame() {
                     doomAudio.playKnife();
                     
                     enemies.forEach(en => {
-                        if (Math.hypot(en.x - player.x, en.y - player.y) < 4) en.awake = true;
+                        if (Math.sqrt((en.x - player.x) * (en.x - player.x) + (en.y - player.y) * (en.y - player.y)) < 4) en.awake = true;
                     });
                     
                     enemies.forEach(en => {
                         if (en.state === 'alive') {
                             let hitRadius = en.isBoss ? 1.6 : 1.3;
-                            let dist = Math.hypot(en.x - player.x, en.y - player.y);
+                            let dist = Math.sqrt((en.x - player.x) * (en.x - player.x) + (en.y - player.y) * (en.y - player.y));
                             if (dist < hitRadius) {
                                 let angleToEnemy = Math.atan2(en.y - player.y, en.x - player.x) - player.angle;
                                 while (angleToEnemy < -Math.PI) angleToEnemy += Math.PI * 2;
@@ -1721,7 +1951,7 @@ function startDoomGame() {
 
                                         if (kills % 50 === 0 && kills > 0) {
                                             let bTile;
-                                            do { bTile = getRandomFloorTile(); } while (Math.hypot(bTile.x - player.x, bTile.y - player.y) < 8.0);
+                                            do { bTile = getRandomFloorTile(); } while (Math.sqrt((bTile.x - player.x) * (bTile.x - player.x) + (bTile.y - player.y) * (bTile.y - player.y)) < 8.0);
                                             enemies.push({ 
                                                 x: bTile.x, 
                                                 y: bTile.y, 
@@ -1830,7 +2060,7 @@ function startDoomGame() {
                 let hitEnemy = false;
                 enemies.forEach(en => {
                     let hitRadius = en.isBoss ? 0.7 : 0.45;
-                    if (en.state === 'alive' && Math.hypot(en.x - b.x, en.y - b.y) < hitRadius) {
+                    if (en.state === 'alive' && Math.sqrt((en.x - b.x) * (en.x - b.x) + (en.y - b.y) * (en.y - b.y)) < hitRadius) {
                         hitEnemy = true;
                         en.hp--;
                         if (en.hp <= 0) {
@@ -1858,7 +2088,7 @@ function startDoomGame() {
 
                             if (kills % 50 === 0 && kills > 0) {
                                 let bTile;
-                                do { bTile = getRandomFloorTile(); } while (Math.hypot(bTile.x - player.x, bTile.y - player.y) < 8.0);
+                                do { bTile = getRandomFloorTile(); } while (Math.sqrt((bTile.x - player.x) * (bTile.x - player.x) + (bTile.y - player.y) * (bTile.y - player.y)) < 8.0);
                                 enemies.push({ x: bTile.x, y: bTile.y, state: 'alive', deathTimer: 0, attackCooldown: 0, awake: true, rage: 0, hp: 5, isBoss: true, speedMult: 0.55, sizeMult: 1.6 });
                             }
                         } else {
@@ -1879,12 +2109,18 @@ function startDoomGame() {
             if (skipRender) continue;
 
             /* --- RENDERING: FLOOR & CEILING --- */
-            ctx.save();
+            let shakeX = 0;
+            let shakeY = 0;
             if (screenShake > 0) {
-                let shakeX = (Math.random() - 0.5) * screenShake * 1.5;
-                let shakeY = (Math.random() - 0.5) * screenShake * 1.5;
+                shakeX = Math.round((Math.random() - 0.5) * screenShake * 1.5);
+                shakeY = Math.round((Math.random() - 0.5) * screenShake * 1.5);
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, screenWidth, viewportHeight);
+            }
+
+            ctx.save();
+            if (shakeX !== 0 || shakeY !== 0) {
                 ctx.translate(shakeX, shakeY);
-                screenShake--;
             }
 
             let halfH = viewportHeight / 2;
@@ -1899,6 +2135,7 @@ function startDoomGame() {
             let rayDirX1 = dirX + planeX;
             let rayDirY1 = dirY + planeY;
 
+            const bufWidth = floorBufferWidth;
             for (let y = halfH; y < viewportHeight; y += 2) {
                 let p = y - halfH;
                 let rowDistance = halfH / (p === 0 ? 0.1 : p);
@@ -1912,9 +2149,9 @@ function startDoomGame() {
 
                 let flashAddR = 0, flashAddG = 0, flashAddB = 0;
                 if (flash && !isDead) {
-                    let normY = p / halfH; 
+                    let normY = p / halfH;
                     let flashFactor = Math.pow(normY, 3);
-                    let flashInt = flashFactor * 90; 
+                    let flashInt = flashFactor * 90;
                     flashAddR = flashInt;
                     flashAddG = flashInt * 0.75;
                     flashAddB = flashInt * 0.3;
@@ -1924,37 +2161,43 @@ function startDoomGame() {
                 let cR = Math.floor(15 * rowLight);
                 let cG = Math.floor(15 * rowLight);
                 let cB = Math.floor(20 * rowLight);
-                ctx.fillStyle = `rgb(${cR}, ${cG}, ${cB})`;
-                ctx.fillRect(0, ceilY, screenWidth, 2);
+                let ceilColor = (255 << 24) | (cB << 16) | (cG << 8) | cR;
+                scenePixels.fill(ceilColor, ceilY * screenWidth, ceilY * screenWidth + screenWidth);
+                if (ceilY + 1 < viewportHeight) {
+                    scenePixels.fill(ceilColor, (ceilY + 1) * screenWidth, (ceilY + 1) * screenWidth + screenWidth);
+                }
 
-                for (let x = 0; x < screenWidth; x += 4) {
-                    let checker = (Math.floor(floorX * 2) + Math.floor(floorY * 2)) % 2 === 0;
-                    let fR = checker ? 20 : 35;
-                    let fG = checker ? 20 : 35;
-                    let fB = checker ? 25 : 40;
+                let darkR = Math.min(255, 20 + flashAddR);
+                let darkG = Math.min(255, 20 + flashAddG);
+                let darkB = Math.min(255, 25 + flashAddB);
+                let lightR = Math.min(255, 35 + flashAddR);
+                let lightG = Math.min(255, 35 + flashAddG);
+                let lightB = Math.min(255, 40 + flashAddB);
+                let darkColor = (255 << 24) | (Math.floor(darkB * rowLight) << 16) | (Math.floor(darkG * rowLight) << 8) | Math.floor(darkR * rowLight);
+                let lightColor = (255 << 24) | (Math.floor(lightB * rowLight) << 16) | (Math.floor(lightG * rowLight) << 8) | Math.floor(lightR * rowLight);
 
-                    if (flashAddR > 0) {
-                        fR = Math.min(255, fR + flashAddR);
-                        fG = Math.min(255, fG + flashAddG);
-                        fB = Math.min(255, fB + flashAddB);
-                    }
-
-                    fR = Math.floor(fR * rowLight);
-                    fG = Math.floor(fG * rowLight);
-                    fB = Math.floor(fB * rowLight);
-
-                    ctx.fillStyle = `rgb(${fR}, ${fG}, ${fB})`;
-                    ctx.fillRect(x, y, 4, 2);
+                let row0 = y * screenWidth;
+                for (let cx = 0; cx < bufWidth; cx++) {
+                    let color = ((Math.floor(floorX * 2) + Math.floor(floorY * 2)) % 2 === 0) ? darkColor : lightColor;
+                    let o = row0 + cx * 4;
+                    scenePixels[o] = color;
+                    scenePixels[o + 1] = color;
+                    scenePixels[o + 2] = color;
+                    scenePixels[o + 3] = color;
 
                     floorX += floorStepX * 4;
                     floorY += floorStepY * 4;
                 }
+                if (y + 1 < viewportHeight) {
+                    scenePixels.copyWithin((y + 1) * screenWidth, row0, row0 + screenWidth);
+                }
             }
 
             /* --- RENDERING: WALLS (DDA RAYCASTING) --- */
+            colFallback.fill(0);
+
             for (let x = 0; x < screenWidth; x++) {
-                let cameraX = 2 * x / screenWidth - 1;
-                let rayAngle = player.angle + Math.atan(cameraX * Math.tan(halfFov));
+                let rayAngle = player.angle + rayOffsets[x];
 
                 let rayDirX = Math.cos(rayAngle);
                 let rayDirY = Math.sin(rayAngle);
@@ -2017,73 +2260,132 @@ function startDoomGame() {
                 if (correctedDist < 0.1) correctedDist = 0.1;
                 zBuffer[x] = correctedDist;
 
-                let tileFactor = 1.0; 
+                let tileFactor = 1.0;
                 if (wallType === 5 || wallType === 9) {
-                    tileFactor = 1.0; 
+                    tileFactor = 1.0;
                 }
 
                 let wallHitCoord = 0;
                 if (hitSide === 0) {
                     wallHitCoord = (player.y + rayDist * rayDirY) * tileFactor;
                     wallHitCoord -= Math.floor(wallHitCoord);
-                    if (rayDirX > 0) wallHitCoord = 1.0 - wallHitCoord; 
+                    if (rayDirX > 0) wallHitCoord = 1.0 - wallHitCoord;
                 } else {
                     wallHitCoord = (player.x + rayDist * rayDirX) * tileFactor;
                     wallHitCoord -= Math.floor(wallHitCoord);
-                    if (rayDirY < 0) wallHitCoord = 1.0 - wallHitCoord; 
+                    if (rayDirY < 0) wallHitCoord = 1.0 - wallHitCoord;
                 }
 
                 let light = getLightLevel(correctedDist, flash && !isDead);
-                let sideShade = (hitSide === 0) ? 0.75 : 1.0; 
+                let sideShade = (hitSide === 0) ? 0.75 : 1.0;
                 let effLight = light * sideShade;
 
                 let wallHeight = Math.floor(450 / correctedDist);
                 let drawStart = Math.floor((viewportHeight - wallHeight) / 2);
 
                 let tex = wallTextures[wallType] || wallTextures[1];
+                let texEntry = (tex && tex.complete && tex.naturalWidth > 0)
+                    ? getWallTexturePixels(tex) : null;
 
-                if (tex && tex.complete && tex.naturalWidth > 0) {
-                    let tWidth = tex.naturalWidth;
-                    let tHeight = tex.naturalHeight;
-                    let texX = Math.floor(wallHitCoord * tWidth);
+                let yStart = drawStart < 0 ? 0 : drawStart;
+                let yEnd = drawStart + wallHeight;
+                if (yEnd > viewportHeight) yEnd = viewportHeight;
+                let pixIdx = yStart * screenWidth + x;
+
+                if (texEntry) {
+                    const texData = texEntry.data;
+                    let texX = Math.floor(wallHitCoord * texEntry.w);
                     if (texX < 0) texX = 0;
-                    if (texX >= tWidth) texX = tWidth - 1;
-
-                    let stepHeight = wallHeight / tileFactor;
-                    for (let i = 0; i < tileFactor; i++) {
-                        ctx.drawImage(tex, texX, 0, 1, tHeight, x, drawStart + (i * stepHeight), 1, Math.ceil(stepHeight));
+                    else if (texX >= texEntry.w) texX = texEntry.w - 1;
+                    const rowLut = getWallRowLut(wallHeight, texEntry.h);
+                    const out = scenePixels, sw = screenWidth;
+                    let k = yStart - drawStart;
+                    let rows = yEnd - yStart;
+                    while (rows >= 4) {
+                        out[pixIdx] = texData[rowLut[k] + texX];
+                        out[pixIdx + sw] = texData[rowLut[k + 1] + texX];
+                        out[pixIdx + 2 * sw] = texData[rowLut[k + 2] + texX];
+                        out[pixIdx + 3 * sw] = texData[rowLut[k + 3] + texX];
+                        pixIdx += 4 * sw;
+                        k += 4;
+                        rows -= 4;
+                    }
+                    while (rows-- > 0) {
+                        out[pixIdx] = texData[rowLut[k++] + texX];
+                        pixIdx += sw;
                     }
                 } else {
+                    if (tex && tex.complete && tex.naturalWidth > 0) {
+                        let fbX = Math.floor(wallHitCoord * tex.naturalWidth);
+                        if (fbX < 0) fbX = 0;
+                        else if (fbX >= tex.naturalWidth) fbX = tex.naturalWidth - 1;
+                        colFallback[x] = 1;
+                        colFallbackTex[x] = tex;
+                        colFallbackTexX[x] = fbX;
+                    }
                     let r = 0, g = 0, b = 0;
-                    if (wallType === 1 || wallType === 10) { r = 150; g = 150; b = 150; } 
-                    else if (wallType === 2) { r = 180; g = 50; b = 50; } 
-                    else if (wallType === 3 || wallType === 8 || wallType === 9) { r = 100; g = 110; b = 120; } 
-                    else if (wallType === 4) { r = 130; g = 100; b = 50; } 
-                    else if (wallType === 5) { r = 40; g = 150; b = 40; } 
+                    if (wallType === 1 || wallType === 10) { r = 150; g = 150; b = 150; }
+                    else if (wallType === 2) { r = 180; g = 50; b = 50; }
+                    else if (wallType === 3 || wallType === 8 || wallType === 9) { r = 100; g = 110; b = 120; }
+                    else if (wallType === 4) { r = 130; g = 100; b = 50; }
+                    else if (wallType === 5) { r = 40; g = 150; b = 40; }
                     else if (wallType === 6 || wallType === 7) { r = 180; g = 180; b = 180; }
-                    ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-                    ctx.fillRect(x, drawStart, 1, wallHeight);
+                    const packed = (255 << 24) | (b << 16) | (g << 8) | r;
+                    for (let yy = yStart; yy < yEnd; yy++, pixIdx += screenWidth) {
+                        scenePixels[pixIdx] = packed;
+                    }
                 }
-                
-                /* --- WALL DECALS --- */
+
+                /* Post-draw per-column data (decals are drawn in a second pass so that
+                   batched wall runs stay underneath the shading and decal layers). */
                 let baseHitCoord = (hitSide === 0) ? (player.y + rayDist * rayDirY) : (player.x + rayDist * rayDirX);
                 baseHitCoord -= Math.floor(baseHitCoord);
                 if (hitSide === 0 && rayDirX > 0) baseHitCoord = 1.0 - baseHitCoord;
                 if (hitSide === 1 && rayDirY < 0) baseHitCoord = 1.0 - baseHitCoord;
 
-                let currentFaceDir = (hitSide === 0) ? stepX : stepY;
+                colWallHeight[x] = wallHeight;
+                colDrawStart[x] = drawStart;
+                colEffLight[x] = effLight;
+                colBaseHit[x] = baseHitCoord;
+                colMapX[x] = mapX;
+                colMapY[x] = mapY;
+                colSide[x] = hitSide;
+                colDir[x] = (hitSide === 0) ? stepX : stepY;
+            }
+            ctx.putImageData(sceneImageData, shakeX, shakeY);
+
+            for (let x = 0; x < screenWidth; x++) {
+                if (colFallback[x]) {
+                    const ft = colFallbackTex[x];
+                    const fh = colWallHeight[x];
+                    if (fh > 0) {
+                        ctx.drawImage(ft, colFallbackTexX[x], 0, 1, ft.naturalHeight, x, colDrawStart[x], 1, fh);
+                    }
+                }
+            }
+
+            /* --- WALL DECALS + SHADING (SECOND PASS) --- */
+            for (let x = 0; x < screenWidth; x++) {
+                let wallHeight = colWallHeight[x];
+                let drawStart = colDrawStart[x];
+                let effLight = colEffLight[x];
+                let baseHitCoord = colBaseHit[x];
+                let mapX = colMapX[x];
+                let mapY = colMapY[x];
+                let hitSide = colSide[x];
+                let currentFaceDir = colDir[x];
 
                 for (let d = 0; d < decals.length; d++) {
                     let dec = decals[d];
-                    
+
                     if (dec.mapX === mapX && dec.mapY === mapY && dec.side === hitSide && dec.dir === currentFaceDir) {
                         let dx = baseHitCoord - dec.hitCoord;
-                        let decalRadius = 0.05; 
-                        
+                        let decalRadius = 0.05;
+
                         if (Math.abs(dx) < decalRadius) {
-                            let aspectFix = 1.38; 
+                            let aspectFix = 1.38;
                             let colHeight = Math.sqrt(decalRadius * decalRadius - dx * dx);
-                            let pixelHeight = colHeight * wallHeight * aspectFix; 
+                            let pixelHeight = colHeight * wallHeight * aspectFix;
                             let centerY = viewportHeight / 2;
                             let centerDrawY = centerY + (dec.zOffset * wallHeight);
 
@@ -2092,10 +2394,10 @@ function startDoomGame() {
                                 let texX = Math.floor(texU * decalImg.naturalWidth);
                                 if (texX < 0) texX = 0;
                                 if (texX >= decalImg.naturalWidth) texX = decalImg.naturalWidth - 1;
-                                
+
                                 let decalScreenHeight = wallHeight * (decalRadius * 2) * aspectFix;
                                 let drawY = centerDrawY - (decalScreenHeight / 2);
-                                
+
                                 ctx.drawImage(decalImg, texX, 0, 1, decalImg.naturalHeight, x, drawY, 1, decalScreenHeight);
                             } else {
                                 ctx.fillStyle = '#0a0a0a';
@@ -2104,17 +2406,17 @@ function startDoomGame() {
 
                             if (dec.life > 0) {
                                 let heat = dec.life / 18;
-                                let heatRadius = decalRadius * 0.8; 
-                                
+                                let heatRadius = decalRadius * 0.8;
+
                                 if (Math.abs(dx) < heatRadius) {
                                     let heatColHeight = Math.sqrt(heatRadius * heatRadius - dx * dx);
                                     let heatPixelHeight = heatColHeight * wallHeight * aspectFix;
 
                                     ctx.globalCompositeOperation = "lighter";
-                                    
+
                                     let grad = ctx.createLinearGradient(0, centerDrawY - heatPixelHeight, 0, centerDrawY + heatPixelHeight);
                                     grad.addColorStop(0, `rgba(150, 0, 0, 0)`);
-                                    grad.addColorStop(0.15, `rgba(255, 30, 0, ${heat * 0.6})`); 
+                                    grad.addColorStop(0.15, `rgba(255, 30, 0, ${heat * 0.6})`);
                                     grad.addColorStop(0.5, `rgba(255, 255, 180, ${heat * 1.2})`);
                                     grad.addColorStop(0.85, `rgba(255, 30, 0, ${heat * 0.6})`);
                                     grad.addColorStop(1, `rgba(150, 0, 0, 0)`);
@@ -2133,12 +2435,15 @@ function startDoomGame() {
                 let sBottom = Math.min(viewportHeight, drawStart + wallHeight);
                 if (sBottom > sTop) {
                     if (effLight < 1.0) {
-                        ctx.fillStyle = `rgba(0, 0, 0, ${1.0 - effLight})`;
+                        ctx.globalAlpha = 1.0 - effLight;
+                        ctx.fillStyle = '#000000';
                         ctx.fillRect(x, sTop, 1, sBottom - sTop);
+                        ctx.globalAlpha = 1.0;
                     } else if (effLight > 1.0) {
-                        let flashIntensity = Math.min(0.75, (effLight - 1.0) * 0.8);
-                        ctx.fillStyle = `rgba(255, 170, 50, ${flashIntensity})`;
+                        ctx.globalAlpha = Math.min(0.75, (effLight - 1.0) * 0.8);
+                        ctx.fillStyle = 'rgb(255, 170, 50)';
                         ctx.fillRect(x, sTop, 1, sBottom - sTop);
+                        ctx.globalAlpha = 1.0;
                     }
                 }
             }
@@ -2147,19 +2452,19 @@ function startDoomGame() {
             let renderQueue = [];
 
             items.forEach(it => {
-                let dist = Math.hypot(it.x - player.x, it.y - player.y);
+                let dist = Math.sqrt((it.x - player.x) * (it.x - player.x) + (it.y - player.y) * (it.y - player.y));
                 renderQueue.push({ type: 'item', obj: it, dist: dist });
             });
 
             enemies.forEach(en => {
                 if (en.state !== 'removed') {
-                    let dist = Math.hypot(en.x - player.x, en.y - player.y);
+                    let dist = Math.sqrt((en.x - player.x) * (en.x - player.x) + (en.y - player.y) * (en.y - player.y));
                     renderQueue.push({ type: 'enemy', obj: en, dist: dist });
                 }
             });
 
             floatingTexts.forEach(ft => {
-                let dist = Math.hypot(ft.x - player.x, ft.y - player.y);
+                let dist = Math.sqrt((ft.x - player.x) * (ft.x - player.x) + (ft.y - player.y) * (ft.y - player.y));
                 renderQueue.push({ type: 'text', obj: ft, dist: dist });
             });
             
@@ -2204,19 +2509,20 @@ function startDoomGame() {
                                 window.itemCtx = window.itemBuffer.getContext('2d');
                             }
                             
-                            window.itemBuffer.width = img.naturalWidth;
-                            window.itemBuffer.height = img.naturalHeight;
+                            if (window.itemBuffer.width !== img.naturalWidth || window.itemBuffer.height !== img.naturalHeight) {
+                                window.itemBuffer.width = img.naturalWidth;
+                                window.itemBuffer.height = img.naturalHeight;
+                            } else {
+                                window.itemCtx.clearRect(0, 0, img.naturalWidth, img.naturalHeight);
+                            }
 
                             window.itemCtx.filter = `brightness(${totalBrightness}) drop-shadow(0px 0px 4px rgba(255, 215, 0, ${glowAlpha}))`;
                             window.itemCtx.drawImage(img, 0, 0);
                             window.itemCtx.filter = 'none';
 
-                            for (let sx = Math.max(0, startX); sx < Math.min(screenWidth, startX + itemWidth); sx++) {
-                                if (zBuffer[sx] > dist) {
-                                    let texX = Math.floor(((sx - startX) / itemWidth) * img.naturalWidth);
-                                    ctx.drawImage(window.itemBuffer, texX, 0, 1, img.naturalHeight, sx, drawY, 1, itemHeight);
-                                }
-                            }
+                            drawSpriteColumns(window.itemBuffer, img.naturalWidth, img.naturalHeight,
+                                Math.max(0, startX), Math.min(screenWidth, startX + itemWidth),
+                                startX, itemWidth, drawY, itemHeight, dist);
                         }
                     }
                     else if (item.type === 'text') {
@@ -2227,7 +2533,7 @@ function startDoomGame() {
                         
                         ctx.fillStyle = `rgba(255, 200, 0, ${ft.life / ft.maxLife})`;
                         let fontSize = Math.max(12, Math.floor(wallHeight * 0.25));
-                        ctx.font = `bold ${fontSize}px 'VT323', monospace`;
+                        setCanvasFont(`bold ${fontSize}px 'VT323', monospace`);
                         ctx.textAlign = 'center';
                         
                         ctx.fillText(ft.text, screenX + 1, drawY + 1);
@@ -2278,8 +2584,12 @@ function startDoomGame() {
                                 window.mobCtx = window.mobBuffer.getContext('2d');
                             }
                             
-                            window.mobBuffer.width = currentMonsterImg.naturalWidth;
-                            window.mobBuffer.height = currentMonsterImg.naturalHeight;
+                            if (window.mobBuffer.width !== currentMonsterImg.naturalWidth || window.mobBuffer.height !== currentMonsterImg.naturalHeight) {
+                                window.mobBuffer.width = currentMonsterImg.naturalWidth;
+                                window.mobBuffer.height = currentMonsterImg.naturalHeight;
+                            } else {
+                                window.mobCtx.clearRect(0, 0, currentMonsterImg.naturalWidth, currentMonsterImg.naturalHeight);
+                            }
 
                             if (en.isBoss) {
                                 window.mobCtx.filter = `brightness(${light * 1.5}) sepia(1) saturate(10) hue-rotate(330deg)`;
@@ -2289,16 +2599,9 @@ function startDoomGame() {
                             window.mobCtx.drawImage(currentMonsterImg, 0, 0);
                             window.mobCtx.filter = 'none';
 
-                            for (let sx = Math.max(0, Math.floor(mDrawX)); sx < Math.min(screenWidth, Math.floor(mDrawX + mWidth)); sx++) {
-                                if (zBuffer[sx] > dist) {
-                                    let texX = Math.floor(((sx - mDrawX) / mWidth) * currentMonsterImg.naturalWidth);
-                                    ctx.drawImage(
-                                        window.mobBuffer, 
-                                        texX, 0, 1, currentMonsterImg.naturalHeight, 
-                                        sx, mDrawY, 1, mHeight
-                                    );
-                                }
-                            }
+                            drawSpriteColumns(window.mobBuffer, currentMonsterImg.naturalWidth, currentMonsterImg.naturalHeight,
+                                Math.max(0, Math.floor(mDrawX)), Math.min(screenWidth, Math.floor(mDrawX + mWidth)),
+                                mDrawX, mWidth, mDrawY, mHeight, dist);
                         }
                     }
                     else if (item.type === 'decal') {
@@ -2336,7 +2639,7 @@ function startDoomGame() {
                 while (bulletAngle > Math.PI) bulletAngle -= Math.PI * 2;
 
                 if (Math.abs(bulletAngle) < fov) {
-                    let dist = Math.hypot(b.x - player.x, b.y - player.y);
+                    let dist = Math.sqrt((b.x - player.x) * (b.x - player.x) + (b.y - player.y) * (b.y - player.y));
                     let screenX = Math.floor((screenWidth / 2) + (bulletAngle / fov) * screenWidth);
                     let bSize = Math.max(4, Math.floor(20 / dist));
                     
@@ -2452,14 +2755,6 @@ function startDoomGame() {
             if (damageFlash > 0) {
                 ctx.fillStyle = `rgba(220, 0, 0, ${Math.min(0.65, damageFlash * 0.04)})`;
                 ctx.fillRect(0, 0, screenWidth, viewportHeight);
-                damageFlash--;
-            }
-
-            if (!isDead && backStalkWarning) {
-                let pulse = (Math.sin(Date.now() / 120) + 1) * 0.5;
-                ctx.strokeStyle = `rgba(160, 0, 0, ${0.3 + pulse * 0.45})`;
-                ctx.lineWidth = 14;
-                ctx.strokeRect(0, 0, screenWidth, viewportHeight);
             }
 
             ctx.restore();
@@ -2479,7 +2774,7 @@ function startDoomGame() {
                 ctx.strokeRect(6, 6, screenWidth - 12, viewportHeight - 12);
 
                 ctx.textAlign = "center";
-                ctx.font = "900 52px 'Impact', 'Arial Black', sans-serif";
+                setCanvasFont("900 52px 'Impact', 'Arial Black', sans-serif");
 
                 ctx.fillStyle = "#000000";
                 ctx.fillText("YOU DIED", screenWidth / 2 + 3, viewportHeight / 2 - 35 + 3);
@@ -2491,12 +2786,12 @@ function startDoomGame() {
                 ctx.fillStyle = textGrad;
                 ctx.fillText("YOU DIED", screenWidth / 2, viewportHeight / 2 - 35);
 
-                ctx.font = "bold 16px 'Courier New', monospace";
+                setCanvasFont("bold 16px 'Courier New', monospace");
                 ctx.fillStyle = "#ffcc00";
                 ctx.fillText(`TOTAL FRAGS: ${kills}`, screenWidth / 2, viewportHeight / 2 + 15);
 
                 let secondsLeft = Math.ceil(deathTimer / 35);
-                ctx.font = "bold 14px 'Tahoma', sans-serif";
+                setCanvasFont("bold 14px 'Tahoma', sans-serif");
                 ctx.fillStyle = (deathTimer % 10 < 5) ? "#ffffff" : "#ff5555";
                 ctx.fillText(`RESTARTING IN ${secondsLeft}...`, screenWidth / 2, viewportHeight / 2 + 50);
 
@@ -2508,19 +2803,21 @@ function startDoomGame() {
             ctx.fillStyle = "#0c0c0c";
             ctx.fillRect(6, viewportHeight + 6, screenWidth - 12, screenHeight - viewportHeight - 12);
 
-            ctx.font = "24px 'VT323', monospace";
+            setCanvasFont("24px 'VT323', monospace");
             ctx.fillStyle = "#888";
             ctx.fillText("HEALTH", 40, viewportHeight + 28);
             ctx.fillText("TIME", 210, viewportHeight + 28);
-
-            ctx.font = "16px 'VT323', monospace";
-            ctx.fillText("FRAGS", 270, viewportHeight + 52);
-
-            ctx.font = "24px 'VT323', monospace";
             ctx.fillText("WEAPON", 450, viewportHeight + 28);
             ctx.fillText("AMMO", 600, viewportHeight + 28);
 
-            ctx.font = "46px 'VT323', monospace";
+            setCanvasFont("16px 'VT323', monospace");
+            ctx.fillText("FRAGS", 270, viewportHeight + 52);
+
+            setCanvasFont("24px 'VT323', monospace");
+            ctx.fillStyle = "#00ff00";
+            ctx.fillText(kills, 280, viewportHeight + 72);
+
+            setCanvasFont("46px 'VT323', monospace");
 
             if (hpFlashTimer > 0) {
                 ctx.fillStyle = (hpFlashTimer % 6 < 3) ? "#00ff66" : "#ffffff";
@@ -2543,11 +2840,6 @@ function startDoomGame() {
                 ctx.fillText(Math.ceil(player.timeLeft), 210, viewportHeight + 72);
             }
 
-            ctx.fillStyle = "#00ff00";
-            ctx.font = "24px 'VT323', monospace";
-            ctx.fillText(kills, 280, viewportHeight + 72);
-
-            ctx.font = "46px 'VT323', monospace";
             if (ammoFlashTimer > 0) {
                 ctx.fillStyle = (ammoFlashTimer % 6 < 3) ? "#ffff55" : "#ffffff";
             } else {
@@ -2611,21 +2903,13 @@ function startDoomGame() {
             }
 
             /* --- MINIMAP --- */
-            const miniCanvas = document.getElementById('minimapCanvas');
-            if (showMinimap) {
+            if (showMinimap && miniCanvas && mCtx) {
                 miniCanvas.style.display = 'block';
-                const mCtx = miniCanvas.getContext('2d');
                 mCtx.clearRect(0, 0, 180, 180);
-                
+
                 let tileSize = 180 / Math.max(map[0].length, map.length);
-                
-                mCtx.fillStyle = '#444';
-                for (let y = 0; y < map.length; y++) {
-                    for (let x = 0; x < map[0].length; x++) {
-                        if (map[y][x] > 0) mCtx.fillRect(x * tileSize, y * tileSize, tileSize, tileSize);
-                    }
-                }
-                
+                mCtx.drawImage(getMiniBg(tileSize), 0, 0);
+
                 mCtx.fillStyle = 'rgba(255, 255, 255, 0.1)';
                 mCtx.beginPath();
                 mCtx.moveTo(player.x * tileSize, player.y * tileSize);
@@ -2634,7 +2918,7 @@ function startDoomGame() {
 
                 mCtx.fillStyle = '#00ff00';
                 mCtx.fillRect(player.x * tileSize - 2, player.y * tileSize - 2, 4, 4);
-                
+
                 enemies.forEach(en => {
                     if (en.state === 'alive') {
                         let diffAngle = Math.atan2(en.y - player.y, en.x - player.x) - player.angle;
@@ -2642,14 +2926,14 @@ function startDoomGame() {
                         while (diffAngle > Math.PI) diffAngle -= Math.PI * 2;
 
                         let inFOV = Math.abs(diffAngle) < halfFov && hasLineOfSight(player.x, player.y, en.x, en.y);
-                        
+
                         if (showAllMonsters || inFOV) {
                             mCtx.fillStyle = inFOV ? '#ff0000' : '#880000';
                             mCtx.fillRect(en.x * tileSize - 1.5, en.y * tileSize - 1.5, 3, 3);
                         }
                     }
                 });
-            } else {
+            } else if (miniCanvas) {
                 miniCanvas.style.display = 'none';
             }
         } 
@@ -2725,7 +3009,10 @@ function scrollToRefAnchor(targetId, event) {
 }
 
 function switchTab(hash) {
-    const targetId = (hash && hash !== '#') ? hash.replace('#', '') : 'about';
+    const rawId = (hash && hash !== '#') ? hash.replace('#', '') : 'about';
+    // Only plain ids reach getElementById/querySelector, so a crafted location.hash
+    // cannot break out of the attribute selector below.
+    const targetId = /^[A-Za-z0-9_-]+$/.test(rawId) ? rawId : 'about';
     const targetSection = document.getElementById(targetId);
 
     if (!targetSection || !targetSection.classList.contains('tab-content')) {
@@ -2772,8 +3059,17 @@ function switchTab(hash) {
 
 /* Открытие PDF */
 function loadDocFrame(fileSource, docTitle, triggerEl) {
-    const finalUrl = /^https?:\/\//i.test(fileSource) ? fileSource : ('resorse/pdf/' + fileSource);
-    const resolvedTitle = docTitle || fileSource.split('/').pop();
+    const source = String(fileSource || '');
+    // Remote links must be http(s); local ones are reduced to a bare file name,
+    // so "..", "javascript:" and similar tricks cannot escape the PDF folder.
+    let finalUrl;
+    if (/^https?:\/\//i.test(source)) {
+        finalUrl = source;
+    } else {
+        const fileName = source.split(/[\\/]/).pop();
+        finalUrl = 'resorse/pdf/' + fileName;
+    }
+    const resolvedTitle = docTitle || source.split('/').pop();
 
     document.querySelectorAll('li.lib.active-doc').forEach(el => el.classList.remove('active-doc'));
     const parentLi = triggerEl ? triggerEl.closest('li.lib') : null;
@@ -2837,7 +3133,13 @@ async function downloadPdfDirect(url, fileName, btnEl) {
 
         setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
     } catch (err) {
-        window.open(url, '_blank');
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
     } finally {
         if (btnEl) {
             btnEl.textContent = origText;
@@ -3583,4 +3885,47 @@ document.addEventListener('DOMContentLoaded', function() {
         bringWindowToFront(profileWin);
     }
     renderTaskbarTabs();
+});
+
+/* Animated character: only one of the two copies is visible per breakpoint.
+   Play the clip only while it is on screen, so the hidden copy does not decode video. */
+document.addEventListener('DOMContentLoaded', function() {
+    const sitters = document.querySelectorAll('.anime-sitter video');
+    if (!sitters.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+        sitters.forEach(v => { v.play().catch(() => {}); });
+        return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            const video = entry.target;
+            if (entry.isIntersecting) {
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+            }
+        });
+    }, { threshold: 0.15 });
+
+    sitters.forEach(v => observer.observe(v));
+});
+
+/* Warm up the game only when the visitor shows intent, so the first click does not
+   wait for textures/audio on a slow connection and the page still loads light. */
+document.addEventListener('DOMContentLoaded', function() {
+    const launchers = document.querySelectorAll('[onclick*="openDoomEasterEgg"]');
+    if (!launchers.length) return;
+
+    const warmUp = () => {
+        if (!doomAudio.initialized) doomAudio.init();
+        loadDoomAssets();
+    };
+
+    launchers.forEach(el => {
+        el.addEventListener('mouseenter', warmUp, { once: true });
+        el.addEventListener('pointerdown', warmUp, { once: true });
+        el.addEventListener('focus', warmUp, { once: true });
+    });
 });

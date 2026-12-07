@@ -3,9 +3,14 @@
 <head>
     <meta charset="UTF-8"> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://translate.google.com">
+    <link rel="dns-prefetch" href="https://api.open-meteo.com">
     <title>Назарюк В.Ю.</title>
-    <link rel="shortcut icon" href="resorse/images/icons/master.webp" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="resorse/style.css?v=5">
+    <link rel="icon" href="resorse/images/icons/master.webp" type="image/webp">
+    <link rel="stylesheet" type="text/css" href="resorse/style.css?v=6">
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 
     <!-- Базовые стили системных иконок 16x16 и журнальной верстки DuuM manual -->
@@ -72,7 +77,7 @@
     <div id="topblock">
         <div class="taskbar-left-group">
             <div class="taskbar-start" id="taskbar-start-btn" onclick="toggleStartMenu(event)">
-                <img src="resorse/images/icons/win_start.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> <strong>Пуск</strong>
+                <img loading="lazy" decoding="async" src="resorse/images/icons/win_start.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> <strong>Пуск</strong>
             </div>
             <div class="taskbar-divider"></div>
             <div id="taskbar-tasks" class="taskbar-tasks"></div>
@@ -80,7 +85,7 @@
 
         <div class="taskbar-right-group">
             <div class="win-lang-picker">
-                <img src="resorse/images/icons/lang.png" alt="" class="win-ui-icon" onerror="this.style.display='none'">
+                <img loading="lazy" decoding="async" src="resorse/images/icons/lang.png" alt="" class="win-ui-icon" onerror="this.style.display='none'">
                 <label for="custom-language-select" class="lang-label">Язык:</label>
                 <select id="custom-language-select" class="win-select" onchange="if(typeof applyGoogleTranslate === 'function') applyGoogleTranslate(this.value)">
                     <option value="ru">RU (Русский)</option>
@@ -92,11 +97,11 @@
             </div>
 
             <div id="donntu">
-                <a href="http://donntu.ru" target="_blank">
-                    <img src="resorse/images/icons/donntu.png" alt="" class="win-ui-icon" style="margin-right: 3px;" onerror="this.style.display='none'">ДонНТУ
+                <a href="https://donntu.ru" target="_blank" rel="noopener noreferrer">
+                    <img loading="lazy" decoding="async" src="resorse/images/icons/donntu.png" alt="" class="win-ui-icon" style="margin-right: 3px;" onerror="this.style.display='none'">ДонНТУ
                 </a>
-                <a href="http://masters.donntu.ru" target="_blank" title="Перейти на портал магистров ДонНТУ">
-                    <img src="resorse/images/icons/masters.png" alt="" class="win-ui-icon" style="margin-right: 3px;" onerror="this.style.display='none'">Портал магистров
+                <a href="https://masters.donntu.ru" target="_blank" title="Перейти на портал магистров ДонНТУ" rel="noopener noreferrer">
+                    <img loading="lazy" decoding="async" src="resorse/images/icons/Masters.png" alt="" class="win-ui-icon" style="margin-right: 3px;" onerror="this.style.display='none'">Портал магистров
                 </a>
             </div>
 
@@ -116,49 +121,49 @@
 
         <div class="desktop-icons-col">
             <div class="desktop-icon-btn" onclick="if(typeof openDesktopApp === 'function') openDesktopApp('header')" title="Открыть папку магистра">
-                <img src="resorse/images/icons/folder.png" alt="Profile" onerror="this.onerror=null; this.src='resorse/images/icons/master.webp'">
+                <img loading="lazy" decoding="async" src="resorse/images/icons/folder.png" alt="Profile" onerror="this.onerror=null; this.src='resorse/images/icons/master.webp'">
                 <div class="icon-text">Магистр</div>
             </div>
 
             <div class="desktop-icon-btn icon-gap-top" onclick="if(typeof openDesktopTab === 'function') openDesktopTab('#about')" title="Вкладка: О себе и резюме">
-                <img src="resorse/images/icons/doc.png" alt="About">
+                <img loading="lazy" decoding="async" src="resorse/images/icons/doc.png" alt="About">
                 <div class="icon-text">О себе.doc</div>
             </div>
 
             <div class="desktop-icon-btn" onclick="if(typeof openDesktopTab === 'function') openDesktopTab('#referat')" title="Вкладка: Реферат">
-                <img src="resorse/images/icons/doc.png" alt="Referat">
+                <img loading="lazy" decoding="async" src="resorse/images/icons/doc.png" alt="Referat">
                 <div class="icon-text">Реферат.doc</div>
             </div>
 			
 			<div class="desktop-icon-btn" onclick="if(typeof openDesktopTab === 'function') openDesktopTab('#scientific')" title="Вкладка: Научные труды">
-                <img src="resorse/images/icons/doc.png" alt="Scientific">
+                <img loading="lazy" decoding="async" src="resorse/images/icons/doc.png" alt="Scientific">
                 <div class="icon-text">Научные труды.doc</div>
             </div>
 
             <div class="desktop-icon-btn" onclick="if(typeof openDesktopTab === 'function') openDesktopTab('#individual')" title="Вкладка: Индивидуальный раздел">
-                <img src="resorse/images/icons/doc.png" alt="Individual">
+                <img loading="lazy" decoding="async" src="resorse/images/icons/doc.png" alt="Individual">
                 <div class="icon-text">Индивидуальный раздел.doc</div>
             </div>
 
             <div class="desktop-icon-btn icon-gap-bottom" onclick="if(typeof openDoomGuide === 'function') openDoomGuide()" title="Руководство по DuuM">
-                <img src="resorse/images/icons/doc.png" alt="Manual"> 
+                <img loading="lazy" decoding="async" src="resorse/images/icons/doc.png" alt="Manual">
                 <div class="icon-text">DuuM manual.txt</div>
             </div>
         </div>
 
         <div class="desktop-icons-col">
             <div class="desktop-icon-btn" onclick="if(typeof openDesktopApp === 'function') openDesktopApp('weather-window')" title="Метеостанция ДонНТУ">
-                <img src="resorse/images/icons/weather.png" alt="Weather">
+                <img loading="lazy" decoding="async" src="resorse/images/icons/weather.png" alt="Weather">
                 <div class="icon-text">Погода.exe</div>
             </div>
 
             <div class="desktop-icon-btn icon-gap-top" onclick="if(typeof openDesktopApp === 'function') openDesktopApp('contacts-window')" title="Адресная книга">
-                <img src="resorse/images/icons/email.webp" alt="Contacts">
+                <img loading="lazy" decoding="async" src="resorse/images/icons/email.webp" alt="Contacts">
                 <div class="icon-text">Контакты.exe</div>
             </div>
 
             <div class="desktop-icon-btn icon-gap-bottom" onclick="if(typeof openDoomEasterEgg === 'function') { openDoomEasterEgg(); } else { alert('Для запуска DuuM.exe требуется современный браузер с поддержкой HTML5 Canvas.'); }" title="Запустить 3D-шутер DuuM.exe">
-                <img src="resorse/images/icons/doom_icon.webp" alt="DOOM" onerror="this.onerror=null; this.src='resorse/images/icons/Duum.webp'">
+                <img loading="lazy" decoding="async" src="resorse/images/icons/Duum.webp" alt="DOOM" onerror="this.onerror=null; this.src='resorse/images/icons/Duum.webp'">
                 <div class="icon-text">DuuM.exe</div>
             </div>
         </div>
@@ -169,7 +174,7 @@
          ====================================================================== -->
 		<div id="desktop-snake-widget" class="snake-widget-box" title="Авто-змейка">
 		<div class="anime-sitter" title="Добро пожаловать!">
-			<video src="resorse/images/gif/1anime5.webm" autoplay loop muted playsinline aria-label="Сидящий персонаж"></video>
+			<video src="resorse/images/gif/1anime5.webm" loop muted playsinline preload="none" aria-label="Сидящий персонаж"></video>
 		</div>
 		<div class="snake-widget-header">
 			<span>Snake_Arcade.exe</span>
@@ -188,11 +193,11 @@
          ====================================================================== -->
     <div id="header" class="win-window" data-win-title="Nazaryuk_V_Yu.exe">
 		<div class="anime-sitter anime-sitter-mobile" title="Добро пожаловать!">
-            <video src="resorse/images/gif/1anime5.webm" autoplay loop muted playsinline aria-label="Сидящий персонаж"></video>
+            <video src="resorse/images/gif/1anime5.webm" loop muted playsinline preload="none" aria-label="Сидящий персонаж"></video>
         </div>
         <div class="win-title-bar">
             <div class="win-title-text">
-                <img src="resorse/images/icons/folder.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> C:\DonNTU\Masters\Nazaryuk_V_Yu.exe
+                <img loading="lazy" decoding="async" src="resorse/images/icons/folder.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> C:\DonNTU\Masters\Nazaryuk_V_Yu.exe
             </div>
             <div class="win-controls">
                 <button class="win-btn" type="button" aria-label="Свернуть" title="Свернуть" onclick="if(typeof minimizeWin === 'function') minimizeWin('header', event)">_</button>
@@ -204,7 +209,7 @@
         <div class="win-window-body header-body">
             <div class="header-photo-col">
                 <div id="photomag" style="cursor: pointer;" onclick="if(typeof toggleMugshotBubble === 'function') toggleMugshotBubble(event)">
-                    <img src="resorse/images/mugshot.webp" onerror="this.onerror=null; this.src='resorse/images/mugshot.jpg';" width="300" height="400" title="Магистр ДонНТУ Назарюк В.Ю." alt="Магистр ДонНТУ Назарюк В.Ю.">
+                    <img fetchpriority="high" decoding="async" src="resorse/images/mugshot.webp" onerror="this.onerror=null; this.src='resorse/images/mugshot.jpg';" width="300" height="400" title="Магистр ДонНТУ Назарюк В.Ю." alt="Магистр ДонНТУ Назарюк В.Ю.">
                     
                     <div id="mugshot-bubble" style="display: none;" class="mascot-bubble">
                         Это я!
@@ -217,8 +222,8 @@
 			
             <div id="headertext">
                 <h1 class="hdr">Назарюк Владимир Юрьевич</h1>
-                <h3 class="hdr"><a href="https://donntu.ru/fmt" target="_blank">Факультет металлургии и теплоэнергетики</a></h3>
-                <h3 class="hdr"><a href="https://kmtm.fmt.donntu.ru/" target="_blank">Кафедра металлургических технологий и материаловедения</a></h3>
+                <h3 class="hdr"><a href="https://donntu.ru/fmt" target="_blank" rel="noopener noreferrer">Факультет металлургии и теплоэнергетики</a></h3>
+                <h3 class="hdr"><a href="https://kmtm.fmt.donntu.ru/" target="_blank" rel="noopener noreferrer">Кафедра металлургических технологий и материаловедения</a></h3>
                 <h3 class="hdr">Направление: 22.04.02 &laquo;Металлургия&raquo;</h3>
                 <h3 class="hdr">Профиль: &laquo;Металлургия черных металлов&raquo;</h3>
                 <h3 class="hdr">Тема выпускной квалификационной работы магистра: &laquo;Исследование влияния технологических параметров выплавки хромистых чугунов в индукционных печах на качество литых изделий&raquo;</h3>
@@ -240,7 +245,7 @@
 
         <div class="win-title-bar">
             <div class="win-title-text">
-                <img src="resorse/images/icons/doc.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Master_Portfolio.doc - Microsoft WordPad
+                <img loading="lazy" decoding="async" src="resorse/images/icons/doc.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Master_Portfolio.doc - Microsoft WordPad
             </div>
             <div class="win-controls">
                 <button class="win-btn" type="button" title="Свернуть" onclick="if(typeof minimizeWin === 'function') minimizeWin('middleblock', event)">_</button>
@@ -551,7 +556,7 @@
                             </p>
 
                             <figure class="ref-figure win-sunken-panel">
-                                <!-- Замените placeholder на: <img src="resorse/images/referat_fig1.webp" alt="Кинематическая схема испытательной установки по ГОСТ 30480-97"> -->
+                                <!-- Замените placeholder на: <img loading="lazy" decoding="async" src="resorse/images/referat_fig1.webp" alt="Кинематическая схема испытательной установки по ГОСТ 30480-97"> -->
                                 <div class="ref-fig-placeholder">Иллюстрация: Рисунок 1 (тут буит картинка, пока я ее не сделал)</div>
                                 <figcaption>Рисунок 1 &mdash; Кинематическая схема испытательной установки для исследования износостойкости при трении о незакрепленный абразив по ГОСТ&nbsp;30480-97 <a href="#ref-src-4" onclick="return scrollToRefAnchor('ref-src-4', event)">[4]</a></figcaption>
                             </figure>
@@ -745,7 +750,7 @@
                             </p>
 
                             <figure class="ref-figure win-sunken-panel">
-                                <!-- Замените placeholder на: <img src="resorse/images/referat_fig3.webp" alt="Схематическое изображение микроструктур чугунов ЧХ3, ИЧХ13 и ИЧХ28"> -->
+                                <!-- Замените placeholder на: <img loading="lazy" decoding="async" src="resorse/images/referat_fig3.webp" alt="Схематическое изображение микроструктур чугунов ЧХ3, ИЧХ13 и ИЧХ28"> -->
                                 <div class="ref-fig-placeholder">Иллюстрация: Рисунок 3 (фотки тоже нет)</div>
                                 <figcaption>Рисунок 3 &mdash; Схематическое изображение микроструктур исследованных чугунов в исходном литом состоянии: а &mdash; непрерывная сетка карбидов M<sub>3</sub>C в перлитной основе (ЧХ3); б &mdash; изолированные карбидные колонии M<sub>7</sub>C<sub>3</sub> в аустенитной матрице (ИЧХ13, ИЧХ28) <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a></figcaption>
                             </figure>
@@ -767,7 +772,7 @@
                             </p>
 
                             <figure class="ref-figure win-sunken-panel">
-                                <!-- Замените placeholder на: <img src="resorse/images/referat_fig4.webp" alt="Влияние температуры нагрева под закалку на твердость и износостойкость"> -->
+                                <!-- Замените placeholder на: <img loading="lazy" decoding="async" src="resorse/images/referat_fig4.webp" alt="Влияние температуры нагрева под закалку на твердость и износостойкость"> -->
                                 <div class="ref-fig-placeholder">Иллюстрация: Рисунок 4 (еще не нарисовал)</div>
                                 <figcaption>Рисунок 4 &mdash; Влияние температуры нагрева под закалку на воздухе на макротвердость (HRC) и относительную износостойкость (<i>K</i>) хромистого чугуна <a href="#ref-src-2" onclick="return scrollToRefAnchor('ref-src-2', event)">[2,</a> <a href="#ref-src-3" onclick="return scrollToRefAnchor('ref-src-3', event)">3]</a></figcaption>
                             </figure>
@@ -905,7 +910,7 @@
 						<ol>
 						
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sravnitelnye_ispytaniya_materiala_otlivok_koles_shlamovykh_nasosov_na_abrazivnyy_iznos_2024.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Назарюк В. Ю., Симоненко В. И. - Сравнительные испытания материала отливок колес шламовых насосов (2024)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sravnitelnye_ispytaniya_materiala_otlivok_koles_shlamovykh_nasosov_na_abrazivnyy_iznos_2024.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Назарюк В. Ю., Симоненко В. И. - Сравнительные испытания материала отливок колес шламовых насосов (2024)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Назарюк, В. Ю. Сравнительные испытания материала отливок колес шламовых насосов на абразивный износ / В. Ю. Назарюк, В. И. Симоненко // Металлургия XXI столетия глазами молодых : Материалы X Международной научно-практической конференции молодых ученых и студентов (2024 г.). — Донецк : Донецкий национальный технический университет, 2024. — С. 14–15.
 								</a>
 								<p><span class="cat">Авторы:</span> В. Ю. Назарюк, В. И. Симоненко</p>
@@ -917,7 +922,7 @@
 							</li>
 														
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sravnitelnye_ispytaniya_materiala_otlivok_koles_shlamovykh_nasosov_na_abrazivnyy_iznos_2025.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Назарюк В. Ю., Симоненко В. И. - Сравнительные испытания материала отливок колес шламовых насосов (2025)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sravnitelnye_ispytaniya_materiala_otlivok_koles_shlamovykh_nasosov_na_abrazivnyy_iznos_2025.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Назарюк В. Ю., Симоненко В. И. - Сравнительные испытания материала отливок колес шламовых насосов (2025)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Назарюк, В. Ю. Сравнительные испытания материала отливок колес шламовых насосов на абразивный износ / В. Ю. Назарюк, В. И. Симоненко // Металлургия XXI столетия глазами молодых : Материалы XI Международной научно-практической конференции молодых ученых и студентов (2025 г.). — Донецк : Донецкий национальный технический университет, 2025.
 								</a>
 								<p><span class="cat">Авторы:</span> В. Ю. Назарюк, В. И. Симоненко</p>
@@ -929,7 +934,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sozdanie_prognoznoy_modeli_iznosostoykosti_litykh_chugunov.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Назарюк В. Ю., Симоненко В. И. - Создание прогнозной модели износостойкости литых чугунов (2026)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazaryuk_V.Yu._Simonenko_V.I._-_Sozdanie_prognoznoy_modeli_iznosostoykosti_litykh_chugunov.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Назарюк В. Ю., Симоненко В. И. - Создание прогнозной модели износостойкости литых чугунов (2026)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Назарюк, В. Ю. Создание прогнозной модели износостойкости литых чугунов / В. Ю. Назарюк, В. И. Симоненко // Металлургия XXI столетия глазами молодых : Материалы XII Международной научно-практической конференции молодых ученых и студентов. — Донецк : Донецкий национальный технический университет, 2026.
 								</a>
 								<p><span class="cat">Авторы:</span> В. Ю. Назарюк, В. И. Симоненко</p>
@@ -944,7 +949,7 @@
 						<h2>Учебники, монографии и справочники по металлургии и материаловедению</h2>
 						<ol>
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Garber_M.E._-_Iznosostoykie_belye_chuguny_svoystva_struktura_tekhnologiya_ekspluatatsiya.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Гарбер М. Е. - Износостойкие белые чугуны (2010)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Garber_M.E._-_Iznosostoykie_belye_chuguny_svoystva_struktura_tekhnologiya_ekspluatatsiya.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Гарбер М. Е. - Износостойкие белые чугуны (2010)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Гарбер, М. Е. Износостойкие белые чугуны: свойства, структура, технология, эксплуатация / М. Е. Гарбер. — Москва : Машиностроение, 2010. — 280 с.
 								</a>
 								<p><span class="cat">Авторы:</span> М. Е. Гарбер</p>
@@ -956,7 +961,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Gavrilyuk_V.P._Tikhonovich_V.I._Shalevskaya_I.A._Gutko_Yu.I._-_Abrazivostoykie_vysokokhromistye_chuguny.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Гаврилюк В. П. и др. - Абразивостойкие высокохромистые чугуны (2010)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Gavrilyuk_V.P._Tikhonovich_V.I._Shalevskaya_I.A._Gutko_Yu.I._-_Abrazivostoykie_vysokokhromistye_chuguny.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Гаврилюк В. П. и др. - Абразивостойкие высокохромистые чугуны (2010)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Гаврилюк, В. П. Абразивостойкие высокохромистые чугуны / В. П. Гаврилюк, В. И. Тихонович, И. А. Шалевская, Ю. И. Гутько. — Луганск : Ноулидж, 2010.
 								</a>
 								<p><span class="cat">Авторы:</span> В. П. Гаврилюк, В. И. Тихонович, И. А. Шалевская, Ю. И. Гутько</p>
@@ -968,7 +973,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Zharkova_V.F._Grebnev_Yu.V._-_Vnepechnye_metody_obrabotki_stali.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Жаркова В. Ф., Гребнев Ю. В. - Внепечные методы обработки стали (2018)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Zharkova_V.F._Grebnev_Yu.V._-_Vnepechnye_metody_obrabotki_stali.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Жаркова В. Ф., Гребнев Ю. В. - Внепечные методы обработки стали (2018)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Жаркова, В. Ф. Внепечные методы обработки стали : учеб.-метод. пособие по выполнению практических и лабораторных работ / В. Ф. Жаркова, Ю. В. Гребнев. — Волгоград : ВолгГТУ, 2018. — 36 с.
 								</a>
 								<p><span class="cat">Авторы:</span> В. Ф. Жаркова, Ю. В. Гребнев</p>
@@ -980,7 +985,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Rabinowicz_E._-_Friction_and_Wear_of_Materials.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Rabinowicz E. - Friction and Wear of Materials (1995)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Rabinowicz_E._-_Friction_and_Wear_of_Materials.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Rabinowicz E. - Friction and Wear of Materials (1995)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Rabinowicz, E. Friction and Wear of Materials / E. Rabinowicz. — 2nd ed. — New York : John Wiley &amp; Sons, 1995. — 315 p.
 								</a>
 								<p><span class="cat">Авторы:</span> E. Rabinowicz</p>
@@ -992,7 +997,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Turkdogan_E.T._-_Fundamentals_of_Steelmaking.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Turkdogan E. T. - Fundamentals of Steelmaking (1996)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Turkdogan_E.T._-_Fundamentals_of_Steelmaking.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Turkdogan E. T. - Fundamentals of Steelmaking (1996)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Turkdogan, E. T. Fundamentals of Steelmaking / E. T. Turkdogan. — London : The Institute of Materials, 1996. — 331 p.
 								</a>
 								<p><span class="cat">Авторы:</span> E. T. Turkdogan</p>
@@ -1004,7 +1009,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Ghosh_A._Chatterjee_A._-_Ironmaking_and_Steelmaking_Theory_and_Practice.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Ghosh A., Chatterjee A. - Ironmaking and Steelmaking (2008)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Ghosh_A._Chatterjee_A._-_Ironmaking_and_Steelmaking_Theory_and_Practice.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Ghosh A., Chatterjee A. - Ironmaking and Steelmaking (2008)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Ghosh, A. Ironmaking and Steelmaking: Theory and Practice / A. Ghosh, A. Chatterjee. — New Delhi : PHI Learning, 2008.
 								</a>
 								<p><span class="cat">Авторы:</span> A. Ghosh, A. Chatterjee</p>
@@ -1020,7 +1025,7 @@
 						<h2>Научные статьи по структуре, легированию и термообработке износостойких чугунов</h2>
 						<ol>
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Konovalov_N.A._Krymov_V.N._Simonenko_V.I._-_Sravnitelnoe_issledovanie_struktury_i_svoystv_vysokokhromistykh_chugunov.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Коновалов Н. А., Крымов В. Н., Симоненко В. И. - Сравнительное исследование структуры и свойств высокохромистых чугунов', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Konovalov_N.A._Krymov_V.N._Simonenko_V.I._-_Sravnitelnoe_issledovanie_struktury_i_svoystv_vysokokhromistykh_chugunov.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Коновалов Н. А., Крымов В. Н., Симоненко В. И. - Сравнительное исследование структуры и свойств высокохромистых чугунов', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Коновалов, Н. А. Сравнительное исследование структуры и свойств высокохромистых чугунов / Н. А. Коновалов, В. Н. Крымов, В. И. Симоненко. — Донецк : Донецкий национальный технический университет.
 								</a>
 								<p><span class="cat">Авторы:</span> Н. А. Коновалов, В. Н. Крымов, В. И. Симоненко</p>
@@ -1032,7 +1037,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Anikeev_A.N._Sedukhin_V.V._Sergeev_D.V._-_Razrabotka_rezhimov_termicheskoy_obrabotki_chuguna_marki_ChKh16N2_s_tselyu_uvelicheniya_iznosostoykosti.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Аникеев А. Н., Седухин В. В., Сергеев Д. В. - Разработка режимов термической обработки чугуна марки ЧХ16Н2 (2015)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Anikeev_A.N._Sedukhin_V.V._Sergeev_D.V._-_Razrabotka_rezhimov_termicheskoy_obrabotki_chuguna_marki_ChKh16N2_s_tselyu_uvelicheniya_iznosostoykosti.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Аникеев А. Н., Седухин В. В., Сергеев Д. В. - Разработка режимов термической обработки чугуна марки ЧХ16Н2 (2015)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Аникеев, А. Н. Разработка режимов термической обработки чугуна марки ЧХ16Н2 с целью увеличения износостойкости / А. Н. Аникеев, В. В. Седухин, Д. В. Сергеев // Universum: Технические науки : электрон. научн. журн. — 2015. — № 6 (18).
 								</a>
 								<p><span class="cat">Авторы:</span> А. Н. Аникеев, В. В. Седухин, Д. В. Сергеев</p>
@@ -1044,7 +1049,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Mirzaev_D.A._Koryagin_Yu.D._Kulikov_A.A._Sozykina_A.S._-_Termicheskaya_obrabotka_otlivok_iz_belogo_iznosostoykogo_chuguna.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Мирзаев Д. А. и др. - Термическая обработка отливок из белого износостойкого чугуна (2013)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Mirzaev_D.A._Koryagin_Yu.D._Kulikov_A.A._Sozykina_A.S._-_Termicheskaya_obrabotka_otlivok_iz_belogo_iznosostoykogo_chuguna.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Мирзаев Д. А. и др. - Термическая обработка отливок из белого износостойкого чугуна (2013)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Мирзаев, Д. А. Термическая обработка отливок из белого износостойкого чугуна / Д. А. Мирзаев, Ю. Д. Корягин, А. А. Куликов, А. С. Созыкина // Вестник ЮУрГУ. Серия «Металлургия». — 2013. — Т. 13, № 2. — С. 111–115.
 								</a>
 								<p><span class="cat">Авторы:</span> Д. А. Мирзаев, Ю. Д. Корягин, А. А. Куликов, А. С. Созыкина</p>
@@ -1056,7 +1061,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Baranovskiy_A.E._Ilyushenko_V.M._Baranovskiy_E.F._Korotkin_G.P._-_Povyshenie_resursa_raboty_detaley_iz_iznosostoykikh_khromistykh_chugunov.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Барановский А. Э. и др. - Повышение ресурса работы деталей из износостойких хромистых чугунов (2011)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Baranovskiy_A.E._Ilyushenko_V.M._Baranovskiy_E.F._Korotkin_G.P._-_Povyshenie_resursa_raboty_detaley_iz_iznosostoykikh_khromistykh_chugunov.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Барановский А. Э. и др. - Повышение ресурса работы деталей из износостойких хромистых чугунов (2011)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Барановский, А. Э. Повышение ресурса работы деталей из износостойких хромистых чугунов / А. Э. Барановский, В. М. Ильюшенко, Э. Ф. Барановский, Г. П. Короткин // Литейное производство. — 2011. — № 2. — С. 15–18.
 								</a>
 								<p><span class="cat">Авторы:</span> А. Э. Барановский, В. М. Ильюшенко, Э. Ф. Барановский, Г. П. Короткин</p>
@@ -1068,7 +1073,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Baranovskiy_K.E._Ilyushenko_V.M._-_Mekhanicheskie_svoystva_khromistykh_chugunov_evtekticheskogo_sostava.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Барановский К. Э., Ильюшенко В. М. - Механические свойства хромистых чугунов эвтектического состава (2008)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Baranovskiy_K.E._Ilyushenko_V.M._-_Mekhanicheskie_svoystva_khromistykh_chugunov_evtekticheskogo_sostava.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Барановский К. Э., Ильюшенко В. М. - Механические свойства хромистых чугунов эвтектического состава (2008)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Барановский, К. Э. Механические свойства хромистых чугунов эвтектического состава / К. Э. Барановский, В. М. Ильюшенко // Литье и металлургия. — 2008. — № 2 (46). — С. 23–24.
 								</a>
 								<p><span class="cat">Авторы:</span> К. Э. Барановский, В. М. Ильюшенко</p>
@@ -1080,7 +1085,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Idrazov_S-E.S._Tepsaev_A.N._Shabuev_S.A-V._Tepsaev_N.A-V._Patiev_T.S._-_Issledovaniya_abrazivnoy_iznosostoykosti_vysokokhromistogo_chuguna_legirovannogo_titanom.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Идразов С.-Э. С. и др. - Исследования абразивной износостойкости высокохромистого чугуна, легированного титаном (2005)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Idrazov_S-E.S._Tepsaev_A.N._Shabuev_S.A-V._Tepsaev_N.A-V._Patiev_T.S._-_Issledovaniya_abrazivnoy_iznosostoykosti_vysokokhromistogo_chuguna_legirovannogo_titanom.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Идразов С.-Э. С. и др. - Исследования абразивной износостойкости высокохромистого чугуна, легированного титаном (2005)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Идразов, С.-Э. С. Исследования абразивной износостойкости высокохромистого чугуна, легированного титаном / С.-Э. С. Идразов, А. Н. Тепсаев, С. А.-В. Шабуев, Н. А.-В. Тепсаев, Т. С. Патиев // ГГНИ им. акад. М. Д. Миллионщикова. — 2005. — С. 168–173.
 								</a>
 								<p><span class="cat">Авторы:</span> С.-Э. С. Идразов, А. Н. Тепсаев, С. А.-В. Шабуев, Н. А.-В. Тепсаев, Т. С. Патиев</p>
@@ -1095,7 +1100,7 @@
 						<h2>Статьи по индукционной плавке, расчету шихты и угару элементов</h2>
 						<ol>
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Rumyantseva_G.A._Kabishov_S.M._Ratnikov_P.E._Shenets_S.L._-_Eksperimentalnye_issledovaniya_ugara_legiruyushchikh_elementov_pri_vyplavke_khromistykh_chugunov_v_induktsionnykh_pechakh.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Румянцева Г. А. и др. - Экспериментальные исследования угара легирующих элементов при выплавке хромистых чугунов', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Rumyantseva_G.A._Kabishov_S.M._Ratnikov_P.E._Shenets_S.L._-_Eksperimentalnye_issledovaniya_ugara_legiruyushchikh_elementov_pri_vyplavke_khromistykh_chugunov_v_induktsionnykh_pechakh.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Румянцева Г. А. и др. - Экспериментальные исследования угара легирующих элементов при выплавке хромистых чугунов', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Румянцева, Г. А. Экспериментальные исследования угара легирующих элементов при выплавке хромистых чугунов в индукционных печах / Г. А. Румянцева, С. М. Кабишов, П. Э. Ратников, С. Л. Шенец. — Минск : БНТУ. — С. 70–75.
 								</a>
 								<p><span class="cat">Авторы:</span> Г. А. Румянцева, С. М. Кабишов, П. Э. Ратников, С. Л. Шенец</p>
@@ -1107,7 +1112,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Jafari-Ramiani_A._Yousefi_D._Mohajeri_M._-_Iterative_Standard_Strategy_for_Non-Linear_Optimization_in_Melting_Furnace_Charge_Calculations.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Jafari-Ramiani A., Yousefi D., Mohajeri M. - Iterative Standard Strategy for Non-Linear Optimization in Melting Furnace Charge Calculations (2021)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Jafari-Ramiani_A._Yousefi_D._Mohajeri_M._-_Iterative_Standard_Strategy_for_Non-Linear_Optimization_in_Melting_Furnace_Charge_Calculations.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Jafari-Ramiani A., Yousefi D., Mohajeri M. - Iterative Standard Strategy for Non-Linear Optimization in Melting Furnace Charge Calculations (2021)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Jafari-Ramiani, A. Iterative Standard Strategy for Non-Linear Optimization in Melting Furnace Charge Calculations / A. Jafari-Ramiani, D. Yousefi, M. Mohajeri // International Journal of Metalcasting. — 2021. — Vol. 16. — P. 1423–1432.
 								</a>
 								<p><span class="cat">Авторы:</span> A. Jafari-Ramiani, D. Yousefi, M. Mohajeri</p>
@@ -1119,7 +1124,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Seidu_S.O._Onigbajumo_A._-_Development_of_Charge_Calculation_Program_for_Target_Steel_in_Induction_Furnace.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Seidu S. O., Onigbajumo A. - Development of Charge Calculation Program for Target Steel in Induction Furnace (2015)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Seidu_S.O._Onigbajumo_A._-_Development_of_Charge_Calculation_Program_for_Target_Steel_in_Induction_Furnace.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Seidu S. O., Onigbajumo A. - Development of Charge Calculation Program for Target Steel in Induction Furnace (2015)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Seidu, S. O. Development of charge calculation program for target steel in induction furnace / S. O. Seidu, A. Onigbajumo // Leonardo Electronic Journal of Practices and Technologies. — 2015. — Issue 27. — P. 81–97.
 								</a>
 								<p><span class="cat">Авторы:</span> S. O. Seidu, A. Onigbajumo</p>
@@ -1134,7 +1139,7 @@
 						<h2>Литература по регрессионному анализу, машинному обучению и оптимизации</h2>
 						<ol>
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Montgomery_D.C._Peck_E.A._Vining_G.G._-_Introduction_to_Linear_Regression_Analysis.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Montgomery D. C., Peck E. A., Vining G. G. - Introduction to Linear Regression Analysis (2012)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Montgomery_D.C._Peck_E.A._Vining_G.G._-_Introduction_to_Linear_Regression_Analysis.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Montgomery D. C., Peck E. A., Vining G. G. - Introduction to Linear Regression Analysis (2012)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Montgomery, D. C. Introduction to Linear Regression Analysis / D. C. Montgomery, E. A. Peck, G. G. Vining. — 5th ed. — Hoboken, NJ : John Wiley &amp; Sons, 2012. — 645 p.
 								</a>
 								<p><span class="cat">Авторы:</span> D. C. Montgomery, E. A. Peck, G. G. Vining</p>
@@ -1146,7 +1151,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/James_G._Witten_D._Hastie_T._Tibshirani_R._-_An_Introduction_to_Statistical_Learning_with_Applications_in_R.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'James G. et al. - An Introduction to Statistical Learning (2021)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/James_G._Witten_D._Hastie_T._Tibshirani_R._-_An_Introduction_to_Statistical_Learning_with_Applications_in_R.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'James G. et al. - An Introduction to Statistical Learning (2021)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									James, G. An Introduction to Statistical Learning: with Applications in R / G. James, D. Witten, T. Hastie, R. Tibshirani. — 2nd ed. — New York : Springer, 2021.
 								</a>
 								<p><span class="cat">Авторы:</span> G. James, D. Witten, T. Hastie, R. Tibshirani</p>
@@ -1158,7 +1163,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Tibshirani_R._-_Regression_Shrinkage_and_Selection_via_the_Lasso.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Tibshirani R. - Regression Shrinkage and Selection via the Lasso (1996)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Tibshirani_R._-_Regression_Shrinkage_and_Selection_via_the_Lasso.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Tibshirani R. - Regression Shrinkage and Selection via the Lasso (1996)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Tibshirani, R. Regression Shrinkage and Selection via the Lasso / R. Tibshirani // Journal of the Royal Statistical Society. Series B (Methodological). — 1996. — Vol. 58, No. 1. — P. 267–288.
 								</a>
 								<p><span class="cat">Авторы:</span> R. Tibshirani</p>
@@ -1170,7 +1175,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Zou_H._Hastie_T._-_Regularization_and_Variable_Selection_via_the_Elastic_Net.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Zou H., Hastie T. - Regularization and Variable Selection via the Elastic Net (2005)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Zou_H._Hastie_T._-_Regularization_and_Variable_Selection_via_the_Elastic_Net.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Zou H., Hastie T. - Regularization and Variable Selection via the Elastic Net (2005)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Zou, H. Regularization and Variable Selection via the Elastic Net / H. Zou, T. Hastie // Journal of the Royal Statistical Society. Series B (Statistical Methodology). — 2005. — Vol. 67, No. 2. — P. 301–320.
 								</a>
 								<p><span class="cat">Авторы:</span> H. Zou, T. Hastie</p>
@@ -1185,7 +1190,7 @@
 						<h2>Переводы публикаций на английский язык</h2>
 						<ol>
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Development_of_a_Predictive_Model_for_Wear_Resistance_of_Cast_Irons.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Nazaryuk V. Yu., Simonenko V. I. - Development of a Predictive Model for Wear Resistance of Cast Irons (2026)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Development_of_a_Predictive_Model_for_Wear_Resistance_of_Cast_Irons.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Nazaryuk V. Yu., Simonenko V. I. - Development of a Predictive Model for Wear Resistance of Cast Irons (2026)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Nazariuk, V. Yu. Development of a Predictive Model for Wear Resistance of Cast Irons / V. Yu. Nazariuk, V. I. Simonenko // Donetsk National Technical University. — 2026.
 								</a>
 								<p><span class="cat">Авторы:</span> V. Yu. Nazariuk, V. I. Simonenko</p>
@@ -1197,7 +1202,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Comparative_Abrasive_Wear_Tests_of_Slurry_Pump_Impeller_Casting_Materials_2025.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Nazaryuk V. Yu., Simonenko V. I. - Comparative Abrasive Wear Tests of Slurry Pump Impeller Casting Materials (2025)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Comparative_Abrasive_Wear_Tests_of_Slurry_Pump_Impeller_Casting_Materials_2025.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Nazaryuk V. Yu., Simonenko V. I. - Comparative Abrasive Wear Tests of Slurry Pump Impeller Casting Materials (2025)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Nazariuk, V. Yu. Comparative Abrasive Wear Tests of Slurry Pump Impeller Casting Materials / V. Yu. Nazariuk, V. I. Simonenko // Metallurgy of the 21st Century Through the Eyes of the Young : Proceedings of the XI International Scientific and Practical Conference of Young Scientists and Students (May 2025). — Donetsk : DonNTU, 2025.
 								</a>
 								<p><span class="cat">Авторы:</span> V. Yu. Nazariuk, V. I. Simonenko</p>
@@ -1209,7 +1214,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Comparative_Abrasive_Wear_Tests_of_Slurry_Pump_Impeller_Casting_Materials_2024.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Nazaryuk V. Yu., Simonenko V. I. - Comparative Abrasive Wear Tests of Slurry Pump Impeller Casting Materials (2024)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Nazariuk_V.Yu._Simonenko_V.I._-_Comparative_Abrasive_Wear_Tests_of_Slurry_Pump_Impeller_Casting_Materials_2024.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Nazaryuk V. Yu., Simonenko V. I. - Comparative Abrasive Wear Tests of Slurry Pump Impeller Casting Materials (2024)', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Nazariuk, V. Yu. Comparative Abrasive Wear Tests of Slurry Pump Impeller Casting Materials / V. Yu. Nazariuk, V. I. Simonenko // Metallurgy of the 21st Century Through the Eyes of the Young : Proceedings of the X International Scientific and Practical Conference of Young Scientists and Students (May 28–29, 2024). — Donetsk : DonNTU, 2024. — P. 14–15.
 								</a>
 								<p><span class="cat">Авторы:</span> V. Yu. Nazariuk, V. I. Simonenko</p>
@@ -1221,7 +1226,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Konovalov_N.A._Krymov_V.N._Simonenko_V.I._-_Comparative%20Study_of_the_Structure_and_Properties_of_High-Chromium_Cast_Irons.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Konovalov N. A., Krymov V. N., Simonenko V. I. - Comparative Study of the Structure and Properties of High-Chromium Cast Irons', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Konovalov_N.A._Krymov_V.N._Simonenko_V.I._-_Comparative%20Study_of_the_Structure_and_Properties_of_High-Chromium_Cast_Irons.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Konovalov N. A., Krymov V. N., Simonenko V. I. - Comparative Study of the Structure and Properties of High-Chromium Cast Irons', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Konovalov, N. A. Comparative Study of the Structure and Properties of High-Chromium Cast Irons / N. A. Konovalov, V. N. Krymov, V. I. Simonenko // Donetsk National Technical University.
 								</a>
 								<p><span class="cat">Авторы:</span> N. A. Konovalov, V. N. Krymov, V. I. Simonenko</p>
@@ -1233,7 +1238,7 @@
 							</li>
 
 							<li class="lib">
-								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Krymov_V.N._Chebanu_D.V._-_Influence_of_Heat_Treatment_on_the_Structure_and_Wear_Resistance_of_High-Chromium_Cast_Iron.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Krymov V. N., Chebanu D. V. - Influence of Heat Treatment on the Structure and Wear Resistance of High-Chromium Cast Iron', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;">
+								<a href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/Krymov_V.N._Chebanu_D.V._-_Influence_of_Heat_Treatment_on_the_Structure_and_Wear_Resistance_of_High-Chromium_Cast_Iron.pdf" target="_blank" onclick="if(typeof loadDocFrame === 'function') { loadDocFrame(this.href, 'Krymov V. N., Chebanu D. V. - Influence of Heat Treatment on the Structure and Wear Resistance of High-Chromium Cast Iron', this); return false; }" style="color: #0000CD; font-weight: 700; font-size: 16px;" rel="noopener noreferrer">
 									Krymov, V. N. Influence of Heat Treatment on the Structure and Wear Resistance of High-Chromium Cast Iron / V. N. Krymov, D. V. Chebanu // Donbass of the Future Through the Eyes of Young Scientists. — Donetsk : DonNTU. — P. 215–219.
 								</a>
 								<p><span class="cat">Авторы:</span> V. N. Krymov, D. V. Chebanu</p>
@@ -1261,7 +1266,7 @@
                             <h2>Туризм как способ перезагрузки</h2>
 
                             <figure class="tour-fig tour-fig-side-wide win-sunken-panel">
-                                <img src="resorse/images/Bike1.webp" alt="Я на вершине Саур-Могилы с велосипедом">
+                                <img loading="lazy" decoding="async" src="resorse/images/Bike1.webp" alt="Я на вершине Саур-Могилы с велосипедом">
                                 <figcaption class="tour-caption">Я на вершине Саур-Могилы с велосипедом</figcaption>
                             </figure>
 
@@ -1277,7 +1282,7 @@
                             <h2>Водные походы: по Волге под парусом</h2>
 
                             <figure class="tour-fig tour-fig-right win-sunken-panel">
-                                <img src="resorse/images/boat1.webp" alt="Я у паруса посреди Волги">
+                                <img loading="lazy" decoding="async" src="resorse/images/boat1.webp" alt="Я у паруса посреди Волги">
                                 <figcaption class="tour-caption">Я у паруса посреди Волги</figcaption>
                             </figure>
 
@@ -1293,11 +1298,11 @@
 
                             <div class="tour-grid-2">
                                 <figure class="tour-fig win-sunken-panel">
-                                    <img src="resorse/images/boat.webp" alt="Место рулевого на лодке">
+                                    <img loading="lazy" decoding="async" src="resorse/images/boat.webp" alt="Место рулевого на лодке">
                                     <figcaption class="tour-caption">Место рулевого на лодке</figcaption>
                                 </figure>
                                 <figure class="tour-fig win-sunken-panel">
-                                    <img src="resorse/images/boat2.webp" alt="Проход по Астрахани">
+                                    <img loading="lazy" decoding="async" src="resorse/images/boat2.webp" alt="Проход по Астрахани">
                                     <figcaption class="tour-caption">Проход по Астрахани</figcaption>
                                 </figure>
                             </div>
@@ -1307,7 +1312,7 @@
                             <h2>Велотуризм и байкпакинг</h2>
 
                             <figure class="tour-fig tour-fig-right win-sunken-panel">
-                                <img src="resorse/images/Bike2.webp" alt="Велопоход с байкпакингом">
+                                <img loading="lazy" decoding="async" src="resorse/images/Bike2.webp" alt="Велопоход с байкпакингом">
                                 <figcaption class="tour-caption">Велопоход с байкпакингом</figcaption>
                             </figure>
 
@@ -1333,11 +1338,11 @@
 
                             <div class="tour-grid-2-land">
                                 <figure class="tour-fig win-sunken-panel">
-                                    <img src="resorse/images/Bike3.webp" alt="ПВД в Зуевке">
+                                    <img loading="lazy" decoding="async" src="resorse/images/Bike3.webp" alt="ПВД в Зуевке">
                                     <figcaption class="tour-caption">ПВД в Зуевке</figcaption>
                                 </figure>
                                 <figure class="tour-fig win-sunken-panel">
-                                    <img src="resorse/images/bike.webp" onerror="this.onerror=null; this.src='resorse/images/bike.jpg';" alt="ПВД в Зуевке">
+                                    <img loading="lazy" decoding="async" src="resorse/images/Bike.webp" alt="ПВД в Зуевке">
                                     <figcaption class="tour-caption">ПВД в Зуевке</figcaption>
                                 </figure>
                             </div>
@@ -1347,56 +1352,56 @@
 
                         <h2>Туристическая и велокультура в нашем университете</h2>
                         <p>
-                            На <a href="http://masters.donntu.ru/" target="_blank">портале магистров ДонНТУ</a> многие выпускники посвящали индивидуальные разделы туризму, походам и велосипедам. Вот подборка работ, которые мне понравились:
+                            На <a href="https://masters.donntu.ru/" target="_blank" rel="noopener noreferrer">портале магистров ДонНТУ</a> многие выпускники посвящали индивидуальные разделы туризму, походам и велосипедам. Вот подборка работ, которые мне понравились:
                         </p>
 
                         <table class="resume-table" id="velo-alumni">
                             <tr class="odd">
                                 <td class="c1">Туризм и ПВД</td>
                                 <td class="c2">
-                                    <a href="https://masters.donntu.ru/2009/ggeo/silin/ind/index.htm" target="_blank">Силин А. В.</a> (2009, ГГФ), 
-                                    <a href="https://masters.donntu.ru/2022/ief/butyatina/ind/index.htm" target="_blank">Бутятина Д. В.</a> (2022, ИЭФ), 
-                                    <a href="https://masters.donntu.ru/2014/fkita/zinyar/ind/index.htm" target="_blank">Зиняр А. Ю.</a> (2014, ФКИТА), 
-                                    <a href="https://masters.donntu.ru/2019/feht/butsyak/ind/index.htm" target="_blank">Буцяк В. С.</a> (2019, ФЭХТ), 
-                                    <a href="https://masters.donntu.ru/2009/fem/kuzmina/ind/index.htm" target="_blank">Кузьмина М. С.</a> (2009, ФЭМ), 
-                                    <a href="https://masters.donntu.ru/2011/fimm/pharaon/library/article10.htm" target="_blank">Фараон А. В.</a> (2011, ФИММ), 
-                                    <a href="https://masters.donntu.ru/2009/mech/stolyarov/index.htm" target="_blank">Столяров М. А.</a> (2009, МехФ), 
-                                    <a href="https://masters.donntu.ru/2018/etf/razumov/index.htm" target="_blank">Разумов К. О.</a> (2018, ЭТФ), 
-                                    <a href="https://masters.donntu.ru/2011/etf/suchorukov/ind/index.htm" target="_blank">Сухоруков А. И.</a> (2011, ЭТФ), 
-                                    <a href="https://masters.donntu.ru/2008/fvti/vypritskaya/index.htm" target="_blank">Выприцкая Е. В.</a> (2008, ФВТИ), 
-                                    <a href="https://masters.donntu.ru/2010/igg/krasnikov/ind/index.htm" target="_blank">Красников А. С.</a> (2010, ИГГ), 
-                                    <a href="https://masters.donntu.ru/2008/fema/chelpanov/ind/index.htm" target="_blank">Челпанов М. А.</a> (2008, ФЭМА), 
-                                    <a href="https://masters.donntu.ru/2016/frt/batskalova/ind/index.htm" target="_blank">Бацкалова В. В.</a> (2016, ФРТ), 
-                                    <a href="https://masters.donntu.ru/2012/fkita/budishevskiy/ind/index.htm" target="_blank">Будишевский И. С.</a> (2012, ФКИТА)
+                                    <a href="https://masters.donntu.ru/2009/ggeo/silin/ind/index.htm" target="_blank" rel="noopener noreferrer">Силин А. В.</a> (2009, ГГФ),
+                                    <a href="https://masters.donntu.ru/2022/ief/butyatina/ind/index.htm" target="_blank" rel="noopener noreferrer">Бутятина Д. В.</a> (2022, ИЭФ),
+                                    <a href="https://masters.donntu.ru/2014/fkita/zinyar/ind/index.htm" target="_blank" rel="noopener noreferrer">Зиняр А. Ю.</a> (2014, ФКИТА),
+                                    <a href="https://masters.donntu.ru/2019/feht/butsyak/ind/index.htm" target="_blank" rel="noopener noreferrer">Буцяк В. С.</a> (2019, ФЭХТ),
+                                    <a href="https://masters.donntu.ru/2009/fem/kuzmina/ind/index.htm" target="_blank" rel="noopener noreferrer">Кузьмина М. С.</a> (2009, ФЭМ),
+                                    <a href="https://masters.donntu.ru/2011/fimm/pharaon/library/article10.htm" target="_blank" rel="noopener noreferrer">Фараон А. В.</a> (2011, ФИММ),
+                                    <a href="https://masters.donntu.ru/2009/mech/stolyarov/index.htm" target="_blank" rel="noopener noreferrer">Столяров М. А.</a> (2009, МехФ),
+                                    <a href="https://masters.donntu.ru/2018/etf/razumov/index.htm" target="_blank" rel="noopener noreferrer">Разумов К. О.</a> (2018, ЭТФ),
+                                    <a href="https://masters.donntu.ru/2011/etf/suchorukov/ind/index.htm" target="_blank" rel="noopener noreferrer">Сухоруков А. И.</a> (2011, ЭТФ),
+                                    <a href="https://masters.donntu.ru/2008/fvti/vypritskaya/index.htm" target="_blank" rel="noopener noreferrer">Выприцкая Е. В.</a> (2008, ФВТИ),
+                                    <a href="https://masters.donntu.ru/2010/igg/krasnikov/ind/index.htm" target="_blank" rel="noopener noreferrer">Красников А. С.</a> (2010, ИГГ),
+                                    <a href="https://masters.donntu.ru/2008/fema/chelpanov/ind/index.htm" target="_blank" rel="noopener noreferrer">Челпанов М. А.</a> (2008, ФЭМА),
+                                    <a href="https://masters.donntu.ru/2016/frt/batskalova/ind/index.htm" target="_blank" rel="noopener noreferrer">Бацкалова В. В.</a> (2016, ФРТ),
+                                    <a href="https://masters.donntu.ru/2012/fkita/budishevskiy/ind/index.htm" target="_blank" rel="noopener noreferrer">Будишевский И. С.</a> (2012, ФКИТА)
                                 </td>
                             </tr>
                             <tr class="even">
                                 <td class="c1">Спорт и кросс-кантри</td>
                                 <td class="c2">
-                                    <a href="https://masters.donntu.ru/2011/fimm/kurpyakov/ind/index.htm" target="_blank">Курпяков Р. В.</a> (2011, ФИММ), 
-                                    <a href="https://masters.donntu.ru/2011/fknt/murzin/ind/index.htm" target="_blank">Мурзин Б. П.</a> (2011, ФКНТ), 
-                                    <a href="https://masters.donntu.ru/2013/fknt/shumskiy/ind/index.htm" target="_blank">Шумский А. А.</a> (2013, ФКНТ), 
-                                    <a href="https://masters.donntu.ru/2015/fimm/golenkov/ind/index.htm" target="_blank">Голенков Е. В.</a> (2015, ФИММ)
+                                    <a href="https://masters.donntu.ru/2011/fimm/kurpyakov/ind/index.htm" target="_blank" rel="noopener noreferrer">Курпяков Р. В.</a> (2011, ФИММ),
+                                    <a href="https://masters.donntu.ru/2011/fknt/murzin/ind/index.htm" target="_blank" rel="noopener noreferrer">Мурзин Б. П.</a> (2011, ФКНТ),
+                                    <a href="https://masters.donntu.ru/2013/fknt/shumskiy/ind/index.htm" target="_blank" rel="noopener noreferrer">Шумский А. А.</a> (2013, ФКНТ),
+                                    <a href="https://masters.donntu.ru/2015/fimm/golenkov/ind/index.htm" target="_blank" rel="noopener noreferrer">Голенков Е. В.</a> (2015, ФИММ)
                                 </td>
                             </tr>
                             <tr class="odd">
                                 <td class="c1">Матчасть и апгрейд</td>
                                 <td class="c2">
-                                    <a href="https://masters.donntu.ru/2008/fvti/korochenkov/ind/velo.htm" target="_blank">Короченков Д. А.</a> (2008, ФВТИ), 
-                                    <a href="https://masters.donntu.ru/2009/fvti/evdokimov/ind/index.htm" target="_blank">Евдокимов И. А.</a> (2009, ФВТИ), 
-                                    <a href="https://masters.donntu.ru/2015/fknt/krayniy/ind/index.htm" target="_blank">Крайний А. В.</a> (2015, ФКНТ), 
-                                    <a href="https://masters.donntu.ru/2022/fkita/shakhovoy/ind/index.htm" target="_blank">Шаховой М. В.</a> (2022, ФКИТА)
+                                    <a href="https://masters.donntu.ru/2008/fvti/korochenkov/ind/velo.htm" target="_blank" rel="noopener noreferrer">Короченков Д. А.</a> (2008, ФВТИ),
+                                    <a href="https://masters.donntu.ru/2009/fvti/evdokimov/ind/index.htm" target="_blank" rel="noopener noreferrer">Евдокимов И. А.</a> (2009, ФВТИ),
+                                    <a href="https://masters.donntu.ru/2015/fknt/krayniy/ind/index.htm" target="_blank" rel="noopener noreferrer">Крайний А. В.</a> (2015, ФКНТ),
+                                    <a href="https://masters.donntu.ru/2022/fkita/shakhovoy/ind/index.htm" target="_blank" rel="noopener noreferrer">Шаховой М. В.</a> (2022, ФКИТА)
                                 </td>
                             </tr>
                             <tr class="even">
                                 <td class="c1">Личный опыт и город</td>
                                 <td class="c2">
-                                    <a href="https://masters.donntu.ru/2005/fvti/lukyanov/index.htm" target="_blank">Лукьянов С. В.</a> (2005, ФВТИ), 
-                                    <a href="https://masters.donntu.ru/2011/fkita/lyubchak/ind/index.htm" target="_blank">Любчак В. В.</a> (2011, ФКИТА), 
-                                    <a href="https://masters.donntu.ru/2011/fknt/titarenko/cvr.htm" target="_blank">Титаренко А. В.</a> (2011, ФКНТ), 
-                                    <a href="https://masters.donntu.ru/2010/fkita/tsibulka/ind/index.htm" target="_blank">Цыбулька Д. В.</a> (2010, ФКИТА), 
-                                    <a href="https://masters.donntu.ru/2014/fimm/barkov/ind/index.htm" target="_blank">Барков А. В.</a> (2014, ФИММ), 
-                                    <a href="https://masters.donntu.ru/2014/fknt/brynza/ind/index.htm" target="_blank">Брынза В. С.</a> (2014, ФКНТ)
+                                    <a href="https://masters.donntu.ru/2005/fvti/lukyanov/index.htm" target="_blank" rel="noopener noreferrer">Лукьянов С. В.</a> (2005, ФВТИ),
+                                    <a href="https://masters.donntu.ru/2011/fkita/lyubchak/ind/index.htm" target="_blank" rel="noopener noreferrer">Любчак В. В.</a> (2011, ФКИТА),
+                                    <a href="https://masters.donntu.ru/2011/fknt/titarenko/cvr.htm" target="_blank" rel="noopener noreferrer">Титаренко А. В.</a> (2011, ФКНТ),
+                                    <a href="https://masters.donntu.ru/2010/fkita/tsibulka/ind/index.htm" target="_blank" rel="noopener noreferrer">Цыбулька Д. В.</a> (2010, ФКИТА),
+                                    <a href="https://masters.donntu.ru/2014/fimm/barkov/ind/index.htm" target="_blank" rel="noopener noreferrer">Барков А. В.</a> (2014, ФИММ),
+                                    <a href="https://masters.donntu.ru/2014/fknt/brynza/ind/index.htm" target="_blank" rel="noopener noreferrer">Брынза В. С.</a> (2014, ФКНТ)
                                 </td>
                             </tr>
                         </table>
@@ -1404,10 +1409,10 @@
                         <h2>Тематические ссылки</h2>
                         <ul class="content">
                             <li class="ct1">
-                                <a href="https://nakarte.me/" target="_blank">Сервис Nakarte.me</a> - основной инструмент для планирования туристических маршрутов по топографическим картам и спутниковым снимкам.
+                                <a href="https://nakarte.me/" target="_blank" rel="noopener noreferrer">Сервис Nakarte.me</a> - основной инструмент для планирования туристических маршрутов по топографическим картам и спутниковым снимкам.
                             </li>
                             <li class="ct1">
-                                <a href="http://masters.donntu.ru" target="_blank">Портал магистров ДонНТУ</a> - раздел индивидуальных тем выпускников прошлых лет.
+                                <a href="https://masters.donntu.ru" target="_blank" rel="noopener noreferrer">Портал магистров ДонНТУ</a> - раздел индивидуальных тем выпускников прошлых лет.
                             </li>
                         </ul>
                     </div>
@@ -1420,7 +1425,7 @@
                         <button type="button" class="clippy-close-btn" title="Скрыть подсказку" onclick="event.stopPropagation(); document.getElementById('clippy-assistant').classList.add('is-collapsed')">×</button>
                         <span id="clippy-text">Рад знакомству! Это мое резюме!</span>
                     </div>
-                    <img src="resorse/images/gif/anime4.gif" alt="Помощник" class="clippy-avatar" title="Нажмите, чтобы показать/скрыть подсказку" onclick="document.getElementById('clippy-assistant').classList.toggle('is-collapsed')">
+                    <img loading="lazy" decoding="async" src="resorse/images/gif/anime4.gif" alt="Помощник" class="clippy-avatar" title="Нажмите, чтобы показать/скрыть подсказку" onclick="document.getElementById('clippy-assistant').classList.toggle('is-collapsed')">
                 </div>
             </div>
         </div>
@@ -1438,7 +1443,7 @@
     <div id="doc-viewer-window" class="win-window" data-win-title="PDF_Viewer.exe" style="display: none;">
         <div class="win-title-bar">
             <div class="win-title-text">
-                <img src="resorse/images/icons/doc.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> <span id="pdf-viewer-title">Просмотр документа</span>
+                <img loading="lazy" decoding="async" src="resorse/images/icons/doc.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> <span id="pdf-viewer-title">Просмотр документа</span>
             </div>
             <div class="win-controls">
                 <button class="win-btn" type="button" title="Свернуть" onclick="if(typeof minimizeWin === 'function') minimizeWin('doc-viewer-window', event)">_</button>
@@ -1447,7 +1452,7 @@
             </div>
         </div>
         <div class="win-window-body">
-            <iframe id="doc-frame" src="about:blank"></iframe>
+            <iframe id="doc-frame" src="about:blank" title="Просмотр документа" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
         <div class="win-statusbar">
             <div class="status-cell" id="doc-viewer-status">Документ загружен</div>
@@ -1499,7 +1504,7 @@
     <div id="doom-guide-window" class="win-window" data-win-title="DuuM manual.txt" style="display: none;">
         <div class="win-title-bar">
             <div class="win-title-text">
-                <img src="resorse/images/icons/doc.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> DuuM manual.txt - Блокнот
+                <img loading="lazy" decoding="async" src="resorse/images/icons/doc.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> DuuM manual.txt - Блокнот
             </div>
             <div class="win-controls">
                 <button class="win-btn" type="button" title="Свернуть" onclick="if(typeof minimizeWin === 'function') minimizeWin('doom-guide-window', event)">_</button>
@@ -1528,7 +1533,7 @@
                 </p>
 
                 <div class="mag-img-box">
-                    <img src="resorse/images/doom_screen_hud.webp" alt="Скриншот интерфейса">
+                    <img loading="lazy" decoding="async" src="resorse/images/doom_screen_hud.webp" alt="Скриншот интерфейса">
                     <div class="mag-caption">
                         <b>Интерфейс аскетичен.</b> В нижней части экрана располагается HUD: портрет протагониста, показатели здоровья (HEALTH) и оставшегося времени (TIME). Мельче выведена статистика убийств (FRAGS), активное оружие (WEAPON) и текущий боезапас (AMMO).
                     </div>
@@ -1590,21 +1595,21 @@
 
             <div class="contact-item">
                 <a class="contact-icon-link" href="mailto:nazariuk.donntu@gmail.com?subject=Вопрос с сайта" title="Написать письмо">
-                    <img class="contact-icon" src="resorse/images/icons/email.webp" alt="Email">
+                    <img loading="lazy" decoding="async" class="contact-icon" src="resorse/images/icons/email.webp" alt="Email">
                 </a>
                 <span class="contact-text"><strong>E-mail:</strong> nazariuk.donntu@gmail.com</span>
             </div>
 
             <div class="contact-item">
-                <a class="contact-icon-link" href="https://discord.com/users/521297931039408139" target="_blank" title="Открыть профиль Discord">
-                    <img class="contact-icon" src="resorse/images/icons/discord.webp" alt="Discord">
+                <a class="contact-icon-link" href="https://discord.com/users/521297931039408139" target="_blank" title="Открыть профиль Discord" rel="noopener noreferrer">
+                    <img loading="lazy" decoding="async" class="contact-icon" src="resorse/images/icons/discord.webp" alt="Discord">
                 </a>
                 <span class="contact-text"><strong>Discord:</strong> 521297931039408139</span>
             </div>
 
             <div class="contact-item">
-                <a class="contact-icon-link" href="https://github.com/voxhrim" target="_blank" title="Открыть GitHub">
-                    <img class="contact-icon" src="resorse/images/icons/github.webp" alt="GitHub">
+                <a class="contact-icon-link" href="https://github.com/voxhrim" target="_blank" title="Открыть GitHub" rel="noopener noreferrer">
+                    <img loading="lazy" decoding="async" class="contact-icon" src="resorse/images/icons/github.webp" alt="GitHub">
                 </a>
                 <span class="contact-text"><strong>GitHub:</strong> voxhrim</span>
             </div>
@@ -1712,8 +1717,7 @@
         
         <div class="win-window-body">
             <div id="doom-splash" style="display: none;">
-                <img src="resorse/images/icons/doom_icon.webp"
-                     onerror="this.onerror=null; this.src='resorse/images/icons/Duum.webp';"
+                <img loading="lazy" decoding="async" src="resorse/images/icons/Duum.webp"
                      alt="DuuM">
             </div>
 
@@ -1737,7 +1741,7 @@
          BOOT SCREEN, START MENU & CRT SHUTDOWN OVERLAY
          ====================================================================== -->
     <div id="win95-boot-screen" style="display: none;" onclick="finishBootSequence()">
-        <img id="win95-boot-gif" src="" alt="Windows 95 Boot">
+        <img loading="lazy" decoding="async" id="win95-boot-gif" alt="Windows 95 Boot">
         <div class="boot-skip-hint">Нажмите в любом месте, чтобы пропустить...</div>
     </div>
 
@@ -1747,23 +1751,23 @@
         </div>
         <div class="start-menu-items">
             <button type="button" class="start-menu-item" onclick="if(typeof openDesktopApp === 'function') { closeStartMenu(); openDesktopApp('header'); }">
-                <img src="resorse/images/icons/folder.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Магистр
+                <img loading="lazy" decoding="async" src="resorse/images/icons/folder.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Магистр
             </button>
             <div class="start-menu-sep"></div>
             <button type="button" class="start-menu-item" onclick="if(typeof openDesktopTab === 'function') { closeStartMenu(); openDesktopTab('#about'); }">
-                <img src="resorse/images/icons/doc.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Портфолио
+                <img loading="lazy" decoding="async" src="resorse/images/icons/doc.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Портфолио
             </button>
             <div class="start-menu-sep"></div>
             <button type="button" class="start-menu-item" onclick="if(typeof openDesktopApp === 'function') { closeStartMenu(); openDesktopApp('weather-window'); }">
-                <img src="resorse/images/icons/weather.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Погода
+                <img loading="lazy" decoding="async" src="resorse/images/icons/weather.png" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Погода
             </button>
             <div class="start-menu-sep"></div>
             <button type="button" class="start-menu-item" onclick="if(typeof openDesktopApp === 'function') { closeStartMenu(); openDesktopApp('contacts-window'); }">
-                <img src="resorse/images/icons/email.webp" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Контакты
+                <img loading="lazy" decoding="async" src="resorse/images/icons/email.webp" alt="" class="win-ui-icon" onerror="this.style.display='none'"> Контакты
             </button>
             <div class="start-menu-sep"></div>
             <button type="button" class="start-menu-item" onclick="if(typeof openDoomEasterEgg === 'function') { closeStartMenu(); openDoomEasterEgg(); }">
-                <img src="resorse/images/icons/doom_icon.webp" alt="" class="win-ui-icon" onerror="this.style.display='none'"> DuuM.exe
+                <img loading="lazy" decoding="async" src="resorse/images/icons/Duum.webp" alt="" class="win-ui-icon" onerror="this.style.display='none'"> DuuM.exe
             </button>
             <div class="start-menu-sep"></div>
             <button type="button" class="start-menu-item" onclick="shutdownPC()">
@@ -1775,15 +1779,15 @@
     <div id="crt-shutdown-overlay" style="display: none;">
         <div id="crt-beam"></div>
         <button type="button" id="crt-power-on-btn" onclick="powerOnPC()" title="Включить питание">
-            <img src="resorse/images/gif/OnButton.webp" alt="Включить питание">
+            <img loading="lazy" decoding="async" src="resorse/images/gif/OnButton.webp" alt="Включить питание">
         </button>
     </div>
 	
     <!-- ======================================================================
          EXTERNAL SCRIPTS
          ====================================================================== -->
-	<script type="text/javascript" src="resorse/script.js?v=5"></script>
-    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+	<script type="text/javascript" src="resorse/script.js?v=8"></script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
 
 </body>
 </html>
