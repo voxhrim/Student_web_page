@@ -142,23 +142,36 @@
     </div>
 
     <!-- ======================================================================
-         SNAKE ARCADE FIXED WIDGET (BOTTOM-RIGHT + ANIME SITTER)
+         SNAKE ARCADE FIXED WIDGET 
          ====================================================================== -->
-		<div id="desktop-snake-widget" class="snake-widget-box" title="Авто-змейка">
-		<div class="anime-sitter" title="Добро пожаловать!">
-			<video src="resorse/images/gif/1anime5.webm" loop muted playsinline preload="none" aria-label="Сидящий персонаж"></video>
-		</div>
-		<div class="snake-widget-header">
-			<span>Snake_Arcade.exe</span>
-		</div>
-		<div id="window-snake-container" class="win-sunken-panel">
-			<canvas id="snakeCanvasWindow">
-				<div style="padding: 12px; text-align: center; color: #404040; font-family: Tahoma, sans-serif; font-size: 11px;">
-					Canvas не поддерживается.
-				</div>
-			</canvas>
-		</div>
-	</div>
+    <div id="desktop-snake-widget" class="snake-widget-box" title="Змейка">
+        <div class="anime-sitter" title="Добро пожаловать!">
+            <video src="resorse/images/gif/1anime5.webm" loop muted playsinline preload="none" aria-label="Сидящий персонаж"></video>
+        </div>
+        <div class="snake-widget-header">
+            <span class="snake-title-text">Snake_Arcade.exe</span>
+            <button type="button" id="snake-play-btn" class="snake-mode-btn" title="Переключить режим управления">
+                &#9654; Играть
+            </button>
+        </div>
+        <div id="window-snake-container" class="win-sunken-panel">
+            <canvas id="snakeCanvasWindow">
+                <div style="padding: 12px; text-align: center; color: #404040; font-family: Tahoma, sans-serif; font-size: 11px;">
+                    Canvas не поддерживается.
+                </div>
+            </canvas>
+        </div>
+        <div class="snake-touch-controls" id="snake-touch-controls" aria-label="Управление змейкой">
+            <button type="button" class="snake-dir-btn" data-dir="left" aria-label="Влево">&#9664;</button>
+            <button type="button" class="snake-dir-btn" data-dir="up" aria-label="Вверх">&#9650;</button>
+            <button type="button" class="snake-dir-btn" data-dir="down" aria-label="Вниз">&#9660;</button>
+            <button type="button" class="snake-dir-btn" data-dir="right" aria-label="Вправо">&#9654;</button>
+        </div>
+        <div class="snake-widget-footer">
+            <div class="status-cell" id="snake-status-text">Режим: Авто</div>
+            <div class="status-cell fit" id="snake-score-text">Счёт: 0</div>
+        </div>
+    </div>
 
     <!-- ======================================================================
          PROFILE HEADER WINDOW

@@ -272,6 +272,11 @@ document.addEventListener("DOMContentLoaded", function() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     const container = canvas.parentElement;
+    const widget = document.getElementById("desktop-snake-widget");
+    const playBtn = document.getElementById("snake-play-btn");
+    const statusEl = document.getElementById("snake-status-text");
+    const scoreEl = document.getElementById("snake-score-text");
+    const touchControls = document.getElementById("snake-touch-controls");
 
     const gridSize = 16;
     let cols = 0;
@@ -281,10 +286,60 @@ document.addEventListener("DOMContentLoaded", function() {
     let food = { x: 0, y: 0 };
     let dx = 1;
     let dy = 0;
-    
+
+    let isManualMode = false;
+    let inputQueue = [];
+    let score = 0;
+
     let isDying = false;
     let deathTimer = 0;
     let blinkState = true;
+
+    const DIR_MAP = {
+        up:         { x: 0, y: -1 },
+        down:       { x: 0, y: 1 },
+        left:       { x: -1, y: 0 },
+        right:      { x: 1, y: 0 },
+        ArrowUp:    { x: 0, y: -1 },
+        ArrowDown:  { x: 0, y: 1 },
+        ArrowLeft:  { x: -1, y: 0 },
+        ArrowRight: { x: 1, y: 0 }
+    };
+
+    function queueDirection(nextDir) {
+        if (!isManualMode || !nextDir) return;
+
+        const lastDir = inputQueue.length > 0
+            ? inputQueue[inputQueue.length - 1]
+            : { x: dx, y: dy };
+
+        if (nextDir.x === -lastDir.x && nextDir.y === -lastDir.y) return;
+        if (nextDir.x === lastDir.x && nextDir.y === lastDir.y) return;
+
+        if (inputQueue.length < 2) {
+            inputQueue.push(nextDir);
+        }
+    }
+
+    function updateHud() {
+        const mobile = typeof isMobileMode === "function" && isMobileMode();
+        if (widget) widget.classList.toggle("is-playing", isManualMode);
+        if (playBtn) {
+            playBtn.innerHTML = isManualMode ? "&#9632; Авто" : "&#9654; Играть";
+        }
+        if (statusEl) {
+            if (!isManualMode) {
+                statusEl.textContent = "Режим: Авто";
+            } else {
+                statusEl.textContent = mobile
+                    ? "Режим: Ручной"
+                    : "Управление: ← ↑ ↓ → (Esc — авто)";
+            }
+        }
+        if (scoreEl) {
+            scoreEl.textContent = `Счёт: ${score}`;
+        }
+    }
 
     function spawnFood() {
         if (cols <= 0 || rows <= 0) return;
@@ -313,6 +368,8 @@ document.addEventListener("DOMContentLoaded", function() {
     function resetGame() {
         isDying = false;
         deathTimer = 0;
+        inputQueue = [];
+        score = 0;
         if (cols <= 0 || rows <= 0) {
             snake = [];
             return;
@@ -327,7 +384,57 @@ document.addEventListener("DOMContentLoaded", function() {
         dx = 1;
         dy = 0;
         spawnFood();
+        updateHud();
     }
+
+    function setManualMode(enabled) {
+        isManualMode = Boolean(enabled);
+        updateHud();
+        requestAnimationFrame(() => {
+            resizeCanvas();
+            resetGame();
+        });
+        if (playBtn) playBtn.blur();
+    }
+
+    if (playBtn) {
+        playBtn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            setManualMode(!isManualMode);
+        });
+    }
+
+    if (touchControls) {
+        touchControls.addEventListener("pointerdown", function(e) {
+            const btn = e.target.closest(".snake-dir-btn");
+            if (!btn || !isManualMode) return;
+            e.preventDefault();
+            queueDirection(DIR_MAP[btn.getAttribute("data-dir")]);
+        });
+    }
+
+    window.addEventListener("keydown", function(e) {
+        if (!isManualMode) return;
+        if (typeof isMobileMode === "function" && isMobileMode()) return;
+
+        const doomWin = document.getElementById("doom-window");
+        if (doomWin && doomWin.style.display !== "none") return;
+
+        const tag = document.activeElement ? document.activeElement.tagName : "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (e.code === "Escape") {
+            e.preventDefault();
+            setManualMode(false);
+            return;
+        }
+
+        const nextDir = DIR_MAP[e.code];
+        if (!nextDir) return;
+
+        e.preventDefault();
+        queueDirection(nextDir);
+    });
 
     function resizeCanvas() {
         canvas.width = container.clientWidth;
@@ -344,7 +451,10 @@ document.addEventListener("DOMContentLoaded", function() {
             spawnFood();
         }
     }
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener("resize", () => {
+        resizeCanvas();
+        updateHud();
+    });
     resizeCanvas();
 
     function countFreeSpace(startX, startY) {
@@ -435,19 +545,28 @@ document.addEventListener("DOMContentLoaded", function() {
         if (isDying) {
             deathTimer++;
             blinkState = !blinkState;
-            if (deathTimer > 25) {
+            const respawnDelay = isManualMode ? 14 : 25;
+            if (deathTimer > respawnDelay) {
                 resetGame();
             }
             return;
         }
-                    
-        autoNavigate();
+
+        if (isManualMode) {
+            if (inputQueue.length > 0) {
+                const next = inputQueue.shift();
+                dx = next.x;
+                dy = next.y;
+            }
+        } else {
+            autoNavigate();
+        }
 
         let head = { x: snake[0].x + dx, y: snake[0].y + dy };
 
         let hitWall = (head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows);
         let hitSelf = false;
-        
+
         let willEat = (head.x === food.x && head.y === food.y);
         let checkLimit = willEat ? snake.length : snake.length - 1;
 
@@ -467,6 +586,8 @@ document.addEventListener("DOMContentLoaded", function() {
         snake.unshift(head);
 
         if (willEat) {
+            score++;
+            if (scoreEl) scoreEl.textContent = `Счёт: ${score}`;
             spawnFood();
         } else {
             snake.pop();
@@ -494,7 +615,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         for (let i = 0; i < snake.length; i++) {
             let part = snake[i];
-            
+
             ctx.fillStyle = (i === 0) ? "#005500" : "#008000";
             ctx.fillRect(part.x * gridSize, part.y * gridSize, gridSize - 1, gridSize - 1);
             ctx.fillStyle = "#00aa00";
