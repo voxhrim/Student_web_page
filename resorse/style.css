@@ -339,6 +339,25 @@ iframe[id=":2.container"],
     border: 1px dotted #ffff00;
 }
 
+.desktop-weather-sprite {
+    display: none;
+    width: 60px;
+    height: 52px;
+    margin: 2px 0 7px 0;
+    background-image: url("images/wheather_ico.webp");
+    background-repeat: no-repeat;
+    background-size: 720px 900px;
+    filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.55));
+}
+
+#desktop-weather-btn.has-live-weather .desktop-weather-fallback {
+    display: none;
+}
+
+#desktop-weather-btn.has-live-weather .desktop-weather-sprite {
+    display: block;
+}
+
 /* ==========================================================================
    5. WINDOW CHROME, RESIZE HANDLES, MAXIMIZE & ANIMATIONS
    ========================================================================== */
@@ -2016,6 +2035,11 @@ li.lib.active-doc {
         width: 380px;
         right: 12px;
     }
+	
+	.desktop-weather-sprite {
+        transform: scale(0.84);
+        margin: -2px 0 3px 0;
+    }
 }
 
 /* ==========================================================================
@@ -2469,7 +2493,7 @@ li.lib.active-doc {
 }
 
 /* ==========================================================================
-   HEADER VIDEO BUTTON & WIN95 MEDIA PLAYER WINDOW
+   HEADER VIDEO BUTTON
    ========================================================================== */
 .header-photo-col {
     flex: 0 0 clamp(135px, calc(165px * var(--win-media-scale)), 320px);
@@ -2549,6 +2573,7 @@ li.lib.active-doc {
 }
 
 .video-screen-panel {
+    position: relative;
     flex: 1 1 auto;
     min-height: 0;
     background: #000000;
@@ -2566,6 +2591,37 @@ li.lib.active-doc {
     object-fit: contain;
 }
 
+.video-hd-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 15;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    background: rgba(192, 192, 192, 0.92);
+    color: #000080;
+    text-decoration: none;
+    font-family: Tahoma, "MS Sans Serif", sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    border: 2px solid;
+    border-color: #ffffff #404040 #404040 #ffffff;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
+    cursor: pointer;
+    user-select: none;
+}
+
+.video-hd-btn:hover {
+    background: #ffffff;
+    color: #cc0000;
+}
+
+.video-hd-btn:active {
+    border-color: #404040 #ffffff #ffffff #404040;
+    padding: 5px 8px 3px 10px;
+}
 
 @media screen and (max-width: 1100px),
        screen and (pointer: coarse) and (max-width: 1366px) {
@@ -2597,6 +2653,14 @@ li.lib.active-doc {
 
     #master-video-el {
         max-height: 62vh;
+    }
+
+    .video-hd-btn {
+        top: 6px;
+        right: 6px;
+        padding: 6px 10px;
+        font-size: 12px;
+        touch-action: manipulation;
     }
 }
 

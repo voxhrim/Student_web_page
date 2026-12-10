@@ -104,6 +104,14 @@ document.addEventListener("DOMContentLoaded", function() {
                 if (descEl) descEl.innerText = weather.text;
                 if (iconEl) iconEl.style.backgroundPosition = weather.posMain;
 
+				const desktopBtn = document.getElementById("desktop-weather-btn");
+                const desktopSprite = document.getElementById("desktop-weather-sprite");
+                if (desktopBtn && desktopSprite) {
+                    desktopSprite.style.backgroundPosition = weather.posMain;
+                    desktopBtn.classList.add("has-live-weather");
+                    desktopBtn.title = `Метеостанция ДонНТУ: ${tempC > 0 ? "+" : ""}${tempC}°C, ${weather.text}`;
+                }
+
                 const windEl = document.getElementById("w-wind");
                 const windIcon = document.getElementById("w-wind-icon");
                 if (windEl && cur.wind_direction_10m !== undefined) {
@@ -3310,24 +3318,152 @@ function closeDocFrame(e) {
     if (typeof renderTaskbarTabs === 'function') renderTaskbarTabs();
 }
 
-function openVideoPlayer(videoUrl) {
-    const win = document.getElementById('video-player-window');
+const MASTER_VIDEO_CONFIG = {
+    primary: 'https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/mivideo.mp4',
+    fallback: 'resorse/images/myvideo_lw.webm',
+    originalPage: 'https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/mivideo.mp4',
+    timeoutMs: 12000
+};
+
+let videoFallbackTimer = null;
+let preloadedVideoBlobUrl = null;
+let preloadAbortController = null;
+let preloadFailed = false;
+
+function clearVideoFallbackTimer() {
+    if (videoFallbackTimer) {
+        clearTimeout(videoFallbackTimer);
+        videoFallbackTimer = null;
+    }
+}
+
+function startBackgroundVideoDownload() {
+    if (preloadedVideoBlobUrl || preloadAbortController || preloadFailed) return;
+
+    preloadAbortController = new AbortController();
+
+    fetch(MASTER_VIDEO_CONFIG.primary, { signal: preloadAbortController.signal })
+        .then(res => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.blob();
+        })
+        .then(blob => {
+            preloadedVideoBlobUrl = URL.createObjectURL(blob);
+            preloadAbortController = null;
+        })
+        .catch(err => {
+            preloadAbortController = null;
+            if (err.name === 'AbortError') return;
+            preloadFailed = true;
+            console.warn('[VideoPlayer] Фоновая загрузка не удалась:', err.message);
+        });
+}
+
+function initMasterVideo(customPrimaryUrl, autoPlay = false) {
     const video = document.getElementById('master-video-el');
     const status = document.getElementById('video-player-status');
+    const hdBtn = document.getElementById('video-hd-btn');
+    if (!video) return;
+
+    const primaryUrl = customPrimaryUrl || MASTER_VIDEO_CONFIG.primary;
+    const fallbackUrl = MASTER_VIDEO_CONFIG.fallback;
+
+    if (hdBtn) {
+        hdBtn.href = MASTER_VIDEO_CONFIG.originalPage;
+    }
+
+    const switchToFallback = (reason) => {
+        if (video.getAttribute('data-is-fallback') === '1') return;
+        clearVideoFallbackTimer();
+
+        if (reason) {
+            console.warn('[VideoPlayer] Переключение на резервное видео:', reason);
+        }
+
+        video.setAttribute('data-is-fallback', '1');
+        video.setAttribute('data-current-src', fallbackUrl);
+        video.onerror = null;
+        video.onloadedmetadata = null;
+        video.oncanplay = null;
+
+        video.src = fallbackUrl;
+        video.load();
+
+        if (hdBtn) hdBtn.style.display = 'inline-flex';
+        if (status) status.innerText = 'Резервная копия (низкое качество)';
+
+        const win = document.getElementById('video-player-window');
+        if (win && win.style.display !== 'none') {
+            video.play().catch(() => {});
+        }
+    };
+
+    const onPrimaryReady = () => {
+        clearVideoFallbackTimer();
+        if (video.getAttribute('data-is-fallback') !== '1') {
+            if (hdBtn) hdBtn.style.display = 'none';
+            if (status) status.innerText = 'Воспроизведение: ' + primaryUrl.split('/').pop();
+        }
+    };
+
+    //  резервное
+    if (!customPrimaryUrl && preloadFailed) {
+        switchToFallback('фоновая загрузка завершилась ошибкой');
+        return;
+    }
+
+    // Если пользователь открыл окно, пока фоновый fetch ещё качает — отменяем fetch, чтобы не качать дважды
+    if (!customPrimaryUrl && preloadAbortController) {
+        preloadAbortController.abort();
+        preloadAbortController = null;
+    }
+
+    const effectivePrimaryUrl = (!customPrimaryUrl && preloadedVideoBlobUrl)
+        ? preloadedVideoBlobUrl
+        : primaryUrl;
+
+    const currentSrc = video.getAttribute('data-current-src');
+    const isFallback = video.getAttribute('data-is-fallback') === '1';
+    const needsReload = !currentSrc || (currentSrc !== effectivePrimaryUrl && !isFallback);
+
+    if (needsReload) {
+        clearVideoFallbackTimer();
+        video.removeAttribute('data-is-fallback');
+        video.setAttribute('data-current-src', effectivePrimaryUrl);
+
+        if (hdBtn) hdBtn.style.display = 'none';
+        if (status) status.innerText = preloadedVideoBlobUrl ? 'Воспроизведение: mivideo.mp4' : 'Загрузка видео...';
+
+        video.onerror = () => switchToFallback('ошибка загрузки ' + primaryUrl);
+        video.onloadedmetadata = onPrimaryReady;
+        video.oncanplay = onPrimaryReady;
+
+        video.src = effectivePrimaryUrl;
+        video.load();
+
+        if (!preloadedVideoBlobUrl) {
+            videoFallbackTimer = setTimeout(() => {
+                if (video.readyState < 1) {
+                    switchToFallback('таймаут ожидания ответа от сервера');
+                }
+            }, MASTER_VIDEO_CONFIG.timeoutMs);
+        }
+    }
+
+    if (autoPlay) {
+        video.play().catch(() => {});
+    }
+}
+
+function openVideoPlayer(customPrimaryUrl) {
+    const win = document.getElementById('video-player-window');
+    const video = document.getElementById('master-video-el');
     if (!win || !video) return;
 
     win.style.display = 'flex';
     win.classList.remove('win-closed', 'win-minimized');
 
-    if (video.getAttribute('data-current-src') !== videoUrl) {
-        video.src = videoUrl;
-        video.setAttribute('data-current-src', videoUrl);
-        video.load();
-    }
-
-    if (status) {
-        status.innerText = 'Воспроизведение: ' + videoUrl.split('/').pop();
-    }
+    initMasterVideo(customPrimaryUrl, true);
 
     if (typeof isMobileMode === 'function' && !isMobileMode()) {
         if (typeof centerWindowOnScreen === 'function') centerWindowOnScreen(win);
@@ -3335,8 +3471,6 @@ function openVideoPlayer(videoUrl) {
         win.classList.add('win-open-anim');
         if (typeof bringWindowToFront === 'function') bringWindowToFront(win);
     }
-
-    video.play().catch(() => {});
 }
 
 function closeVideoPlayer(e) {
@@ -3344,6 +3478,7 @@ function closeVideoPlayer(e) {
         e.preventDefault();
         e.stopPropagation();
     }
+
     const win = document.getElementById('video-player-window');
     const video = document.getElementById('master-video-el');
 
@@ -3360,6 +3495,11 @@ function closeVideoPlayer(e) {
     }
     if (typeof renderTaskbarTabs === 'function') renderTaskbarTabs();
 }
+
+// Полная фоновая
+window.addEventListener('load', function() {
+    setTimeout(startBackgroundVideoDownload, 1000);
+});
 
 window.addEventListener('hashchange', function() {
     switchTab(window.location.hash);

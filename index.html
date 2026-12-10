@@ -124,8 +124,9 @@
         </div>
 
         <div class="desktop-icons-col">
-            <div class="desktop-icon-btn" onclick="if(typeof openDesktopApp === 'function') openDesktopApp('weather-window')" title="Метеостанция ДонНТУ">
-                <img loading="lazy" decoding="async" src="resorse/images/icons/weather.png" alt="Weather">
+            <div class="desktop-icon-btn" id="desktop-weather-btn" onclick="if(typeof openDesktopApp === 'function') openDesktopApp('weather-window')" title="Метеостанция ДонНТУ">
+                <img loading="lazy" decoding="async" src="resorse/images/icons/weather.png" alt="Weather" class="desktop-weather-fallback">
+                <div id="desktop-weather-sprite" class="desktop-weather-sprite" aria-hidden="true"></div>
                 <div class="icon-text">Погода.exe</div>
             </div>
 
@@ -200,7 +201,7 @@
                         Это я!
                     </div>
                 </div>
-                <button type="button" class="button color master-video-btn" onclick="if(typeof openVideoPlayer === 'function') openVideoPlayer('https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/1769974033_professionalnyj-tancor.mp4')">
+                <button type="button" class="button color master-video-btn" onclick="if(typeof openVideoPlayer === 'function') openVideoPlayer()">
                     &#9654; Видео магистра
                 </button>
             </div>
@@ -1446,7 +1447,7 @@
     </div>
 
 	<!-- ======================================================================
-         VIDEO PLAYER WINDOW (WINDOWS 95 MEDIA PLAYER)
+         VIDEO PLAYER WINDOW
          ====================================================================== -->
     <div id="video-player-window" class="win-window" data-win-title="MPlayer32.exe" style="display: none;">
         <div class="win-title-bar">
@@ -1471,9 +1472,18 @@
             </div>
 
             <div class="video-screen-panel win-sunken-panel">
-                <video id="master-video-el" controls playsinline preload="none">
+                <video id="master-video-el" controls playsinline preload="auto">
                     Ваш браузер не поддерживает воспроизведение MP4.
                 </video>
+                <a id="video-hd-btn"
+                   class="video-hd-btn"
+                   href="https://cdn.jsdelivr.net/gh/voxhrim/Library-for-Student_web_page@main/Nazariuk/mivideo.mp4"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   title="Открыть оригинал в хорошем качестве в новой вкладке"
+                   style="display: none;">
+                    &#9733; Улучшить качество
+                </a>
             </div>
         </div>
 
